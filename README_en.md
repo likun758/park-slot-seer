@@ -18,7 +18,7 @@ The focus is a **reproducible post-training pipeline** rather than the model arc
 
 The published dataset has 3,000 photos taken in underground car parks (2,500 train, 500 test; about a fifth show no slot number), each slot number labelled with its text and bounding box. All code, training configs, per-stage predictions, evaluation logs and manual label corrections are published, and **every published metric can be recomputed without a GPU**.
 
-## Results
+## Evaluation results
 
 Scores on 500 test images with the corrected labels (`test_correct`). The main metric, **largest-box accuracy**, asks whether the predicted box with the largest area has the correct number.
 
@@ -43,7 +43,7 @@ Findings (adjacent stages are compared per image with McNemar's test):
 
 Metric definitions, the full tables and the per-image analysis are in [`eval/`](eval/README.md).
 
-## Method
+## Development process
 
 The pipeline is a self-iteration: each step answers a problem the previous one exposed.
 
@@ -55,11 +55,11 @@ The pipeline is a self-iteration: each step answers a problem the previous one e
 
 **④ Preference optimisation on hard cases.** Most remaining errors are hard cases: distant, reflective or worn numbers. For finding a car, a wrong slot number is worse than none. `enable_vit_correct` predicts the training set and its augmentations; images whose largest box is wrong become hard cases (`chosen` = label, `rejected` = the model's wrong answer), mixed with easy cases at about 1:3, to train `dpo` and `kto` so that the model abstains when unsure.
 
-The diagram below shows the full pipeline (labelled in Chinese): the four columns are the four stage directories ([`data/`](data/README.md), [`sft/`](sft/README.md), [`dpo/`](dpo/README.md), [`eval/`](eval/README.md); their READMEs, in Chinese, give the details), and time runs from top to bottom.
-
 ![Pipeline](docs/images/pipeline.svg)
 
-## Lessons
+The diagram above shows the full pipeline (labelled in Chinese): the four columns are the four stage directories ([`data/`](data/README.md), [`sft/`](sft/README.md), [`dpo/`](dpo/README.md), [`eval/`](eval/README.md); their READMEs, in Chinese, give the details), and time runs from top to bottom.
+
+## Lessons learned
 
 - **How much of the vision side to unfreeze depends on the stage.** In SFT, unfreezing the projector as well made training unstable and overfit, so only the encoder is unfrozen; in DPO, unfreezing both was slightly better. ([sft](sft/README.md#阶段-2-enable_vit解冻视觉编码器), [dpo](dpo/README.md#训练参数))
 - **DPO runs for one epoch.** With 1, 2 and 3 epochs, more epochs raised precision but lowered recall, and F1 fell. ([dpo](dpo/README.md#训练参数))

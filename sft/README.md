@@ -42,7 +42,7 @@ bash sft/mine_badcases.sh enable_vit        # 预测训练集及增强数据 →
 设置 `freeze_vision_tower: false`，`freeze_multi_modal_projector: true`。可训练参数从 0.8% 增加到 1.13%。
 
 - 同时解冻编码器和 projector 时，训练不稳定，并且会过拟合；只解冻编码器效果最好。
-- **结果：+14 pp，是整个项目最大的一次提升。**训练一个阶段约 25 分钟（单卡）。
+- **结果：+14 pp，是整个项目最大的一次提升**。训练一个阶段约 25 分钟（单卡）。
 
 ### 用这个模型反过来清洗数据
 
@@ -55,9 +55,9 @@ bash sft/mine_badcases.sh enable_vit        # 预测训练集及增强数据 →
 | 透视增强 | 90.2 | `results/enable_vit/mining/train_perspective.json` |
 | 测试集 | 87.0 | `results/enable_vit/test.json` |
 
-三份训练集预测合计 673 个 bad case（`mining/badcases.json`），对应 477 张不同的原图；测试集有 62 个（`test_badcases.json`）。这里的 bad case 指输出了结果、但面积最大的框读错的图片，不包括整张图没有输出的情况。逐个人工复核后，修正了训练集 31 张、测试集 13 张的标注，修正记录见 [`data/corrections/`](../data/corrections/)。训练集的 31 处修正中，24 处所在的图片在 bad case 清单里，另外 7 处不在。
-
 ![数据清洗](../docs/images/data_cleaning.svg)
+
+三份训练集预测合计 673 个 bad case（`mining/badcases.json`），对应 477 张不同的原图；测试集有 62 个（`test_badcases.json`）。这里的 bad case 指输出了结果、但面积最大的框读错的图片，不包括整张图没有输出的情况。逐个人工复核后，修正了训练集 31 张、测试集 13 张的标注，修正记录见 [`data/corrections/`](../data/corrections/)。训练集的 31 处修正中，24 处所在的图片在 bad case 清单里，另外 7 处不在。
 
 复核时要注意，增强图上的 bad case 并不都是模型的错误：增强会把被图片边缘切掉一部分的车位从标注里删掉，但模型仍可能读出来。用原图标注核对，605 条增强图 bad case 中有 127 条，模型多读出的车位号都在原图标注里，属于这种情况。最终只有少数 bad case 是标注问题，所以清洗数据能带来的收益有限。
 
@@ -65,7 +65,7 @@ bash sft/mine_badcases.sh enable_vit        # 预测训练集及增强数据 →
 
 只把数据集换成 `train_parking_correct`，其他与阶段 2 相同。
 
-**结果需要放在同一套标签下比较。**实验时记录的是"87.0 → 88.4"，但这两个数分别用的是修正前和修正后的测试标签。统一用同一套标签打分：
+**结果需要放在同一套标签下比较**。实验时记录的是"87.0 → 88.4"，但这两个数分别用的是修正前和修正后的测试标签。统一用同一套标签打分：
 
 | 评测标签 | enable_vit | enable_vit_correct |
 |---|---|---|
