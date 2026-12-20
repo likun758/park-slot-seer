@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, data or model, please cite it as below."
+title: "park-slot-seer: parking-slot number grounding with Qwen3-VL-2B"
+type: software
+authors:
+  - family-names: Li
+    given-names: Likun
+repository-code: "https://github.com/likun758/park-slot-seer"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-20
+keywords:
+  - vision-language model
+  - grounding
+  - OCR
+  - DPO
+  - Qwen3-VL

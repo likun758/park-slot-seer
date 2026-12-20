@@ -1,0 +1,15 @@
+[
+  {"image": "test_images/test_0037.jpg", "type": "fix_text", "before": [{"text_content": "-1970", "bbox_2d": [136, 548, 385, 757]}, {"text_content": "-1906", "bbox_2d": [0, 368, 98, 476]}], "after": [{"text_content": "-1907", "bbox_2d": [136, 548, 385, 757]}, {"text_content": "-1906", "bbox_2d": [0, 368, 98, 476]}]},
+  {"image": "test_images/test_0106.jpg", "type": "fix_text", "before": [{"text_content": "389", "bbox_2d": [212, 543, 321, 589]}], "after": [{"text_content": "1389", "bbox_2d": [212, 543, 321, 589]}]},
+  {"image": "test_images/test_0139.jpg", "type": "add_missing", "before": [], "after": [{"text_content": "C-037", "bbox_2d": [285, 786, 620, 1000]}, {"text_content": "C-036", "bbox_2d": [778, 599, 1000, 726]}]},
+  {"image": "test_images/test_0229.jpg", "type": "add_missing", "before": [], "after": [{"text_content": "2491", "bbox_2d": [235, 811, 370, 867]}]},
+  {"image": "test_images/test_0283.jpg", "type": "add_missing", "before": [], "after": [{"text_content": "7", "bbox_2d": [804, 925, 861, 1000]}]},
+  {"image": "test_images/test_0289.jpg", "type": "fix_text", "before": [{"text_content": "K038", "bbox_2d": [556, 510, 792, 650]}, {"text_content": "037", "bbox_2d": [438, 447, 525, 485]}], "after": [{"text_content": "K037", "bbox_2d": [446, 449, 523, 487]}, {"text_content": "K038", "bbox_2d": [555, 511, 796, 651]}]},
+  {"image": "test_images/test_0290.jpg", "type": "fix_text", "before": [{"text_content": "-1201", "bbox_2d": [0, 739, 186, 832]}, {"text_content": "0-1200", "bbox_2d": [329, 645, 426, 689]}], "after": [{"text_content": "0-1201", "bbox_2d": [0, 739, 186, 832]}, {"text_content": "0-1200", "bbox_2d": [329, 645, 426, 689]}]},
+  {"image": "test_images/test_0311.jpg", "type": "add_missing", "before": [], "after": [{"text_content": "093", "bbox_2d": [0, 846, 180, 954]}]},
+  {"image": "test_images/test_0315.jpg", "type": "add_missing", "before": [{"text_content": "165", "bbox_2d": [808, 831, 904, 986]}], "after": [{"text_content": "185", "bbox_2d": [807, 836, 907, 981]}, {"text_content": "184", "bbox_2d": [747, 551, 836, 629]}]},
+  {"image": "test_images/test_0366.jpg", "type": "add_missing", "before": [], "after": [{"text_content": "0416", "bbox_2d": [57, 199, 90, 216]}]},
+  {"image": "test_images/test_0432.jpg", "type": "add_missing", "before": [{"text_content": "-1587", "bbox_2d": [525, 552, 763, 811]}], "after": [{"text_content": "-1588", "bbox_2d": [525, 569, 758, 804]}, {"text_content": "-1587", "bbox_2d": [355, 373, 450, 436]}]},
+  {"image": "test_images/test_0441.jpg", "type": "fix_text", "before": [{"text_content": "2-255", "bbox_2d": [300, 858, 434, 958]}], "after": [{"text_content": "0-255", "bbox_2d": [300, 858, 434, 958]}]},
+  {"image": "test_images/test_0454.jpg", "type": "fix_text", "before": [{"text_content": "1860", "bbox_2d": [140, 696, 402, 857]}], "after": [{"text_content": "-1860", "bbox_2d": [140, 696, 402, 857]}]}
+]

@@ -1,0 +1,10 @@
+# Merge the stage-enable_vit LoRA adapter into the base model.
+# Usage: bash sft/export.sh enable_vit
+model_name_or_path: pretrained/Qwen3-VL-2B-Instruct
+adapter_name_or_path: saves/enable_vit
+template: qwen3_vl_nothink
+trust_remote_code: true
+export_dir: saves/merged/enable_vit
+export_size: 5
+export_device: cpu
+export_legacy_format: false

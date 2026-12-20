@@ -1,0 +1,50 @@
+# Stage 4b - KTO on hard cases mixed 1:3 with easy cases, on top of the merged stage-3 SFT model.
+# Result: 89.2% on test_correct.json, same as DPO.
+# Usage (from the repository root): bash dpo/train.sh kto
+
+### model
+model_name_or_path: saves/merged/enable_vit_correct
+image_max_pixels: 600000
+video_max_pixels: 16384
+trust_remote_code: true
+
+### method
+stage: dpo
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_target: all
+pref_ftx: 0.2                     # weight of the SFT loss mixed in (MPO-style), stabilises training
+pref_beta: 0.1                    # strength of the pull towards the reference model
+pref_loss: kto_pair                # KTO; no label smoothing
+# Unlike SFT, unfreezing the projector as well helped slightly here.
+freeze_vision_tower: false
+freeze_multi_modal_projector: false
+
+### dataset
+dataset_dir: data/parking
+dataset: train_parking_dpo
+template: qwen3_vl_nothink
+cutoff_len: 20480
+preprocessing_num_workers: 32
+dataloader_num_workers: 8
+
+### output
+output_dir: saves/kto
+logging_steps: 10
+save_steps: 300
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: none
+
+### train
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+learning_rate: 5.0e-6
+num_train_epochs: 1.0             # 1 / 2 / 3 tried: more epochs raise precision but lower recall and F1
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null

@@ -1,0 +1,10 @@
+# Merge the stage-lm LoRA adapter into the base model.
+# Usage: bash sft/export.sh lm
+model_name_or_path: pretrained/Qwen3-VL-2B-Instruct
+adapter_name_or_path: saves/lm
+template: qwen3_vl_nothink
+trust_remote_code: true
+export_dir: saves/merged/lm
+export_size: 5
+export_device: cpu
+export_legacy_format: false

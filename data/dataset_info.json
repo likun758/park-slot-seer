@@ -1,0 +1,18 @@
+{
+  "train_parking": {
+    "file_name": "train_sft.json",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations", "images": "images"}
+  },
+  "train_parking_correct": {
+    "file_name": "train_sft_correct.json",
+    "formatting": "sharegpt",
+    "columns": {"messages": "conversations", "images": "images"}
+  },
+  "train_parking_dpo": {
+    "file_name": "train_dpo.json",
+    "formatting": "sharegpt",
+    "ranking": true,
+    "columns": {"messages": "conversations", "images": "images", "chosen": "chosen", "rejected": "rejected"}
+  }
+}

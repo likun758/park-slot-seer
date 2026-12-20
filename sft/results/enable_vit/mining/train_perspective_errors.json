@@ -1,0 +1,5946 @@
+{
+  "summary": {
+    "total_images": 2500,
+    "total_gt": 2285,
+    "total_pred": 2481,
+    "matched": 2233,
+    "correct_text": 2122
+  },
+  "error_type_counts": {
+    "无中生有": 248,
+    "内容缺失": 22,
+    "字符错检": 56,
+    "漏检": 52,
+    "字符错检|内容缺失|多余字符": 6,
+    "内容缺失|多余字符": 16,
+    "多余字符": 11
+  },
+  "errors_by_image": {
+    "persp_train_0016.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "259",
+        "pred_bbox": [
+          913,
+          580,
+          1000,
+          651
+        ]
+      }
+    ],
+    "persp_train_0023.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "D101",
+        "pred_bbox": [
+          255,
+          884,
+          495,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0024.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-2175",
+        "pred": "0-275",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 1",
+        "iou": 0.7307772889168238,
+        "gt_bbox": [
+          748,
+          681,
+          933,
+          810
+        ],
+        "pred_bbox": [
+          757,
+          695,
+          917,
+          804
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "176",
+        "pred_bbox": [
+          458,
+          871,
+          667,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0026.jpg": [
+      {
+        "type": "text_error",
+        "gt": "2105",
+        "pred": "2305",
+        "error_type": "字符错检",
+        "details": "字符替换: 1->3",
+        "iou": 0.7803528190937392,
+        "gt_bbox": [
+          558,
+          826,
+          605,
+          874
+        ],
+        "pred_bbox": [
+          551,
+          826,
+          610,
+          875
+        ]
+      }
+    ],
+    "persp_train_0027.jpg": [
+      {
+        "type": "text_error",
+        "gt": "1427",
+        "pred": "127",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 4",
+        "iou": 0.4097038886906885,
+        "gt_bbox": [
+          0,
+          465,
+          273,
+          710
+        ],
+        "pred_bbox": [
+          75,
+          480,
+          295,
+          625
+        ]
+      }
+    ],
+    "persp_train_0028.jpg": [
+      {
+        "type": "missing",
+        "gt": "0109",
+        "gt_bbox": [
+          279,
+          941,
+          366,
+          1000
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0109",
+        "pred_bbox": [
+          61,
+          135,
+          92,
+          160
+        ]
+      }
+    ],
+    "persp_train_0036.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0758",
+        "pred_bbox": [
+          311,
+          658,
+          406,
+          692
+        ]
+      }
+    ],
+    "persp_train_0051.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A023",
+        "pred_bbox": [
+          402,
+          841,
+          633,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0053.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-21054",
+        "pred_bbox": [
+          883,
+          624,
+          1000,
+          679
+        ]
+      }
+    ],
+    "persp_train_0054.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-2991",
+        "pred": "-2981",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->8",
+        "iou": 0.7875,
+        "gt_bbox": [
+          568,
+          730,
+          679,
+          798
+        ],
+        "pred_bbox": [
+          568,
+          735,
+          670,
+          804
+        ]
+      }
+    ],
+    "persp_train_0059.jpg": [
+      {
+        "type": "missing",
+        "gt": "113",
+        "gt_bbox": [
+          473,
+          913,
+          582,
+          972
+        ]
+      }
+    ],
+    "persp_train_0072.jpg": [
+      {
+        "type": "missing",
+        "gt": "0781",
+        "gt_bbox": [
+          805,
+          629,
+          978,
+          696
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0781",
+        "pred_bbox": [
+          887,
+          69,
+          912,
+          103
+        ]
+      }
+    ],
+    "persp_train_0073.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2769",
+        "pred_bbox": [
+          338,
+          795,
+          468,
+          921
+        ]
+      }
+    ],
+    "persp_train_0104.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2622",
+        "pred_bbox": [
+          0,
+          729,
+          210,
+          870
+        ]
+      }
+    ],
+    "persp_train_0114.jpg": [
+      {
+        "type": "missing",
+        "gt": "0342",
+        "gt_bbox": [
+          857,
+          485,
+          954,
+          522
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0342",
+        "pred_bbox": [
+          829,
+          41,
+          851,
+          64
+        ]
+      }
+    ],
+    "persp_train_0135.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A046",
+        "pred_bbox": [
+          359,
+          908,
+          486,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0137.jpg": [
+      {
+        "type": "missing",
+        "gt": "-1C3",
+        "gt_bbox": [
+          18,
+          560,
+          398,
+          845
+        ]
+      }
+    ],
+    "persp_train_0143.jpg": [
+      {
+        "type": "text_error",
+        "gt": "17",
+        "pred": "7",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 1",
+        "iou": 0.8318407960199005,
+        "gt_bbox": [
+          124,
+          802,
+          214,
+          869
+        ],
+        "pred_bbox": [
+          124,
+          809,
+          212,
+          866
+        ]
+      }
+    ],
+    "persp_train_0147.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "014",
+        "pred_bbox": [
+          455,
+          804,
+          675,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0155.jpg": [
+      {
+        "type": "text_error",
+        "gt": "924",
+        "pred": "014",
+        "error_type": "字符错检|内容缺失|多余字符",
+        "details": "字符替换: 2->0; 缺失字符: 9; 多余字符: 1",
+        "iou": 0.7267466418856129,
+        "gt_bbox": [
+          226,
+          584,
+          404,
+          717
+        ],
+        "pred_bbox": [
+          247,
+          593,
+          402,
+          704
+        ]
+      }
+    ],
+    "persp_train_0164.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "9764",
+        "pred_bbox": [
+          338,
+          925,
+          486,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0175.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-2327",
+        "pred": "237",
+        "error_type": "内容缺失",
+        "details": "缺失字符: -2",
+        "iou": 0.547945205479452,
+        "gt_bbox": [
+          436,
+          601,
+          548,
+          674
+        ],
+        "pred_bbox": [
+          455,
+          609,
+          535,
+          665
+        ]
+      }
+    ],
+    "persp_train_0176.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "D022",
+        "pred_bbox": [
+          399,
+          729,
+          737,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0180.jpg": [
+      {
+        "type": "missing",
+        "gt": "2016",
+        "gt_bbox": [
+          460,
+          490,
+          525,
+          520
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "2016",
+        "pred_bbox": [
+          843,
+          641,
+          993,
+          714
+        ]
+      }
+    ],
+    "persp_train_0181.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-114",
+        "pred_bbox": [
+          645,
+          593,
+          704,
+          666
+        ]
+      }
+    ],
+    "persp_train_0182.jpg": [
+      {
+        "type": "text_error",
+        "gt": "A-061",
+        "pred": "A-001",
+        "error_type": "字符错检",
+        "details": "字符替换: 6->0",
+        "iou": 0.6314760508308895,
+        "gt_bbox": [
+          399,
+          695,
+          494,
+          821
+        ],
+        "pred_bbox": [
+          396,
+          699,
+          475,
+          801
+        ]
+      }
+    ],
+    "persp_train_0188.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H104",
+        "pred_bbox": [
+          359,
+          790,
+          630,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0190.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-1101",
+        "pred_bbox": [
+          256,
+          839,
+          470,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0194.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C267",
+        "pred_bbox": [
+          825,
+          585,
+          1000,
+          704
+        ]
+      }
+    ],
+    "persp_train_0195.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C185",
+        "pred_bbox": [
+          855,
+          420,
+          1000,
+          571
+        ]
+      }
+    ],
+    "persp_train_0208.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-2938",
+        "pred": "-2388",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 9; 多余字符: 8",
+        "iou": 0.8862155388471178,
+        "gt_bbox": [
+          587,
+          942,
+          655,
+          994
+        ],
+        "pred_bbox": [
+          585,
+          939,
+          655,
+          996
+        ]
+      }
+    ],
+    "persp_train_0211.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2142",
+        "pred_bbox": [
+          875,
+          671,
+          1000,
+          741
+        ]
+      }
+    ],
+    "persp_train_0213.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A104",
+        "pred_bbox": [
+          375,
+          899,
+          510,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0216.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-18",
+        "pred_bbox": [
+          349,
+          769,
+          565,
+          996
+        ]
+      }
+    ],
+    "persp_train_0219.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "4-59",
+        "pred_bbox": [
+          385,
+          0,
+          427,
+          46
+        ]
+      }
+    ],
+    "persp_train_0227.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2003",
+        "pred_bbox": [
+          495,
+          819,
+          697,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0240.jpg": [
+      {
+        "type": "missing",
+        "gt": "025",
+        "gt_bbox": [
+          400,
+          713,
+          455,
+          741
+        ]
+      }
+    ],
+    "persp_train_0245.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "553",
+        "pred_bbox": [
+          0,
+          770,
+          223,
+          864
+        ]
+      }
+    ],
+    "persp_train_0255.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-273",
+        "pred": "-213",
+        "error_type": "字符错检",
+        "details": "字符替换: 7->1",
+        "iou": 0.8958333333333334,
+        "gt_bbox": [
+          721,
+          559,
+          820,
+          602
+        ],
+        "pred_bbox": [
+          721,
+          556,
+          820,
+          604
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "-21",
+        "pred_bbox": [
+          721,
+          556,
+          820,
+          604
+        ]
+      }
+    ],
+    "persp_train_0262.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1157",
+        "pred_bbox": [
+          196,
+          767,
+          477,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0273.jpg": [
+      {
+        "type": "text_error",
+        "gt": "3-9",
+        "pred": "3-91",
+        "error_type": "多余字符",
+        "details": "多余字符: 1",
+        "iou": 0.6269720101781171,
+        "gt_bbox": [
+          558,
+          753,
+          690,
+          886
+        ],
+        "pred_bbox": [
+          551,
+          729,
+          704,
+          865
+        ]
+      }
+    ],
+    "persp_train_0285.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C173",
+        "pred_bbox": [
+          368,
+          629,
+          704,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0290.jpg": [
+      {
+        "type": "missing",
+        "gt": "1634",
+        "gt_bbox": [
+          485,
+          818,
+          786,
+          1000
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "1634",
+        "pred_bbox": [
+          859,
+          83,
+          894,
+          118
+        ]
+      }
+    ],
+    "persp_train_0296.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "B189",
+        "pred_bbox": [
+          253,
+          784,
+          553,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0301.jpg": [
+      {
+        "type": "missing",
+        "gt": "0432",
+        "gt_bbox": [
+          794,
+          630,
+          945,
+          682
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0432",
+        "pred_bbox": [
+          907,
+          161,
+          941,
+          190
+        ]
+      }
+    ],
+    "persp_train_0303.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "G134",
+        "pred_bbox": [
+          234,
+          856,
+          525,
+          1000
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "G136",
+        "pred_bbox": [
+          857,
+          644,
+          962,
+          711
+        ]
+      }
+    ],
+    "persp_train_0305.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K219",
+        "pred_bbox": [
+          467,
+          885,
+          738,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0308.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "662",
+        "pred_bbox": [
+          205,
+          784,
+          310,
+          854
+        ]
+      }
+    ],
+    "persp_train_0309.jpg": [
+      {
+        "type": "text_error",
+        "gt": "1901",
+        "pred": "-1910",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 1; 多余字符: -1",
+        "iou": 0.903969997161086,
+        "gt_bbox": [
+          298,
+          594,
+          549,
+          851
+        ],
+        "pred_bbox": [
+          288,
+          599,
+          548,
+          841
+        ]
+      }
+    ],
+    "persp_train_0310.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-21080",
+        "pred_bbox": [
+          160,
+          642,
+          252,
+          680
+        ]
+      }
+    ],
+    "persp_train_0314.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A075",
+        "pred_bbox": [
+          158,
+          785,
+          425,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0317.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2214",
+        "pred_bbox": [
+          344,
+          861,
+          489,
+          975
+        ]
+      }
+    ],
+    "persp_train_0324.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-1202",
+        "pred": "0-1209",
+        "error_type": "字符错检",
+        "details": "字符替换: 2->9",
+        "iou": 0.8792189952904239,
+        "gt_bbox": [
+          502,
+          798,
+          614,
+          889
+        ],
+        "pred_bbox": [
+          506,
+          798,
+          609,
+          885
+        ]
+      }
+    ],
+    "persp_train_0343.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1588",
+        "pred_bbox": [
+          144,
+          839,
+          370,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0348.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "G029",
+        "pred_bbox": [
+          408,
+          656,
+          467,
+          683
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "G025",
+        "pred_bbox": [
+          849,
+          799,
+          1000,
+          885
+        ]
+      }
+    ],
+    "persp_train_0352.jpg": [
+      {
+        "type": "missing",
+        "gt": "37",
+        "gt_bbox": [
+          143,
+          743,
+          183,
+          768
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "37",
+        "pred_bbox": [
+          147,
+          849,
+          199,
+          908
+        ]
+      }
+    ],
+    "persp_train_0370.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1856",
+        "pred_bbox": [
+          877,
+          570,
+          1000,
+          660
+        ]
+      }
+    ],
+    "persp_train_0371.jpg": [
+      {
+        "type": "missing",
+        "gt": "H03",
+        "gt_bbox": [
+          122,
+          719,
+          372,
+          892
+        ]
+      }
+    ],
+    "persp_train_0376.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K016",
+        "pred_bbox": [
+          809,
+          593,
+          1000,
+          687
+        ]
+      }
+    ],
+    "persp_train_0381.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1-076",
+        "pred_bbox": [
+          945,
+          41,
+          983,
+          83
+        ]
+      }
+    ],
+    "persp_train_0395.jpg": [
+      {
+        "type": "text_error",
+        "gt": "16078",
+        "pred": "16073",
+        "error_type": "字符错检",
+        "details": "字符替换: 8->3",
+        "iou": 0.8473837209302325,
+        "gt_bbox": [
+          368,
+          791,
+          536,
+          877
+        ],
+        "pred_bbox": [
+          371,
+          798,
+          530,
+          875
+        ]
+      }
+    ],
+    "persp_train_0396.jpg": [
+      {
+        "type": "text_error",
+        "gt": "B208",
+        "pred": "B206",
+        "error_type": "字符错检",
+        "details": "字符替换: 8->6",
+        "iou": 0.8861278790365118,
+        "gt_bbox": [
+          825,
+          674,
+          976,
+          787
+        ],
+        "pred_bbox": [
+          829,
+          680,
+          973,
+          785
+        ]
+      }
+    ],
+    "persp_train_0427.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K013",
+        "pred_bbox": [
+          863,
+          758,
+          1000,
+          851
+        ]
+      }
+    ],
+    "persp_train_0437.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2285",
+        "pred_bbox": [
+          265,
+          877,
+          455,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0438.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-203",
+        "gt_bbox": [
+          17,
+          737,
+          152,
+          791
+        ]
+      }
+    ],
+    "persp_train_0452.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2019",
+        "pred_bbox": [
+          143,
+          867,
+          353,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0458.jpg": [
+      {
+        "type": "text_error",
+        "gt": "C280",
+        "pred": "C286",
+        "error_type": "字符错检",
+        "details": "字符替换: 0->6",
+        "iou": 0.8578067942901405,
+        "gt_bbox": [
+          792,
+          596,
+          954,
+          701
+        ],
+        "pred_bbox": [
+          795,
+          599,
+          947,
+          708
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "279",
+        "pred_bbox": [
+          420,
+          841,
+          620,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0460.jpg": [
+      {
+        "type": "text_error",
+        "gt": "K217",
+        "pred": "K277",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 1; 多余字符: 7",
+        "iou": 0.905125525815181,
+        "gt_bbox": [
+          507,
+          821,
+          768,
+          964
+        ],
+        "pred_bbox": [
+          511,
+          821,
+          765,
+          954
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "K278",
+        "pred_bbox": [
+          907,
+          714,
+          1000,
+          770
+        ]
+      }
+    ],
+    "persp_train_0469.jpg": [
+      {
+        "type": "text_error",
+        "gt": "3094026",
+        "pred": "3004023",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->0, 6->3",
+        "iou": 0.8714132559752791,
+        "gt_bbox": [
+          877,
+          710,
+          971,
+          874
+        ],
+        "pred_bbox": [
+          875,
+          720,
+          972,
+          867
+        ]
+      }
+    ],
+    "persp_train_0470.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2139",
+        "pred_bbox": [
+          207,
+          859,
+          395,
+          998
+        ]
+      }
+    ],
+    "persp_train_0472.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2202",
+        "pred_bbox": [
+          210,
+          695,
+          425,
+          754
+        ]
+      }
+    ],
+    "persp_train_0474.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0361",
+        "pred_bbox": [
+          609,
+          16,
+          635,
+          64
+        ]
+      }
+    ],
+    "persp_train_0485.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "023",
+        "pred_bbox": [
+          35,
+          905,
+          223,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0503.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-2104",
+        "pred": "0-3104",
+        "error_type": "字符错检",
+        "details": "字符替换: 2->3",
+        "iou": 0.8324915824915825,
+        "gt_bbox": [
+          284,
+          865,
+          416,
+          946
+        ],
+        "pred_bbox": [
+          285,
+          869,
+          414,
+          938
+        ]
+      }
+    ],
+    "persp_train_0508.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-162",
+        "gt_bbox": [
+          298,
+          776,
+          334,
+          799
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-102",
+        "pred_bbox": [
+          425,
+          856,
+          490,
+          894
+        ]
+      }
+    ],
+    "persp_train_0515.jpg": [
+      {
+        "type": "text_error",
+        "gt": "1061",
+        "pred": "1901",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 6; 多余字符: 9",
+        "iou": 0.9103958242714224,
+        "gt_bbox": [
+          139,
+          548,
+          230,
+          572
+        ],
+        "pred_bbox": [
+          135,
+          548,
+          231,
+          571
+        ]
+      }
+    ],
+    "persp_train_0530.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-1164",
+        "pred": "0-1184",
+        "error_type": "字符错检",
+        "details": "字符替换: 6->8",
+        "iou": 0.9083171206225681,
+        "gt_bbox": [
+          96,
+          692,
+          194,
+          775
+        ],
+        "pred_bbox": [
+          100,
+          691,
+          190,
+          775
+        ]
+      }
+    ],
+    "persp_train_0545.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K020",
+        "pred_bbox": [
+          348,
+          796,
+          630,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0547.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "110",
+        "pred_bbox": [
+          0,
+          495,
+          261,
+          589
+        ]
+      }
+    ],
+    "persp_train_0563.jpg": [
+      {
+        "type": "missing",
+        "gt": "H11",
+        "gt_bbox": [
+          71,
+          697,
+          227,
+          776
+        ]
+      }
+    ],
+    "persp_train_0571.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1234",
+        "pred_bbox": [
+          0,
+          464,
+          150,
+          565
+        ]
+      }
+    ],
+    "persp_train_0582.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1459",
+        "pred_bbox": [
+          302,
+          149,
+          328,
+          179
+        ]
+      }
+    ],
+    "persp_train_0583.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1C179",
+        "pred_bbox": [
+          425,
+          729,
+          722,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0590.jpg": [
+      {
+        "type": "text_error",
+        "gt": "K117",
+        "pred": "K17",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 1",
+        "iou": 0.5691476872505283,
+        "gt_bbox": [
+          414,
+          636,
+          521,
+          670
+        ],
+        "pred_bbox": [
+          410,
+          646,
+          515,
+          675
+        ]
+      }
+    ],
+    "persp_train_0592.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-221",
+        "pred": "221",
+        "error_type": "内容缺失",
+        "details": "缺失字符: -",
+        "iou": 0.9291044776119403,
+        "gt_bbox": [
+          499,
+          698,
+          587,
+          765
+        ],
+        "pred_bbox": [
+          502,
+          698,
+          585,
+          764
+        ]
+      }
+    ],
+    "persp_train_0599.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2265",
+        "pred_bbox": [
+          706,
+          700,
+          822,
+          756
+        ]
+      }
+    ],
+    "persp_train_0605.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-21",
+        "gt_bbox": [
+          100,
+          825,
+          330,
+          995
+        ]
+      }
+    ],
+    "persp_train_0606.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H116",
+        "pred_bbox": [
+          360,
+          729,
+          745,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0610.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2006",
+        "pred_bbox": [
+          548,
+          778,
+          710,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0620.jpg": [
+      {
+        "type": "text_error",
+        "gt": "K166",
+        "pred": "K180",
+        "error_type": "字符错检|内容缺失|多余字符",
+        "details": "字符替换: 6->8; 缺失字符: 6; 多余字符: 0",
+        "iou": 0.8180674671240709,
+        "gt_bbox": [
+          502,
+          778,
+          661,
+          888
+        ],
+        "pred_bbox": [
+          506,
+          789,
+          652,
+          887
+        ]
+      }
+    ],
+    "persp_train_0629.jpg": [
+      {
+        "type": "text_error",
+        "gt": "C-031",
+        "pred": "C-401",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 3; 多余字符: 4",
+        "iou": 0.8131147540983606,
+        "gt_bbox": [
+          234,
+          720,
+          300,
+          792
+        ],
+        "pred_bbox": [
+          238,
+          720,
+          302,
+          784
+        ]
+      }
+    ],
+    "persp_train_0641.jpg": [
+      {
+        "type": "text_error",
+        "gt": "K001",
+        "pred": "K01",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 0",
+        "iou": 0.8447098976109215,
+        "gt_bbox": [
+          101,
+          714,
+          261,
+          824
+        ],
+        "pred_bbox": [
+          111,
+          708,
+          255,
+          826
+        ]
+      }
+    ],
+    "persp_train_0645.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-162",
+        "pred_bbox": [
+          875,
+          599,
+          1000,
+          704
+        ]
+      }
+    ],
+    "persp_train_0657.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K010",
+        "pred_bbox": [
+          595,
+          846,
+          819,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0658.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-1015",
+        "gt_bbox": [
+          713,
+          783,
+          875,
+          823
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-1015",
+        "pred_bbox": [
+          713,
+          736,
+          875,
+          768
+        ]
+      }
+    ],
+    "persp_train_0659.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2123",
+        "pred_bbox": [
+          0,
+          781,
+          260,
+          970
+        ]
+      }
+    ],
+    "persp_train_0673.jpg": [
+      {
+        "type": "missing",
+        "gt": "0898",
+        "gt_bbox": [
+          37,
+          750,
+          201,
+          816
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0899",
+        "pred_bbox": [
+          447,
+          784,
+          610,
+          829
+        ]
+      }
+    ],
+    "persp_train_0698.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K02",
+        "pred_bbox": [
+          309,
+          798,
+          403,
+          871
+        ]
+      }
+    ],
+    "persp_train_0701.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-1452",
+        "pred": "0-1450",
+        "error_type": "字符错检",
+        "details": "字符替换: 2->0",
+        "iou": 0.907798833819242,
+        "gt_bbox": [
+          185,
+          758,
+          283,
+          814
+        ],
+        "pred_bbox": [
+          189,
+          758,
+          283,
+          811
+        ]
+      }
+    ],
+    "persp_train_0704.jpg": [
+      {
+        "type": "missing",
+        "gt": "B11",
+        "gt_bbox": [
+          459,
+          700,
+          658,
+          823
+        ]
+      }
+    ],
+    "persp_train_0706.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "B081",
+        "pred_bbox": [
+          345,
+          901,
+          557,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0711.jpg": [
+      {
+        "type": "text_error",
+        "gt": "558",
+        "pred": "578",
+        "error_type": "字符错检",
+        "details": "字符替换: 5->7",
+        "iou": 0.8683206106870229,
+        "gt_bbox": [
+          321,
+          700,
+          537,
+          831
+        ],
+        "pred_bbox": [
+          325,
+          708,
+          535,
+          825
+        ]
+      },
+      {
+        "type": "missing",
+        "gt": "0559",
+        "gt_bbox": [
+          520,
+          49,
+          542,
+          73
+        ]
+      }
+    ],
+    "persp_train_0716.jpg": [
+      {
+        "type": "text_error",
+        "gt": "2140",
+        "pred": "3140",
+        "error_type": "字符错检",
+        "details": "字符替换: 2->3",
+        "iou": 0.9153082919914954,
+        "gt_bbox": [
+          215,
+          889,
+          297,
+          952
+        ],
+        "pred_bbox": [
+          215,
+          886,
+          298,
+          954
+        ]
+      }
+    ],
+    "persp_train_0720.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-1497",
+        "pred": "0-149",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 7",
+        "iou": 0.8877316587532547,
+        "gt_bbox": [
+          194,
+          796,
+          279,
+          872
+        ],
+        "pred_bbox": [
+          193,
+          801,
+          278,
+          870
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-148",
+        "pred_bbox": [
+          115,
+          729,
+          169,
+          767
+        ]
+      }
+    ],
+    "persp_train_0734.jpg": [
+      {
+        "type": "missing",
+        "gt": "4-5",
+        "gt_bbox": [
+          861,
+          459,
+          987,
+          591
+        ]
+      }
+    ],
+    "persp_train_0741.jpg": [
+      {
+        "type": "text_error",
+        "gt": "K173",
+        "pred": "K113",
+        "error_type": "字符错检",
+        "details": "字符替换: 7->1",
+        "iou": 0.825795841653941,
+        "gt_bbox": [
+          129,
+          752,
+          235,
+          830
+        ],
+        "pred_bbox": [
+          127,
+          751,
+          224,
+          826
+        ]
+      },
+      {
+        "type": "text_error",
+        "gt": "K174",
+        "pred": "K114",
+        "error_type": "字符错检",
+        "details": "字符替换: 7->1",
+        "iou": 0.8019844693701467,
+        "gt_bbox": [
+          274,
+          842,
+          443,
+          972
+        ],
+        "pred_bbox": [
+          265,
+          854,
+          445,
+          964
+        ]
+      }
+    ],
+    "persp_train_0756.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K148",
+        "pred_bbox": [
+          847,
+          738,
+          1000,
+          821
+        ]
+      }
+    ],
+    "persp_train_0768.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2369",
+        "pred_bbox": [
+          325,
+          881,
+          522,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0772.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1116",
+        "pred_bbox": [
+          164,
+          875,
+          355,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0774.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "166",
+        "pred_bbox": [
+          148,
+          889,
+          463,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0776.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "152",
+        "pred_bbox": [
+          480,
+          931,
+          638,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0782.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2867",
+        "pred_bbox": [
+          95,
+          881,
+          265,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0792.jpg": [
+      {
+        "type": "text_error",
+        "gt": "E020",
+        "pred": "E02",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 0",
+        "iou": 0.735020468924451,
+        "gt_bbox": [
+          174,
+          836,
+          357,
+          920
+        ],
+        "pred_bbox": [
+          195,
+          841,
+          345,
+          925
+        ]
+      }
+    ],
+    "persp_train_0798.jpg": [
+      {
+        "type": "text_error",
+        "gt": "B150",
+        "pred": "B130",
+        "error_type": "字符错检",
+        "details": "字符替换: 5->3",
+        "iou": 0.9722516828640073,
+        "gt_bbox": [
+          438,
+          512,
+          649,
+          729
+        ],
+        "pred_bbox": [
+          438,
+          511,
+          645,
+          730
+        ]
+      }
+    ],
+    "persp_train_0801.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1264",
+        "pred_bbox": [
+          0,
+          589,
+          103,
+          646
+        ]
+      }
+    ],
+    "persp_train_0803.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2512",
+        "pred_bbox": [
+          0,
+          719,
+          222,
+          908
+        ]
+      }
+    ],
+    "persp_train_0811.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K148",
+        "pred_bbox": [
+          399,
+          869,
+          665,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0819.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C20",
+        "pred_bbox": [
+          470,
+          711,
+          720,
+          978
+        ]
+      }
+    ],
+    "persp_train_0821.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H001",
+        "pred_bbox": [
+          168,
+          811,
+          625,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0822.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "G02",
+        "pred_bbox": [
+          347,
+          801,
+          485,
+          885
+        ]
+      }
+    ],
+    "persp_train_0842.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2215",
+        "pred_bbox": [
+          433,
+          804,
+          635,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0849.jpg": [
+      {
+        "type": "missing",
+        "gt": "534",
+        "gt_bbox": [
+          184,
+          650,
+          461,
+          766
+        ]
+      }
+    ],
+    "persp_train_0850.jpg": [
+      {
+        "type": "missing",
+        "gt": "0291",
+        "gt_bbox": [
+          184,
+          762,
+          288,
+          896
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0791",
+        "pred_bbox": [
+          11,
+          78,
+          35,
+          103
+        ]
+      }
+    ],
+    "persp_train_0859.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H134",
+        "pred_bbox": [
+          349,
+          865,
+          620,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0868.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1891",
+        "pred_bbox": [
+          241,
+          729,
+          502,
+          991
+        ]
+      }
+    ],
+    "persp_train_0872.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "B045",
+        "pred_bbox": [
+          38,
+          854,
+          350,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0881.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "62",
+        "pred_bbox": [
+          367,
+          869,
+          557,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0885.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "215",
+        "pred_bbox": [
+          491,
+          821,
+          686,
+          929
+        ]
+      }
+    ],
+    "persp_train_0898.jpg": [
+      {
+        "type": "text_error",
+        "gt": "B-063",
+        "pred": "B063",
+        "error_type": "内容缺失",
+        "details": "缺失字符: -",
+        "iou": 0.8815769522365429,
+        "gt_bbox": [
+          358,
+          594,
+          534,
+          667
+        ],
+        "pred_bbox": [
+          363,
+          599,
+          534,
+          669
+        ]
+      }
+    ],
+    "persp_train_0899.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2116",
+        "pred_bbox": [
+          395,
+          899,
+          609,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0901.jpg": [
+      {
+        "type": "text_error",
+        "gt": "924",
+        "pred": "024",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->0",
+        "iou": 0.8964345028025742,
+        "gt_bbox": [
+          498,
+          577,
+          743,
+          726
+        ],
+        "pred_bbox": [
+          489,
+          574,
+          743,
+          718
+        ]
+      }
+    ],
+    "persp_train_0908.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-21088",
+        "pred": "-21089",
+        "error_type": "字符错检",
+        "details": "字符替换: 8->9",
+        "iou": 0.9096479500891266,
+        "gt_bbox": [
+          463,
+          852,
+          837,
+          996
+        ],
+        "pred_bbox": [
+          475,
+          854,
+          830,
+          992
+        ]
+      }
+    ],
+    "persp_train_0919.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A107",
+        "pred_bbox": [
+          663,
+          929,
+          857,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0935.jpg": [
+      {
+        "type": "text_error",
+        "gt": "B-112",
+        "pred": "B-212",
+        "error_type": "字符错检",
+        "details": "字符替换: 1->2",
+        "iou": 0.8971291866028708,
+        "gt_bbox": [
+          377,
+          673,
+          438,
+          754
+        ],
+        "pred_bbox": [
+          378,
+          679,
+          439,
+          754
+        ]
+      }
+    ],
+    "persp_train_0947.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A211",
+        "pred_bbox": [
+          295,
+          921,
+          422,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0964.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A027",
+        "pred_bbox": [
+          601,
+          885,
+          796,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0977.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "B095",
+        "pred_bbox": [
+          175,
+          834,
+          487,
+          1000
+        ]
+      }
+    ],
+    "persp_train_0982.jpg": [
+      {
+        "type": "text_error",
+        "gt": "510",
+        "pred": "050",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 1; 多余字符: 0",
+        "iou": 0.8696358467578178,
+        "gt_bbox": [
+          406,
+          654,
+          582,
+          727
+        ],
+        "pred_bbox": [
+          405,
+          649,
+          583,
+          732
+        ]
+      }
+    ],
+    "persp_train_0987.jpg": [
+      {
+        "type": "text_error",
+        "gt": "1-031",
+        "pred": "1-321",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 0; 多余字符: 2",
+        "iou": 0.3769230769230769,
+        "gt_bbox": [
+          393,
+          114,
+          433,
+          166
+        ],
+        "pred_bbox": [
+          399,
+          133,
+          427,
+          161
+        ]
+      },
+      {
+        "type": "missing",
+        "gt": "1-32",
+        "gt_bbox": [
+          638,
+          785,
+          900,
+          924
+        ]
+      }
+    ],
+    "persp_train_0991.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1240",
+        "pred_bbox": [
+          875,
+          441,
+          1000,
+          551
+        ]
+      }
+    ],
+    "persp_train_0996.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "B-073",
+        "pred_bbox": [
+          497,
+          668,
+          615,
+          795
+        ]
+      }
+    ],
+    "persp_train_1012.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-1063",
+        "gt_bbox": [
+          379,
+          354,
+          795,
+          373
+        ]
+      },
+      {
+        "type": "missing",
+        "gt": "0-1064",
+        "gt_bbox": [
+          1247,
+          351,
+          1706,
+          370
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-1063",
+        "pred_bbox": [
+          417,
+          180,
+          435,
+          365
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-1064",
+        "pred_bbox": [
+          417,
+          630,
+          435,
+          792
+        ]
+      }
+    ],
+    "persp_train_1016.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-34",
+        "pred_bbox": [
+          0,
+          666,
+          96,
+          735
+        ]
+      }
+    ],
+    "persp_train_1021.jpg": [
+      {
+        "type": "text_error",
+        "gt": "C-035A",
+        "pred": "C-035",
+        "error_type": "内容缺失",
+        "details": "缺失字符: A",
+        "iou": 0.8950515911133146,
+        "gt_bbox": [
+          362,
+          618,
+          667,
+          927
+        ],
+        "pred_bbox": [
+          377,
+          624,
+          663,
+          936
+        ]
+      }
+    ],
+    "persp_train_1023.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0695",
+        "pred_bbox": [
+          719,
+          10,
+          762,
+          50
+        ]
+      }
+    ],
+    "persp_train_1033.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "119",
+        "pred_bbox": [
+          495,
+          821,
+          715,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1041.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "55",
+        "pred_bbox": [
+          432,
+          964,
+          517,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1045.jpg": [
+      {
+        "type": "text_error",
+        "gt": "H098",
+        "pred": "A098",
+        "error_type": "字符错检",
+        "details": "字符替换: H->A",
+        "iou": 0.8209483368719037,
+        "gt_bbox": [
+          267,
+          787,
+          350,
+          886
+        ],
+        "pred_bbox": [
+          270,
+          790,
+          353,
+          877
+        ]
+      },
+      {
+        "type": "text_error",
+        "gt": "H097",
+        "pred": "A097",
+        "error_type": "字符错检",
+        "details": "字符替换: H->A",
+        "iou": 0.5647058823529412,
+        "gt_bbox": [
+          236,
+          690,
+          311,
+          758
+        ],
+        "pred_bbox": [
+          247,
+          708,
+          307,
+          756
+        ]
+      },
+      {
+        "type": "missing",
+        "gt": "H09",
+        "gt_bbox": [
+          236,
+          690,
+          311,
+          758
+        ]
+      }
+    ],
+    "persp_train_1047.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-275",
+        "pred_bbox": [
+          567,
+          745,
+          713,
+          807
+        ]
+      }
+    ],
+    "persp_train_1048.jpg": [
+      {
+        "type": "missing",
+        "gt": "16",
+        "gt_bbox": [
+          607,
+          655,
+          657,
+          686
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "16",
+        "pred_bbox": [
+          217,
+          789,
+          287,
+          829
+        ]
+      }
+    ],
+    "persp_train_1057.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-152",
+        "pred": "C-182",
+        "error_type": "字符错检",
+        "details": "字符替换: 0->C, 5->8",
+        "iou": 0.8640956311370428,
+        "gt_bbox": [
+          381,
+          876,
+          473,
+          943
+        ],
+        "pred_bbox": [
+          380,
+          877,
+          475,
+          950
+        ]
+      }
+    ],
+    "persp_train_1065.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A092",
+        "pred_bbox": [
+          487,
+          951,
+          645,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1073.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "G015",
+        "pred_bbox": [
+          327,
+          586,
+          666,
+          996
+        ]
+      }
+    ],
+    "persp_train_1078.jpg": [
+      {
+        "type": "text_error",
+        "gt": "032",
+        "pred": "323",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 0; 多余字符: 3",
+        "iou": 0.8404755471494191,
+        "gt_bbox": [
+          727,
+          841,
+          894,
+          950
+        ],
+        "pred_bbox": [
+          735,
+          839,
+          886,
+          944
+        ]
+      }
+    ],
+    "persp_train_1084.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-21069",
+        "pred": "-21699",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 0; 多余字符: 9",
+        "iou": 0.9513462446858763,
+        "gt_bbox": [
+          195,
+          780,
+          348,
+          889
+        ],
+        "pred_bbox": [
+          196,
+          783,
+          349,
+          890
+        ]
+      }
+    ],
+    "persp_train_1105.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2288",
+        "pred_bbox": [
+          470,
+          745,
+          652,
+          863
+        ]
+      }
+    ],
+    "persp_train_1120.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H005",
+        "pred_bbox": [
+          799,
+          544,
+          998,
+          654
+        ]
+      }
+    ],
+    "persp_train_1125.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H101",
+        "pred_bbox": [
+          475,
+          795,
+          753,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1131.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-1573",
+        "pred_bbox": [
+          188,
+          861,
+          418,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1135.jpg": [
+      {
+        "type": "text_error",
+        "gt": "11173",
+        "pred": "-11173",
+        "error_type": "多余字符",
+        "details": "多余字符: -",
+        "iou": 0.9141032464076636,
+        "gt_bbox": [
+          540,
+          562,
+          657,
+          641
+        ],
+        "pred_bbox": [
+          538,
+          565,
+          653,
+          641
+        ]
+      }
+    ],
+    "persp_train_1136.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "B146",
+        "pred_bbox": [
+          150,
+          461,
+          340,
+          564
+        ]
+      }
+    ],
+    "persp_train_1137.jpg": [
+      {
+        "type": "text_error",
+        "gt": "6-83",
+        "pred": "6-03",
+        "error_type": "字符错检",
+        "details": "字符替换: 8->0",
+        "iou": 0.7919254658385093,
+        "gt_bbox": [
+          174,
+          733,
+          266,
+          803
+        ],
+        "pred_bbox": [
+          177,
+          736,
+          262,
+          796
+        ]
+      },
+      {
+        "type": "missing",
+        "gt": "6-82",
+        "gt_bbox": [
+          294,
+          836,
+          440,
+          959
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "6-02",
+        "pred_bbox": [
+          341,
+          156,
+          365,
+          189
+        ]
+      }
+    ],
+    "persp_train_1139.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "297",
+        "pred_bbox": [
+          300,
+          929,
+          433,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1144.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K148",
+        "pred_bbox": [
+          125,
+          269,
+          175,
+          324
+        ]
+      }
+    ],
+    "persp_train_1159.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "145A",
+        "pred_bbox": [
+          465,
+          660,
+          738,
+          829
+        ]
+      }
+    ],
+    "persp_train_1163.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C174",
+        "pred_bbox": [
+          213,
+          695,
+          504,
+          996
+        ]
+      }
+    ],
+    "persp_train_1165.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "B139",
+        "pred_bbox": [
+          0,
+          449,
+          81,
+          518
+        ]
+      }
+    ],
+    "persp_train_1169.jpg": [
+      {
+        "type": "text_error",
+        "gt": "195",
+        "pred": "196",
+        "error_type": "字符错检",
+        "details": "字符替换: 5->6",
+        "iou": 0.783625730994152,
+        "gt_bbox": [
+          193,
+          774,
+          343,
+          851
+        ],
+        "pred_bbox": [
+          195,
+          771,
+          335,
+          841
+        ]
+      }
+    ],
+    "persp_train_1171.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H122",
+        "pred_bbox": [
+          323,
+          829,
+          585,
+          1000
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "H120",
+        "pred_bbox": [
+          0,
+          663,
+          95,
+          724
+        ]
+      }
+    ],
+    "persp_train_1188.jpg": [
+      {
+        "type": "text_error",
+        "gt": "1-1438",
+        "pred": "1-1433",
+        "error_type": "字符错检",
+        "details": "字符替换: 8->3",
+        "iou": 0.9045283134561731,
+        "gt_bbox": [
+          809,
+          686,
+          990,
+          859
+        ],
+        "pred_bbox": [
+          804,
+          691,
+          993,
+          854
+        ]
+      }
+    ],
+    "persp_train_1190.jpg": [
+      {
+        "type": "text_error",
+        "gt": "2207",
+        "pred": "2307",
+        "error_type": "字符错检",
+        "details": "字符替换: 2->3",
+        "iou": 0.8385049365303244,
+        "gt_bbox": [
+          899,
+          868,
+          985,
+          926
+        ],
+        "pred_bbox": [
+          903,
+          866,
+          988,
+          930
+        ]
+      }
+    ],
+    "persp_train_1193.jpg": [
+      {
+        "type": "text_error",
+        "gt": "193",
+        "pred": "183",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->8",
+        "iou": 0.5528196981731534,
+        "gt_bbox": [
+          546,
+          602,
+          576,
+          643
+        ],
+        "pred_bbox": [
+          545,
+          609,
+          570,
+          638
+        ]
+      }
+    ],
+    "persp_train_1195.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-2268",
+        "pred": "0-2269",
+        "error_type": "字符错检",
+        "details": "字符替换: 8->9",
+        "iou": 0.9486309119710342,
+        "gt_bbox": [
+          454,
+          558,
+          585,
+          657
+        ],
+        "pred_bbox": [
+          453,
+          560,
+          587,
+          656
+        ]
+      }
+    ],
+    "persp_train_1202.jpg": [
+      {
+        "type": "missing",
+        "gt": "-1C19",
+        "gt_bbox": [
+          629,
+          522,
+          934,
+          771
+        ]
+      }
+    ],
+    "persp_train_1210.jpg": [
+      {
+        "type": "text_error",
+        "gt": "B160",
+        "pred": "B10",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 6",
+        "iou": 0.7957559681697612,
+        "gt_bbox": [
+          238,
+          276,
+          354,
+          354
+        ],
+        "pred_bbox": [
+          245,
+          279,
+          345,
+          351
+        ]
+      }
+    ],
+    "persp_train_1220.jpg": [
+      {
+        "type": "missing",
+        "gt": "100",
+        "gt_bbox": [
+          726,
+          654,
+          865,
+          715
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "007",
+        "pred_bbox": [
+          0,
+          865,
+          275,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1231.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2822",
+        "pred_bbox": [
+          725,
+          875,
+          960,
+          991
+        ]
+      }
+    ],
+    "persp_train_1251.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1154",
+        "pred_bbox": [
+          325,
+          871,
+          473,
+          984
+        ]
+      }
+    ],
+    "persp_train_1255.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1344",
+        "pred_bbox": [
+          461,
+          904,
+          592,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1260.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2780",
+        "pred_bbox": [
+          295,
+          895,
+          497,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1263.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1-48",
+        "pred_bbox": [
+          461,
+          664,
+          599,
+          806
+        ]
+      }
+    ],
+    "persp_train_1280.jpg": [
+      {
+        "type": "text_error",
+        "gt": "B026",
+        "pred": "B-026",
+        "error_type": "多余字符",
+        "details": "多余字符: -",
+        "iou": 0.8511777301927195,
+        "gt_bbox": [
+          624,
+          795,
+          729,
+          905
+        ],
+        "pred_bbox": [
+          620,
+          789,
+          733,
+          901
+        ]
+      }
+    ],
+    "persp_train_1285.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-160",
+        "pred_bbox": [
+          219,
+          770,
+          470,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1289.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "4-3",
+        "pred_bbox": [
+          0,
+          679,
+          121,
+          738
+        ]
+      }
+    ],
+    "persp_train_1317.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-23",
+        "gt_bbox": [
+          496,
+          841,
+          636,
+          977
+        ]
+      }
+    ],
+    "persp_train_1323.jpg": [
+      {
+        "type": "text_error",
+        "gt": "3-23",
+        "pred": "3-22",
+        "error_type": "字符错检",
+        "details": "字符替换: 3->2",
+        "iou": 0.6632899555832619,
+        "gt_bbox": [
+          718,
+          640,
+          874,
+          718
+        ],
+        "pred_bbox": [
+          723,
+          635,
+          856,
+          704
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "3-23",
+        "pred_bbox": [
+          633,
+          79,
+          656,
+          109
+        ]
+      }
+    ],
+    "persp_train_1347.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K04",
+        "pred_bbox": [
+          714,
+          454,
+          865,
+          544
+        ]
+      }
+    ],
+    "persp_train_1353.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1C194",
+        "pred_bbox": [
+          130,
+          829,
+          469,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1360.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-1213",
+        "pred": "0-1219",
+        "error_type": "字符错检",
+        "details": "字符替换: 3->9",
+        "iou": 0.8567059041616462,
+        "gt_bbox": [
+          818,
+          881,
+          936,
+          960
+        ],
+        "pred_bbox": [
+          819,
+          875,
+          945,
+          960
+        ]
+      }
+    ],
+    "persp_train_1362.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "007",
+        "pred_bbox": [
+          0,
+          784,
+          105,
+          851
+        ]
+      }
+    ],
+    "persp_train_1378.jpg": [
+      {
+        "type": "missing",
+        "gt": "K154",
+        "gt_bbox": [
+          249,
+          792,
+          440,
+          935
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "K0077",
+        "pred_bbox": [
+          735,
+          286,
+          761,
+          311
+        ]
+      }
+    ],
+    "persp_train_1385.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-2590",
+        "pred": "0-2596",
+        "error_type": "字符错检",
+        "details": "字符替换: 0->6",
+        "iou": 0.948371956585509,
+        "gt_bbox": [
+          801,
+          674,
+          984,
+          728
+        ],
+        "pred_bbox": [
+          799,
+          675,
+          985,
+          729
+        ]
+      }
+    ],
+    "persp_train_1404.jpg": [
+      {
+        "type": "text_error",
+        "gt": "1427",
+        "pred": "1121",
+        "error_type": "字符错检",
+        "details": "字符替换: 4->1, 7->1",
+        "iou": 0.5432123014759527,
+        "gt_bbox": [
+          168,
+          452,
+          514,
+          649
+        ],
+        "pred_bbox": [
+          275,
+          446,
+          524,
+          614
+        ]
+      }
+    ],
+    "persp_train_1416.jpg": [
+      {
+        "type": "text_error",
+        "gt": "B160",
+        "pred": "B150",
+        "error_type": "字符错检",
+        "details": "字符替换: 6->5",
+        "iou": 0.8117654413603401,
+        "gt_bbox": [
+          545,
+          727,
+          824,
+          899
+        ],
+        "pred_bbox": [
+          548,
+          738,
+          813,
+          885
+        ]
+      }
+    ],
+    "persp_train_1426.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "4-081",
+        "pred_bbox": [
+          399,
+          809,
+          589,
+          901
+        ]
+      }
+    ],
+    "persp_train_1443.jpg": [
+      {
+        "type": "text_error",
+        "gt": "145",
+        "pred": "B15",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 4; 多余字符: B",
+        "iou": 0.8317354965585054,
+        "gt_bbox": [
+          734,
+          711,
+          847,
+          783
+        ],
+        "pred_bbox": [
+          745,
+          714,
+          846,
+          781
+        ]
+      }
+    ],
+    "persp_train_1446.jpg": [
+      {
+        "type": "text_error",
+        "gt": "30",
+        "pred": "32",
+        "error_type": "字符错检",
+        "details": "字符替换: 0->2",
+        "iou": 0.8687651331719128,
+        "gt_bbox": [
+          24,
+          943,
+          107,
+          989
+        ],
+        "pred_bbox": [
+          25,
+          941,
+          103,
+          991
+        ]
+      }
+    ],
+    "persp_train_1450.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1400",
+        "pred_bbox": [
+          419,
+          841,
+          538,
+          991
+        ]
+      }
+    ],
+    "persp_train_1452.jpg": [
+      {
+        "type": "text_error",
+        "gt": "094",
+        "pred": "084",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->8",
+        "iou": 0.8902661319722931,
+        "gt_bbox": [
+          233,
+          565,
+          457,
+          625
+        ],
+        "pred_bbox": [
+          228,
+          570,
+          455,
+          625
+        ]
+      }
+    ],
+    "persp_train_1454.jpg": [
+      {
+        "type": "missing",
+        "gt": "1-90",
+        "gt_bbox": [
+          347,
+          799,
+          535,
+          933
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "1-90",
+        "pred_bbox": [
+          355,
+          0,
+          395,
+          44
+        ]
+      }
+    ],
+    "persp_train_1457.jpg": [
+      {
+        "type": "missing",
+        "gt": "18",
+        "gt_bbox": [
+          482,
+          732,
+          593,
+          787
+        ]
+      }
+    ],
+    "persp_train_1474.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1246",
+        "pred_bbox": [
+          835,
+          451,
+          1000,
+          556
+        ]
+      }
+    ],
+    "persp_train_1476.jpg": [
+      {
+        "type": "text_error",
+        "gt": "A-016",
+        "pred": "A-065",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 1; 多余字符: 5",
+        "iou": 0.6333333333333333,
+        "gt_bbox": [
+          923,
+          522,
+          980,
+          602
+        ],
+        "pred_bbox": [
+          935,
+          523,
+          973,
+          599
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "17",
+        "pred_bbox": [
+          866,
+          916,
+          942,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1478.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A00",
+        "pred_bbox": [
+          41,
+          699,
+          132,
+          783
+        ]
+      }
+    ],
+    "persp_train_1480.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-1072",
+        "gt_bbox": [
+          498,
+          836,
+          638,
+          933
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-1062",
+        "pred_bbox": [
+          500,
+          781,
+          635,
+          851
+        ]
+      }
+    ],
+    "persp_train_1497.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "G01",
+        "pred_bbox": [
+          479,
+          724,
+          679,
+          796
+        ]
+      }
+    ],
+    "persp_train_1505.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2120",
+        "pred_bbox": [
+          166,
+          736,
+          328,
+          841
+        ]
+      }
+    ],
+    "persp_train_1507.jpg": [
+      {
+        "type": "text_error",
+        "gt": "3-4",
+        "pred": "3-1",
+        "error_type": "字符错检",
+        "details": "字符替换: 4->1",
+        "iou": 0.9165370658372214,
+        "gt_bbox": [
+          481,
+          809,
+          618,
+          941
+        ],
+        "pred_bbox": [
+          475,
+          811,
+          617,
+          944
+        ]
+      }
+    ],
+    "persp_train_1517.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A091",
+        "pred_bbox": [
+          0,
+          234,
+          100,
+          305
+        ]
+      }
+    ],
+    "persp_train_1522.jpg": [
+      {
+        "type": "text_error",
+        "gt": "237",
+        "pred": "23",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 7",
+        "iou": 0.9073379753615426,
+        "gt_bbox": [
+          353,
+          890,
+          443,
+          972
+        ],
+        "pred_bbox": [
+          353,
+          889,
+          441,
+          967
+        ]
+      }
+    ],
+    "persp_train_1526.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0763",
+        "pred_bbox": [
+          295,
+          698,
+          438,
+          760
+        ]
+      }
+    ],
+    "persp_train_1538.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-032",
+        "pred_bbox": [
+          527,
+          879,
+          625,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1542.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-2215",
+        "pred": "-2213",
+        "error_type": "字符错检",
+        "details": "字符替换: 5->3",
+        "iou": 0.9389442442230231,
+        "gt_bbox": [
+          431,
+          747,
+          537,
+          836
+        ],
+        "pred_bbox": [
+          432,
+          750,
+          535,
+          836
+        ]
+      }
+    ],
+    "persp_train_1552.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1-076",
+        "pred_bbox": [
+          533,
+          69,
+          555,
+          115
+        ]
+      }
+    ],
+    "persp_train_1564.jpg": [
+      {
+        "type": "text_error",
+        "gt": "279",
+        "pred": "219",
+        "error_type": "字符错检",
+        "details": "字符替换: 7->1",
+        "iou": 0.7601996901359959,
+        "gt_bbox": [
+          281,
+          765,
+          388,
+          818
+        ],
+        "pred_bbox": [
+          278,
+          771,
+          377,
+          817
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "28",
+        "pred_bbox": [
+          563,
+          934,
+          733,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1570.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2-045",
+        "pred_bbox": [
+          453,
+          19,
+          517,
+          81
+        ]
+      }
+    ],
+    "persp_train_1576.jpg": [
+      {
+        "type": "text_error",
+        "gt": "B063",
+        "pred": "B-063",
+        "error_type": "多余字符",
+        "details": "多余字符: -",
+        "iou": 0.9551708545959563,
+        "gt_bbox": [
+          499,
+          585,
+          685,
+          746
+        ],
+        "pred_bbox": [
+          497,
+          583,
+          687,
+          744
+        ]
+      }
+    ],
+    "persp_train_1579.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-164",
+        "gt_bbox": [
+          503,
+          763,
+          702,
+          829
+        ]
+      }
+    ],
+    "persp_train_1593.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1944",
+        "pred_bbox": [
+          706,
+          584,
+          955,
+          760
+        ]
+      }
+    ],
+    "persp_train_1603.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K014",
+        "pred_bbox": [
+          338,
+          725,
+          762,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1605.jpg": [
+      {
+        "type": "missing",
+        "gt": "368",
+        "gt_bbox": [
+          772,
+          905,
+          888,
+          967
+        ]
+      }
+    ],
+    "persp_train_1612.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-1092",
+        "gt_bbox": [
+          380,
+          827,
+          469,
+          893
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-1092",
+        "pred_bbox": [
+          380,
+          768,
+          468,
+          829
+        ]
+      }
+    ],
+    "persp_train_1631.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2204",
+        "pred_bbox": [
+          414,
+          929,
+          589,
+          1000
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-2202",
+        "pred_bbox": [
+          909,
+          699,
+          1000,
+          756
+        ]
+      }
+    ],
+    "persp_train_1660.jpg": [
+      {
+        "type": "missing",
+        "gt": "449",
+        "gt_bbox": [
+          752,
+          826,
+          948,
+          980
+        ]
+      }
+    ],
+    "persp_train_1662.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0843",
+        "pred": "843",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 0",
+        "iou": 0.6033940917661847,
+        "gt_bbox": [
+          655,
+          192,
+          698,
+          229
+        ],
+        "pred_bbox": [
+          658,
+          198,
+          690,
+          228
+        ]
+      }
+    ],
+    "persp_train_1667.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "B154",
+        "pred_bbox": [
+          277,
+          829,
+          612,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1670.jpg": [
+      {
+        "type": "missing",
+        "gt": "K02",
+        "gt_bbox": [
+          537,
+          695,
+          901,
+          913
+        ]
+      }
+    ],
+    "persp_train_1675.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K01",
+        "pred_bbox": [
+          177,
+          720,
+          291,
+          810
+        ]
+      }
+    ],
+    "persp_train_1676.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "002",
+        "pred_bbox": [
+          0,
+          798,
+          150,
+          864
+        ]
+      }
+    ],
+    "persp_train_1681.jpg": [
+      {
+        "type": "missing",
+        "gt": "1608",
+        "gt_bbox": [
+          493,
+          875,
+          660,
+          943
+        ]
+      }
+    ],
+    "persp_train_1703.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "123",
+        "pred_bbox": [
+          412,
+          944,
+          535,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1704.jpg": [
+      {
+        "type": "text_error",
+        "gt": "31",
+        "pred": "37",
+        "error_type": "字符错检",
+        "details": "字符替换: 1->7",
+        "iou": 0.6791497975708503,
+        "gt_bbox": [
+          863,
+          661,
+          996,
+          765
+        ],
+        "pred_bbox": [
+          865,
+          679,
+          987,
+          756
+        ]
+      },
+      {
+        "type": "text_error",
+        "gt": "29",
+        "pred": "31",
+        "error_type": "字符错检|内容缺失|多余字符",
+        "details": "字符替换: 9->3; 缺失字符: 2; 多余字符: 1",
+        "iou": 0.6216216216216216,
+        "gt_bbox": [
+          472,
+          455,
+          523,
+          485
+        ],
+        "pred_bbox": [
+          470,
+          451,
+          520,
+          478
+        ]
+      }
+    ],
+    "persp_train_1715.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1250",
+        "pred_bbox": [
+          631,
+          838,
+          789,
+          945
+        ]
+      }
+    ],
+    "persp_train_1719.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "F114",
+        "pred_bbox": [
+          615,
+          754,
+          1000,
+          986
+        ]
+      }
+    ],
+    "persp_train_1721.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "D015",
+        "pred_bbox": [
+          234,
+          738,
+          513,
+          998
+        ]
+      }
+    ],
+    "persp_train_1725.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "24",
+        "pred_bbox": [
+          14,
+          733,
+          163,
+          778
+        ]
+      }
+    ],
+    "persp_train_1727.jpg": [
+      {
+        "type": "text_error",
+        "gt": "166",
+        "pred": "156",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 6; 多余字符: 5",
+        "iou": 0.8257180156657964,
+        "gt_bbox": [
+          184,
+          762,
+          301,
+          827
+        ],
+        "pred_bbox": [
+          183,
+          765,
+          299,
+          820
+        ]
+      }
+    ],
+    "persp_train_1743.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-21155",
+        "pred_bbox": [
+          105,
+          920,
+          280,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1744.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-154",
+        "gt_bbox": [
+          81,
+          662,
+          196,
+          703
+        ]
+      }
+    ],
+    "persp_train_1746.jpg": [
+      {
+        "type": "missing",
+        "gt": "0046",
+        "gt_bbox": [
+          740,
+          493,
+          836,
+          518
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0946",
+        "pred_bbox": [
+          767,
+          61,
+          794,
+          90
+        ]
+      }
+    ],
+    "persp_train_1758.jpg": [
+      {
+        "type": "text_error",
+        "gt": "239",
+        "pred": "23",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 9",
+        "iou": 0.9357969391564016,
+        "gt_bbox": [
+          0,
+          698,
+          109,
+          790
+        ],
+        "pred_bbox": [
+          0,
+          698,
+          114,
+          792
+        ]
+      }
+    ],
+    "persp_train_1761.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "C-035",
+        "pred_bbox": [
+          160,
+          646,
+          241,
+          704
+        ]
+      }
+    ],
+    "persp_train_1763.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-2327",
+        "pred": "-2297",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 3; 多余字符: 9",
+        "iou": 0.7877237851662404,
+        "gt_bbox": [
+          347,
+          812,
+          572,
+          898
+        ],
+        "pred_bbox": [
+          367,
+          811,
+          567,
+          889
+        ]
+      }
+    ],
+    "persp_train_1767.jpg": [
+      {
+        "type": "missing",
+        "gt": "0-1566",
+        "gt_bbox": [
+          760,
+          643,
+          910,
+          694
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "1568",
+        "pred_bbox": [
+          0,
+          790,
+          143,
+          846
+        ]
+      }
+    ],
+    "persp_train_1769.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1732",
+        "pred_bbox": [
+          288,
+          690,
+          611,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1795.jpg": [
+      {
+        "type": "text_error",
+        "gt": "H090",
+        "pred": "H096",
+        "error_type": "字符错检",
+        "details": "字符替换: 0->6",
+        "iou": 0.8679706601466992,
+        "gt_bbox": [
+          764,
+          590,
+          977,
+          743
+        ],
+        "pred_bbox": [
+          760,
+          599,
+          977,
+          734
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "1089",
+        "pred_bbox": [
+          395,
+          819,
+          693,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1796.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2228",
+        "pred_bbox": [
+          799,
+          702,
+          920,
+          728
+        ]
+      }
+    ],
+    "persp_train_1797.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "894",
+        "pred_bbox": [
+          75,
+          854,
+          389,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1800.jpg": [
+      {
+        "type": "text_error",
+        "gt": "132046",
+        "pred": "1007",
+        "error_type": "字符错检|内容缺失|多余字符",
+        "details": "字符替换: 6->0; 缺失字符: 324; 多余字符: 7",
+        "iou": 0.7950097847358122,
+        "gt_bbox": [
+          225,
+          680,
+          371,
+          764
+        ],
+        "pred_bbox": [
+          225,
+          685,
+          355,
+          760
+        ]
+      }
+    ],
+    "persp_train_1815.jpg": [
+      {
+        "type": "text_error",
+        "gt": "24054",
+        "pred": "24064",
+        "error_type": "字符错检",
+        "details": "字符替换: 5->6",
+        "iou": 0.7555555555555555,
+        "gt_bbox": [
+          448,
+          807,
+          664,
+          942
+        ],
+        "pred_bbox": [
+          451,
+          819,
+          655,
+          927
+        ]
+      },
+      {
+        "type": "missing",
+        "gt": "240",
+        "gt_bbox": [
+          448,
+          807,
+          664,
+          942
+        ]
+      }
+    ],
+    "persp_train_1826.jpg": [
+      {
+        "type": "text_error",
+        "gt": "020",
+        "pred": "026",
+        "error_type": "字符错检",
+        "details": "字符替换: 0->6",
+        "iou": 0.3270883222989153,
+        "gt_bbox": [
+          392,
+          421,
+          528,
+          458
+        ],
+        "pred_bbox": [
+          399,
+          440,
+          532,
+          473
+        ]
+      },
+      {
+        "type": "text_error",
+        "gt": "019",
+        "pred": "018",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->8",
+        "iou": 0.2111994469408918,
+        "gt_bbox": [
+          742,
+          402,
+          892,
+          442
+        ],
+        "pred_bbox": [
+          750,
+          429,
+          891,
+          461
+        ]
+      }
+    ],
+    "persp_train_1836.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C167",
+        "pred_bbox": [
+          417,
+          675,
+          767,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1838.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C167",
+        "pred_bbox": [
+          851,
+          583,
+          1000,
+          700
+        ]
+      }
+    ],
+    "persp_train_1849.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "13073",
+        "pred_bbox": [
+          769,
+          908,
+          943,
+          975
+        ]
+      }
+    ],
+    "persp_train_1860.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "3-71",
+        "pred_bbox": [
+          179,
+          688,
+          338,
+          758
+        ]
+      }
+    ],
+    "persp_train_1879.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2144",
+        "pred_bbox": [
+          0,
+          593,
+          102,
+          651
+        ]
+      }
+    ],
+    "persp_train_1887.jpg": [
+      {
+        "type": "text_error",
+        "gt": "D-061",
+        "pred": "D-06",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 1",
+        "iou": 0.7710714285714285,
+        "gt_bbox": [
+          496,
+          555,
+          656,
+          695
+        ],
+        "pred_bbox": [
+          505,
+          564,
+          641,
+          691
+        ]
+      }
+    ],
+    "persp_train_1888.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2382",
+        "pred_bbox": [
+          0,
+          771,
+          115,
+          841
+        ]
+      }
+    ],
+    "persp_train_1899.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H084",
+        "pred_bbox": [
+          302,
+          725,
+          658,
+          1000
+        ]
+      }
+    ],
+    "persp_train_1903.jpg": [
+      {
+        "type": "missing",
+        "gt": "-1213",
+        "gt_bbox": [
+          0,
+          770,
+          129,
+          800
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "-1213",
+        "pred_bbox": [
+          0,
+          720,
+          130,
+          750
+        ]
+      }
+    ],
+    "persp_train_1920.jpg": [
+      {
+        "type": "text_error",
+        "gt": "C370",
+        "pred": "C307",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 0; 多余字符: 0",
+        "iou": 0.9473173042757314,
+        "gt_bbox": [
+          257,
+          739,
+          461,
+          937
+        ],
+        "pred_bbox": [
+          253,
+          734,
+          460,
+          936
+        ]
+      }
+    ],
+    "persp_train_1941.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "C-029",
+        "pred_bbox": [
+          360,
+          745,
+          457,
+          845
+        ]
+      }
+    ],
+    "persp_train_1950.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C182",
+        "pred_bbox": [
+          611,
+          571,
+          1000,
+          904
+        ]
+      }
+    ],
+    "persp_train_1953.jpg": [
+      {
+        "type": "text_error",
+        "gt": "1012",
+        "pred": "1812",
+        "error_type": "字符错检",
+        "details": "字符替换: 0->8",
+        "iou": 0.8798252477829943,
+        "gt_bbox": [
+          278,
+          742,
+          491,
+          886
+        ],
+        "pred_bbox": [
+          285,
+          754,
+          491,
+          885
+        ]
+      }
+    ],
+    "persp_train_1954.jpg": [
+      {
+        "type": "text_error",
+        "gt": "E060",
+        "pred": "E069",
+        "error_type": "字符错检",
+        "details": "字符替换: 0->9",
+        "iou": 0.9217449217449217,
+        "gt_bbox": [
+          5,
+          726,
+          187,
+          825
+        ],
+        "pred_bbox": [
+          10,
+          729,
+          183,
+          825
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "E050",
+        "pred_bbox": [
+          219,
+          834,
+          520,
+          991
+        ]
+      }
+    ],
+    "persp_train_1961.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "C-052",
+        "pred_bbox": [
+          243,
+          875,
+          422,
+          1000
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "C-053",
+        "pred_bbox": [
+          715,
+          613,
+          810,
+          677
+        ]
+      }
+    ],
+    "persp_train_1975.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "7-090",
+        "pred_bbox": [
+          727,
+          0,
+          810,
+          74
+        ]
+      }
+    ],
+    "persp_train_1994.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0495",
+        "pred_bbox": [
+          497,
+          668,
+          605,
+          722
+        ]
+      }
+    ],
+    "persp_train_1995.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2241",
+        "pred_bbox": [
+          0,
+          649,
+          95,
+          717
+        ]
+      }
+    ],
+    "persp_train_2001.jpg": [
+      {
+        "type": "text_error",
+        "gt": "931",
+        "pred": "031",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->0",
+        "iou": 0.9522374734962615,
+        "gt_bbox": [
+          247,
+          626,
+          410,
+          732
+        ],
+        "pred_bbox": [
+          249,
+          625,
+          410,
+          735
+        ]
+      }
+    ],
+    "persp_train_2009.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-227",
+        "pred_bbox": [
+          208,
+          369,
+          452,
+          430
+        ]
+      }
+    ],
+    "persp_train_2010.jpg": [
+      {
+        "type": "text_error",
+        "gt": "E00",
+        "pred": "E001",
+        "error_type": "多余字符",
+        "details": "多余字符: 1",
+        "iou": 0.8588500173190163,
+        "gt_bbox": [
+          437,
+          787,
+          612,
+          915
+        ],
+        "pred_bbox": [
+          438,
+          785,
+          615,
+          901
+        ]
+      }
+    ],
+    "persp_train_2022.jpg": [
+      {
+        "type": "text_error",
+        "gt": "16094",
+        "pred": "16024",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->2",
+        "iou": 0.7495601173020527,
+        "gt_bbox": [
+          350,
+          822,
+          502,
+          908
+        ],
+        "pred_bbox": [
+          360,
+          836,
+          502,
+          912
+        ]
+      }
+    ],
+    "persp_train_2024.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-11170",
+        "pred_bbox": [
+          925,
+          513,
+          1000,
+          604
+        ]
+      }
+    ],
+    "persp_train_2030.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-1186",
+        "pred_bbox": [
+          551,
+          838,
+          807,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2032.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "171",
+        "pred_bbox": [
+          253,
+          798,
+          335,
+          846
+        ]
+      }
+    ],
+    "persp_train_2034.jpg": [
+      {
+        "type": "missing",
+        "gt": "1-9",
+        "gt_bbox": [
+          290,
+          828,
+          424,
+          925
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "1-009",
+        "pred_bbox": [
+          377,
+          20,
+          415,
+          69
+        ]
+      }
+    ],
+    "persp_train_2036.jpg": [
+      {
+        "type": "text_error",
+        "gt": "2-11",
+        "pred": "2-111",
+        "error_type": "多余字符",
+        "details": "多余字符: 1",
+        "iou": 0.8635367762128325,
+        "gt_bbox": [
+          796,
+          599,
+          886,
+          670
+        ],
+        "pred_bbox": [
+          796,
+          601,
+          885,
+          663
+        ]
+      },
+      {
+        "type": "text_error",
+        "gt": "2-12",
+        "pred": "2-112",
+        "error_type": "多余字符",
+        "details": "多余字符: 1",
+        "iou": 0.7924651924651924,
+        "gt_bbox": [
+          639,
+          688,
+          757,
+          788
+        ],
+        "pred_bbox": [
+          635,
+          698,
+          758,
+          780
+        ]
+      }
+    ],
+    "persp_train_2045.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-1566",
+        "pred_bbox": [
+          163,
+          798,
+          480,
+          996
+        ]
+      }
+    ],
+    "persp_train_2065.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1109",
+        "pred_bbox": [
+          0,
+          889,
+          285,
+          984
+        ]
+      }
+    ],
+    "persp_train_2066.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1899",
+        "pred_bbox": [
+          627,
+          695,
+          1000,
+          946
+        ]
+      }
+    ],
+    "persp_train_2076.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-1C160",
+        "pred": "-1C260",
+        "error_type": "字符错检",
+        "details": "字符替换: 1->2",
+        "iou": 0.9410767274268758,
+        "gt_bbox": [
+          77,
+          518,
+          198,
+          594
+        ],
+        "pred_bbox": [
+          77,
+          520,
+          197,
+          596
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "-1C26",
+        "pred_bbox": [
+          458,
+          795,
+          761,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2077.jpg": [
+      {
+        "type": "text_error",
+        "gt": "ZC01076",
+        "pred": "2C01076",
+        "error_type": "字符错检",
+        "details": "字符替换: Z->2",
+        "iou": 0.9074409104172746,
+        "gt_bbox": [
+          437,
+          699,
+          884,
+          929
+        ],
+        "pred_bbox": [
+          441,
+          699,
+          867,
+          918
+        ]
+      }
+    ],
+    "persp_train_2079.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-2558",
+        "pred": "0-2568",
+        "error_type": "字符错检",
+        "details": "字符替换: 5->6",
+        "iou": 0.9067925347222222,
+        "gt_bbox": [
+          447,
+          688,
+          575,
+          832
+        ],
+        "pred_bbox": [
+          448,
+          694,
+          570,
+          831
+        ]
+      }
+    ],
+    "persp_train_2080.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "069",
+        "pred_bbox": [
+          399,
+          891,
+          553,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2082.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1-46",
+        "pred_bbox": [
+          558,
+          829,
+          760,
+          954
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "1-45",
+        "pred_bbox": [
+          218,
+          699,
+          324,
+          754
+        ]
+      }
+    ],
+    "persp_train_2085.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H14",
+        "pred_bbox": [
+          375,
+          918,
+          557,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2095.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-65",
+        "pred_bbox": [
+          0,
+          590,
+          118,
+          675
+        ]
+      }
+    ],
+    "persp_train_2102.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "021",
+        "pred_bbox": [
+          65,
+          880,
+          197,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2103.jpg": [
+      {
+        "type": "text_error",
+        "gt": "2-1",
+        "pred": "21",
+        "error_type": "内容缺失",
+        "details": "缺失字符: -",
+        "iou": 0.41203315637515137,
+        "gt_bbox": [
+          778,
+          911,
+          928,
+          981
+        ],
+        "pred_bbox": [
+          791,
+          925,
+          870,
+          984
+        ]
+      }
+    ],
+    "persp_train_2109.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "F019",
+        "pred_bbox": [
+          265,
+          765,
+          557,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2117.jpg": [
+      {
+        "type": "missing",
+        "gt": "13076",
+        "gt_bbox": [
+          78,
+          871,
+          342,
+          975
+        ]
+      }
+    ],
+    "persp_train_2124.jpg": [
+      {
+        "type": "text_error",
+        "gt": " -21098",
+        "pred": "-21098",
+        "error_type": "内容缺失",
+        "details": "缺失字符:  ",
+        "iou": 0.9349807682175035,
+        "gt_bbox": [
+          338,
+          724,
+          507,
+          830
+        ],
+        "pred_bbox": [
+          338,
+          725,
+          509,
+          835
+        ]
+      }
+    ],
+    "persp_train_2127.jpg": [
+      {
+        "type": "text_error",
+        "gt": "002",
+        "pred": "K002",
+        "error_type": "多余字符",
+        "details": "多余字符: K",
+        "iou": 0.9039468385018123,
+        "gt_bbox": [
+          398,
+          779,
+          467,
+          850
+        ],
+        "pred_bbox": [
+          399,
+          778,
+          466,
+          846
+        ]
+      }
+    ],
+    "persp_train_2134.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "109",
+        "pred_bbox": [
+          175,
+          819,
+          420,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2135.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-2820",
+        "pred": "-2320",
+        "error_type": "字符错检",
+        "details": "字符替换: 8->3",
+        "iou": 0.8194782608695652,
+        "gt_bbox": [
+          316,
+          840,
+          440,
+          900
+        ],
+        "pred_bbox": [
+          313,
+          843,
+          444,
+          906
+        ]
+      }
+    ],
+    "persp_train_2136.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-21081",
+        "pred_bbox": [
+          441,
+          651,
+          543,
+          711
+        ]
+      }
+    ],
+    "persp_train_2163.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H101",
+        "pred_bbox": [
+          855,
+          671,
+          1000,
+          775
+        ]
+      }
+    ],
+    "persp_train_2164.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-026",
+        "pred_bbox": [
+          585,
+          884,
+          786,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2169.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2266",
+        "pred_bbox": [
+          144,
+          554,
+          295,
+          644
+        ]
+      }
+    ],
+    "persp_train_2181.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2360",
+        "pred_bbox": [
+          445,
+          889,
+          645,
+          1000
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "-2361",
+        "pred_bbox": [
+          199,
+          719,
+          275,
+          760
+        ]
+      }
+    ],
+    "persp_train_2193.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2-073",
+        "pred_bbox": [
+          313,
+          729,
+          500,
+          969
+        ]
+      }
+    ],
+    "persp_train_2198.jpg": [
+      {
+        "type": "text_error",
+        "gt": "ZC014086",
+        "pred": "ZC01403",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 86; 多余字符: 3",
+        "iou": 0.9713311134573215,
+        "gt_bbox": [
+          628,
+          700,
+          758,
+          793
+        ],
+        "pred_bbox": [
+          627,
+          699,
+          758,
+          792
+        ]
+      }
+    ],
+    "persp_train_2204.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2993",
+        "pred_bbox": [
+          165,
+          819,
+          402,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2206.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-1350",
+        "pred_bbox": [
+          351,
+          914,
+          553,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2211.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "6-161",
+        "pred_bbox": [
+          571,
+          854,
+          891,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2212.jpg": [
+      {
+        "type": "text_error",
+        "gt": "29058",
+        "pred": "20058",
+        "error_type": "字符错检",
+        "details": "字符替换: 9->0",
+        "iou": 0.824623745819398,
+        "gt_bbox": [
+          394,
+          552,
+          670,
+          656
+        ],
+        "pred_bbox": [
+          402,
+          561,
+          665,
+          651
+        ]
+      }
+    ],
+    "persp_train_2218.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2-014",
+        "pred_bbox": [
+          275,
+          118,
+          312,
+          153
+        ]
+      }
+    ],
+    "persp_train_2219.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "K032",
+        "pred_bbox": [
+          831,
+          724,
+          1000,
+          792
+        ]
+      }
+    ],
+    "persp_train_2226.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C53",
+        "pred_bbox": [
+          923,
+          569,
+          1000,
+          660
+        ]
+      }
+    ],
+    "persp_train_2230.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "08",
+        "pred_bbox": [
+          312,
+          881,
+          449,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2232.jpg": [
+      {
+        "type": "missing",
+        "gt": "140",
+        "gt_bbox": [
+          199,
+          377,
+          332,
+          455
+        ]
+      }
+    ],
+    "persp_train_2235.jpg": [
+      {
+        "type": "text_error",
+        "gt": "250",
+        "pred": "0250",
+        "error_type": "多余字符",
+        "details": "多余字符: 0",
+        "iou": 0.7953111717596528,
+        "gt_bbox": [
+          58,
+          794,
+          275,
+          1000
+        ],
+        "pred_bbox": [
+          65,
+          798,
+          241,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2244.jpg": [
+      {
+        "type": "text_error",
+        "gt": "224",
+        "pred": "-224",
+        "error_type": "多余字符",
+        "details": "多余字符: -",
+        "iou": 0.7674831380901669,
+        "gt_bbox": [
+          805,
+          753,
+          899,
+          810
+        ],
+        "pred_bbox": [
+          799,
+          754,
+          899,
+          800
+        ]
+      }
+    ],
+    "persp_train_2245.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1398",
+        "pred_bbox": [
+          445,
+          831,
+          589,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2247.jpg": [
+      {
+        "type": "text_error",
+        "gt": "H089",
+        "pred": "H09",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 8",
+        "iou": 0.8875,
+        "gt_bbox": [
+          374,
+          568,
+          446,
+          647
+        ],
+        "pred_bbox": [
+          373,
+          571,
+          445,
+          643
+        ]
+      }
+    ],
+    "persp_train_2248.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-1569",
+        "pred": "0-1589",
+        "error_type": "字符错检",
+        "details": "字符替换: 6->8",
+        "iou": 0.872954014029618,
+        "gt_bbox": [
+          837,
+          593,
+          966,
+          676
+        ],
+        "pred_bbox": [
+          833,
+          596,
+          963,
+          680
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-1587",
+        "pred_bbox": [
+          0,
+          630,
+          133,
+          725
+        ]
+      }
+    ],
+    "persp_train_2252.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "053",
+        "pred_bbox": [
+          0,
+          838,
+          396,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2257.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-2303",
+        "pred_bbox": [
+          0,
+          554,
+          61,
+          606
+        ]
+      }
+    ],
+    "persp_train_2261.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-1301",
+        "pred_bbox": [
+          0,
+          733,
+          333,
+          970
+        ]
+      }
+    ],
+    "persp_train_2271.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "G196",
+        "pred_bbox": [
+          847,
+          745,
+          933,
+          780
+        ]
+      }
+    ],
+    "persp_train_2274.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "128",
+        "pred_bbox": [
+          58,
+          851,
+          307,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2278.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1903",
+        "pred_bbox": [
+          0,
+          434,
+          99,
+          544
+        ]
+      }
+    ],
+    "persp_train_2283.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1919",
+        "pred_bbox": [
+          548,
+          829,
+          799,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2289.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1155",
+        "pred_bbox": [
+          355,
+          798,
+          515,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2293.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "13055",
+        "pred_bbox": [
+          815,
+          885,
+          1000,
+          960
+        ]
+      }
+    ],
+    "persp_train_2297.jpg": [
+      {
+        "type": "text_error",
+        "gt": "D090",
+        "pred": "0090",
+        "error_type": "字符错检",
+        "details": "字符替换: D->0",
+        "iou": 0.6056191467221644,
+        "gt_bbox": [
+          719,
+          814,
+          905,
+          969
+        ],
+        "pred_bbox": [
+          719,
+          836,
+          899,
+          933
+        ]
+      }
+    ],
+    "persp_train_2308.jpg": [
+      {
+        "type": "text_error",
+        "gt": "1132037",
+        "pred": "2023",
+        "error_type": "内容缺失|多余字符",
+        "details": "缺失字符: 1137; 多余字符: 2",
+        "iou": 0.6109022556390977,
+        "gt_bbox": [
+          263,
+          663,
+          396,
+          747
+        ],
+        "pred_bbox": [
+          280,
+          675,
+          385,
+          740
+        ]
+      }
+    ],
+    "persp_train_2310.jpg": [
+      {
+        "type": "text_error",
+        "gt": "0-226",
+        "pred": "0-453",
+        "error_type": "字符错检|内容缺失|多余字符",
+        "details": "字符替换: 6->4; 缺失字符: 22; 多余字符: 53",
+        "iou": 0.8938334392879848,
+        "gt_bbox": [
+          117,
+          673,
+          312,
+          794
+        ],
+        "pred_bbox": [
+          120,
+          675,
+          310,
+          786
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "0-226",
+        "pred_bbox": [
+          459,
+          841,
+          745,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2314.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-2501",
+        "pred_bbox": [
+          277,
+          905,
+          473,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2319.jpg": [
+      {
+        "type": "missing",
+        "gt": "0027",
+        "gt_bbox": [
+          513,
+          487,
+          630,
+          529
+        ]
+      },
+      {
+        "type": "missing",
+        "gt": "0026",
+        "gt_bbox": [
+          871,
+          476,
+          965,
+          517
+        ]
+      }
+    ],
+    "persp_train_2322.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H122",
+        "pred_bbox": [
+          399,
+          903,
+          617,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2324.jpg": [
+      {
+        "type": "text_error",
+        "gt": "C092",
+        "pred": "2092",
+        "error_type": "字符错检",
+        "details": "字符替换: C->2",
+        "iou": 0.8924243539718766,
+        "gt_bbox": [
+          159,
+          696,
+          386,
+          963
+        ],
+        "pred_bbox": [
+          158,
+          695,
+          393,
+          984
+        ]
+      }
+    ],
+    "persp_train_2328.jpg": [
+      {
+        "type": "text_error",
+        "gt": "-033A",
+        "pred": "-033",
+        "error_type": "内容缺失",
+        "details": "缺失字符: A",
+        "iou": 0.928396694214876,
+        "gt_bbox": [
+          351,
+          764,
+          589,
+          1000
+        ],
+        "pred_bbox": [
+          347,
+          758,
+          597,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2336.jpg": [
+      {
+        "type": "text_error",
+        "gt": "D008",
+        "pred": "008",
+        "error_type": "内容缺失",
+        "details": "缺失字符: D",
+        "iou": 0.9071748878923767,
+        "gt_bbox": [
+          534,
+          626,
+          658,
+          714
+        ],
+        "pred_bbox": [
+          536,
+          629,
+          655,
+          716
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "009",
+        "pred_bbox": [
+          278,
+          834,
+          447,
+          984
+        ]
+      }
+    ],
+    "persp_train_2340.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2-64",
+        "pred_bbox": [
+          399,
+          775,
+          595,
+          885
+        ]
+      }
+    ],
+    "persp_train_2343.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1569",
+        "pred_bbox": [
+          218,
+          761,
+          458,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2351.jpg": [
+      {
+        "type": "text_error",
+        "gt": "196",
+        "pred": "96",
+        "error_type": "内容缺失",
+        "details": "缺失字符: 1",
+        "iou": 0.5986394557823129,
+        "gt_bbox": [
+          184,
+          798,
+          416,
+          963
+        ],
+        "pred_bbox": [
+          234,
+          831,
+          410,
+          966
+        ]
+      }
+    ],
+    "persp_train_2354.jpg": [
+      {
+        "type": "text_error",
+        "gt": "D113",
+        "pred": "D-113",
+        "error_type": "多余字符",
+        "details": "多余字符: -",
+        "iou": 0.8425270803331038,
+        "gt_bbox": [
+          731,
+          596,
+          853,
+          725
+        ],
+        "pred_bbox": [
+          730,
+          609,
+          847,
+          726
+        ]
+      },
+      {
+        "type": "hallucination",
+        "pred": "114",
+        "pred_bbox": [
+          544,
+          811,
+          712,
+          998
+        ]
+      }
+    ],
+    "persp_train_2363.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1150",
+        "pred_bbox": [
+          635,
+          881,
+          777,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2380.jpg": [
+      {
+        "type": "text_error",
+        "gt": "603",
+        "pred": "040",
+        "error_type": "字符错检|内容缺失|多余字符",
+        "details": "字符替换: 3->4; 缺失字符: 6; 多余字符: 0",
+        "iou": 0.8921423276501111,
+        "gt_bbox": [
+          232,
+          671,
+          319,
+          756
+        ],
+        "pred_bbox": [
+          230,
+          666,
+          320,
+          754
+        ]
+      }
+    ],
+    "persp_train_2401.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1C162",
+        "pred_bbox": [
+          255,
+          775,
+          665,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2406.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "047",
+        "pred_bbox": [
+          25,
+          936,
+          177,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2407.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-11102",
+        "pred_bbox": [
+          605,
+          825,
+          871,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2418.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "0-231",
+        "pred_bbox": [
+          358,
+          604,
+          610,
+          644
+        ]
+      }
+    ],
+    "persp_train_2446.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "H142",
+        "pred_bbox": [
+          765,
+          580,
+          1000,
+          700
+        ]
+      }
+    ],
+    "persp_train_2447.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1471",
+        "pred_bbox": [
+          477,
+          829,
+          665,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2452.jpg": [
+      {
+        "type": "missing",
+        "gt": "072",
+        "gt_bbox": [
+          457,
+          573,
+          652,
+          651
+        ]
+      }
+    ],
+    "persp_train_2456.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "A-093",
+        "pred_bbox": [
+          615,
+          881,
+          750,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2471.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "1600",
+        "pred_bbox": [
+          543,
+          908,
+          699,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2481.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "-1571",
+        "pred_bbox": [
+          873,
+          320,
+          1000,
+          425
+        ]
+      }
+    ],
+    "persp_train_2482.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "6-2",
+        "pred_bbox": [
+          699,
+          798,
+          907,
+          1000
+        ]
+      }
+    ],
+    "persp_train_2495.jpg": [
+      {
+        "type": "hallucination",
+        "pred": "2156",
+        "pred_bbox": [
+          0,
+          704,
+          91,
+          769
+        ]
+      }
+    ]
+  }
+}

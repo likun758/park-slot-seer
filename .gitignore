@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Editors
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+.env
+
+# Large or local artefacts (download from ModelScope / Hugging Face, see README)
+data/parking/
+pretrained/
+saves/
+outputs/

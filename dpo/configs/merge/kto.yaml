@@ -1,0 +1,10 @@
+# Merge the KTO LoRA adapter into the merged stage-3 model.
+# Usage: bash dpo/export.sh kto
+model_name_or_path: saves/merged/enable_vit_correct
+adapter_name_or_path: saves/kto
+template: qwen3_vl_nothink
+trust_remote_code: true
+export_dir: saves/merged/kto
+export_size: 5
+export_device: cpu
+export_legacy_format: false
