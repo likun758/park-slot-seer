@@ -36,6 +36,8 @@ bash dpo/evaluate.sh dpo                       # → outputs/dpo/
 
 ## 难样本挖掘
 
+![DPO 偏好数据的构建](../docs/images/dpo_data.svg)
+
 基座模型在修正后训练数据上的表现：
 
 | 数据 | 最大框准确率 |
@@ -45,8 +47,6 @@ bash dpo/evaluate.sh dpo                       # → outputs/dpo/
 | 透视增强 | 91.8 |
 
 参考预测在 `results/mining/`。
-
-![DPO 偏好数据的构建](../docs/images/dpo_data.svg)
 
 [`build_dpo_data.py`](build_dpo_data.py) 的规则如下：
 

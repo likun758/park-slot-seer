@@ -46,6 +46,8 @@ bash sft/mine_badcases.sh enable_vit        # 预测训练集及增强数据 →
 
 ### 用这个模型反过来清洗数据
 
+![数据清洗](../docs/images/data_cleaning.svg)
+
 模型在训练集上已经达到 97.2%，说明它记住了训练图片和标签的对应关系，即使标签是错的。因此对训练集先做增强，再看模型在这些"没见过"的图片上哪里出错：
 
 | 数据（enable_vit 模型） | 最大框准确率 | 预测文件 |
@@ -54,8 +56,6 @@ bash sft/mine_badcases.sh enable_vit        # 预测训练集及增强数据 →
 | crop 增强 | 85.0 | `results/enable_vit/mining/train_cut.json` |
 | 透视增强 | 90.2 | `results/enable_vit/mining/train_perspective.json` |
 | 测试集 | 87.0 | `results/enable_vit/test.json` |
-
-![数据清洗](../docs/images/data_cleaning.svg)
 
 三份训练集预测合计 673 个 bad case（`mining/badcases.json`），对应 477 张不同的原图；测试集有 62 个（`test_badcases.json`）。这里的 bad case 指输出了结果、但面积最大的框读错的图片，不包括整张图没有输出的情况。逐个人工复核后，修正了训练集 31 张、测试集 13 张的标注，修正记录见 [`data/corrections/`](../data/corrections/)。训练集的 31 处修正中，24 处所在的图片在 bad case 清单里，另外 7 处不在。
 

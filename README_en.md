@@ -45,6 +45,10 @@ Metric definitions, the full tables and the per-image analysis are in [`eval/`](
 
 ## Development process
 
+![Pipeline](docs/images/pipeline.svg)
+
+The diagram above shows the full pipeline (labelled in Chinese): the four columns are the four stage directories ([`data/`](data/README.md), [`sft/`](sft/README.md), [`dpo/`](dpo/README.md), [`eval/`](eval/README.md); their READMEs, in Chinese, give the details), and time runs from top to bottom.
+
 The pipeline is a self-iteration: each step answers a problem the previous one exposed.
 
 **① Language model only: stuck at 74%.** The raw labels are converted to ShareGPT and fine-tuned with LoRA (`lm`). However the hyper-parameters were tuned, largest-box accuracy stayed around 74%: LLaMA-Factory freezes the vision encoder by default, and generic visual features are not enough for numbers seen from afar, at an angle, or painted on the floor.
@@ -54,10 +58,6 @@ The pipeline is a self-iteration: each step answers a problem the previous one e
 **③ Clean the labels using the model's own mistakes.** On the test set, the images the model gets wrong are reviewed directly. The training set needs a detour: the model scores 97.2% on it and has memorised the wrong labels too. So the training images are augmented with crops and perspective transforms (used only to find errors, never for SFT), the model's mistakes on these unseen variants give 673 candidates, and a manual review fixes 31 training and 13 test images. The model is then retrained on the corrected labels (`enable_vit_correct`).
 
 **④ Preference optimisation on hard cases.** Most remaining errors are hard cases: distant, reflective or worn numbers. For finding a car, a wrong slot number is worse than none. `enable_vit_correct` predicts the training set and its augmentations; images whose largest box is wrong become hard cases (`chosen` = label, `rejected` = the model's wrong answer), mixed with easy cases at about 1:3, to train `dpo` and `kto` so that the model abstains when unsure.
-
-![Pipeline](docs/images/pipeline.svg)
-
-The diagram above shows the full pipeline (labelled in Chinese): the four columns are the four stage directories ([`data/`](data/README.md), [`sft/`](sft/README.md), [`dpo/`](dpo/README.md), [`eval/`](eval/README.md); their READMEs, in Chinese, give the details), and time runs from top to bottom.
 
 ## Lessons learned
 
