@@ -2,7 +2,7 @@
 
 English | [中文](README.md)
 
-Parking-slot number grounding with **Qwen3-VL-2B**: given a photo of an underground car park, the model returns every painted slot number with its bounding box, in Qwen3-VL's 0–1000 normalised coordinates.
+Parking-slot number grounding with **Qwen3-VL-2B**, for finding your car in an underground car park: given a photo, the model returns every painted slot number with its bounding box (in Qwen3-VL's 0–1000 normalised coordinates), so that a parking position can be recorded and found again. A 2B model was chosen so that it can run on device.
 
 ```json
 [{"text_content": "G194", "bbox_2d": [477, 656, 623, 821]}, {"text_content": "G195", "bbox_2d": [610, 538, 682, 609]}]
@@ -31,6 +31,7 @@ Scores on 500 test images with the corrected labels (`test_correct`). The main m
 | + KTO (`kto`) | **89.2** | 0.827 | 80.6 |
 | Gemini-3-Flash-Preview (zero-shot) | 78.0 | 0.266 | 35.4 |
 | Qwen3-VL-Plus (zero-shot) | 76.0 | 0.628 | 56.4 |
+| Doubao-Seed-2.0-Lite (zero-shot) | 74.6 | 0.626 | 56.0 |
 
 Findings (adjacent stages are compared per image with McNemar's test):
 
@@ -38,21 +39,35 @@ Findings (adjacent stages are compared per image with McNemar's test):
 - **The later stages are not significantly different.** DPO fixes 4 images of its base and breaks none (p = 0.12): consistent, but too few to be conclusive. DPO leads only on largest-box accuracy; `enable_vit` has the best end-to-end F1 and exact-match rate.
 - **Correcting the training labels gave no measurable gain.** The experiments recorded `enable_vit` 87.0 → `enable_vit_correct` 88.4, but the first was scored on the original test labels and the second on the corrected ones. On the same labels the two models score 88.8 and 88.4: the gain came entirely from correcting the *test* labels.
 - **Single-run noise is large.** Each model was trained once; retraining with corrected labels alone flipped the result on 28 images.
+- **The fine-tuned 2B model clearly beats zero-shot commercial models.** It is 11 pp ahead of the best of them (Gemini); all three stay below 80% and are not good enough to replace manual labelling and quality checks.
 
 Metric definitions, the full tables and the per-image analysis are in [`eval/`](eval/README.md).
 
 ## Method
 
-| Step | What happens | Details |
-|---|---|---|
-| ① Data | convert the raw labels to ShareGPT; build crop / perspective augmentations to show the model unseen views; apply 44 manual corrections (31 train, 13 test) | [`data/`](data/README.md) |
-| ② SFT | `lm` (language model only) → `enable_vit` (vision encoder unfrozen) → mine and review bad cases with `enable_vit` → `enable_vit_correct` (retrained on corrected labels) | [`sft/`](sft/README.md) |
-| ③ DPO / KTO | predict the training set with `enable_vit_correct`, pair the hard cases (largest box wrong) with easy ones, train `dpo` and `kto` | [`dpo/`](dpo/README.md) |
-| ④ Evaluation | score every model on the same labels, compare with zero-shot commercial baselines, run per-image paired tests | [`eval/`](eval/README.md) |
+The pipeline is a self-iteration: each step answers a problem the previous one exposed.
 
-The diagram below shows the full pipeline (labelled in Chinese): the four columns are the four stage directories, and time runs from top to bottom.
+**① Language model only: stuck at 74%.** The raw labels are converted to ShareGPT and fine-tuned with LoRA (`lm`). However the hyper-parameters were tuned, largest-box accuracy stayed around 74%: LLaMA-Factory freezes the vision encoder by default, and generic visual features are not enough for numbers seen from afar, at an angle, or painted on the floor.
+
+**② Unfreeze the vision encoder: +14 pp.** Unfreezing the vision encoder while keeping the projector frozen (`enable_vit`) lifts accuracy to 88.8, the only significant gain in the project.
+
+**③ Clean the labels using the model's own mistakes.** On the test set, the images the model gets wrong are reviewed directly. The training set needs a detour: the model scores 97.2% on it and has memorised the wrong labels too. So the training images are augmented with crops and perspective transforms (used only to find errors, never for SFT), the model's mistakes on these unseen variants give 673 candidates, and a manual review fixes 31 training and 13 test images. The model is then retrained on the corrected labels (`enable_vit_correct`).
+
+**④ Preference optimisation on hard cases.** Most remaining errors are hard cases: distant, reflective or worn numbers. For finding a car, a wrong slot number is worse than none. `enable_vit_correct` predicts the training set and its augmentations; images whose largest box is wrong become hard cases (`chosen` = label, `rejected` = the model's wrong answer), mixed with easy cases at about 1:3, to train `dpo` and `kto` so that the model abstains when unsure.
+
+The diagram below shows the full pipeline (labelled in Chinese): the four columns are the four stage directories ([`data/`](data/README.md), [`sft/`](sft/README.md), [`dpo/`](dpo/README.md), [`eval/`](eval/README.md); their READMEs, in Chinese, give the details), and time runs from top to bottom.
 
 ![Pipeline](docs/images/pipeline.svg)
+
+## Lessons
+
+- **How much of the vision side to unfreeze depends on the stage.** In SFT, unfreezing the projector as well made training unstable and overfit, so only the encoder is unfrozen; in DPO, unfreezing both was slightly better. ([sft](sft/README.md#阶段-2-enable_vit解冻视觉编码器), [dpo](dpo/README.md#训练参数))
+- **DPO runs for one epoch.** With 1, 2 and 3 epochs, more epochs raised precision but lowered recall, and F1 fell. ([dpo](dpo/README.md#训练参数))
+- **About one hard case to three easy ones.** 1:5 and 300–1,000 easy cases were tried; hard cases from crop augmentation lowered the score and are not used. ([dpo](dpo/README.md#难样本挖掘))
+- **Only geometric augmentation helps.** Crop and perspective work; colour changes, blur and rotation did not. ([data](data/README.md#3-数据增强augment_py))
+- **Compare models on the same test labels.** Otherwise label fixes pass for model gains, as with 87.0 → 88.4 above. ([eval](eval/README.md#结论))
+
+The first four come from tuning at the time; those comparison logs were not kept, and the repository holds results for the final configurations only.
 
 ## Requirements
 
