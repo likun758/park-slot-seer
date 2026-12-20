@@ -85,7 +85,7 @@
 <text x="36.0" y="633.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">.gitkeep</text>
 <rect x="152" y="552" width="136" height="136" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow)"/>
 <rect x="152" y="552" width="136" height="5" rx="2.5" fill="#F59E0B"/>
-<text x="164.0" y="578.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">Hub（私有）</text>
+<text x="164.0" y="578.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">Hub</text>
 <text x="164.0" y="599.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">ModelScope /</text>
 <text x="164.0" y="617.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">Hugging Face</text>
 <text x="164.0" y="635.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">数据集 · LoRA</text>

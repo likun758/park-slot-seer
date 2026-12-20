@@ -15,8 +15,7 @@ labels (sft/mine_badcases.sh) and hard cases (dpo/mine_hardcases.sh); the mined
 cases can then enter the DPO pairs (dpo/build_dpo_data.py).
 
 A dropped slot may still be readable in the image, so the model can "find" a slot
-that the label no longer has. Such cases are not model errors; see the
-``--augment-filter`` option of dpo/build_dpo_data.py.
+that the label no longer has. Such a case is a correct read, not a model error.
 """
 
 from __future__ import annotations

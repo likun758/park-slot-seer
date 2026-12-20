@@ -68,8 +68,8 @@
 <text x="579.0" y="674.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">找出模型仍会答错的样本</text>
 <rect x="565.0" y="712.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow)"/>
 <text x="579.0" y="732.0" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">build_dpo_data.py</text>
-<text x="579.0" y="752.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">155 难 + 412 简单 ≈ 1:2.7</text>
-<text x="579.0" y="769.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">⚠ 增强样本的过滤条件写反</text>
+<text x="579.0" y="752.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">训练 155 难 + 412 简单</text>
+<text x="579.0" y="769.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">发布原图上的 427 对</text>
 <rect x="565.0" y="807.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow)"/>
 <text x="579.0" y="827.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">dpo / kto</text>
 <rect x="728.0" y="812.0" width="42" height="21" rx="10.5" fill="#EDE9FE"/>
@@ -142,8 +142,8 @@
 <text x="579.0" y="470.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">最大框准确率</text>
 <text x="766.0" y="470.0" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">88.4 → 89.2</text>
 <text x="579.0" y="505.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">McNemar p = 0.12，不显著</text>
-<text x="579.0" y="529.0" font-size="11.5" font-weight="600" fill="#B91C1C" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">⚠ 140 对增强样本过滤写反：</text>
-<text x="579.0" y="547.0" font-size="11.5" font-weight="400" fill="#B91C1C" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">漏检增加不一定是“学会不答”</text>
+<text x="579.0" y="529.0" font-size="11.5" font-weight="600" fill="#B45309" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">⚠ 62 对训练数据倾向少报车位：</text>
+<text x="579.0" y="547.0" font-size="11.5" font-weight="400" fill="#B45309" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">漏检增加不一定是“学会不答”</text>
 <path d="M142.5,208.0 V235.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
 <path d="M250.0,270 H298.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
 <path d="M407.5,303.0 V330.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>

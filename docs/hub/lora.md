@@ -20,6 +20,6 @@ The LoRA adapters of every training stage of [park-slot-seer](https://github.com
 | `dpo/` | DPO on hard cases | merged `enable_vit_correct` | 89.2 |
 | `kto/` | KTO on hard cases | merged `enable_vit_correct` | 89.2 |
 
-The DPO and KTO adapters were trained on the released `train_dpo.json`, which has a known issue: 140 of its 567 pairs, built from augmented images, prefer an answer that omits a slot near the image border (see `dpo/README.md` in the code repository). Stages 2–4 are not significantly different from each other on the test set.
+The DPO and KTO adapters were trained on 567 preference pairs; the dataset's `train_dpo.json` holds the 427 of them on the original training images (see `dpo/README.md` in the code repository). Stages 2–4 are not significantly different from each other on the test set.
 
 To merge an adapter, put the folder at `saves/<stage>/` in the code repository and run `bash sft/export.sh <stage>` (or `bash dpo/export.sh dpo|kto`). DPO and KTO are trained on top of the merged stage-3 model, so merge `enable_vit_correct` first.

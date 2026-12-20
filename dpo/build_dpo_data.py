@@ -1,9 +1,8 @@
 """Build the DPO / KTO preference pairs: hard cases plus a sample of easy cases.
 
-    uv run python dpo/build_dpo_data.py                                   # from bash dpo/mine_hardcases.sh
-    uv run python dpo/build_dpo_data.py --mining-dir dpo/results/mining \\
-        --output outputs/dpo/train_dpo_reference.json                      # rebuild the released 567 pairs
-    uv run python dpo/build_dpo_data.py --augment-filter intended         # the corrected rule (see below)
+    uv run python dpo/build_dpo_data.py                        # from bash dpo/mine_hardcases.sh
+    uv run python dpo/build_dpo_data.py --mining-dir dpo/results/mining --original-images-only \\
+        --output outputs/dpo/train_dpo_reference.json            # rebuild the released 427 pairs
 
 Input: the stage-3 model's predictions in ``--mining-dir`` on the corrected training
 set (``train_correct.json``) and its augmentations (``train_cut_correct.json``,
@@ -19,20 +18,13 @@ are sampled from all three files with a fixed seed; pairs where both sides are
 empty are dropped. In most of them ``chosen`` and ``rejected`` name the same slots
 and differ only in box coordinates.
 
-**Augmented images and ``--augment-filter``.** An augmentation drops a slot from
-the label when the slot is cut by the image border, but the model may still read
-the visible part. Such a record has *more* predicted slots than labelled ones, and
-its label is missing a real slot, so it should not become a preference pair.
+**Augmented images.** On augmented images a record is used only when the model
+predicted more slots than the label has.
 
-* ``released`` (default) reproduces the published ``train_dpo.json``. The rule that
-  was actually run is the reverse of the intent: on augmented images it keeps
-  *only* the records with more predicted than labelled slots. All 140 augmented
-  pairs of the release (118 hard, 22 easy) are of this kind; in 109 of the 118 hard
-  ones the model read every labelled slot correctly and the extra box touches the
-  border in 106. These pairs prefer an answer that omits a visible slot.
-* ``intended`` keeps augmented records only when the model predicted *at most* as
-  many slots as the label. On the released mining predictions this gives 86 hard
-  + 383 easy pairs (with ``--num-easy 500``). It has not been trained or evaluated.
+**Released data.** With ``dpo/results/mining`` this builds the 567 pairs that the
+released DPO / KTO models were trained on (155 hard + 412 easy). 140 of them are
+on augmented images that were not kept, so the published ``train_dpo.json`` holds
+only the 427 pairs on the original training images: ``--original-images-only``.
 """
 
 from __future__ import annotations
@@ -66,23 +58,16 @@ def dpo_item(record: dict) -> dict:
     }
 
 
-AUGMENT_FILTERS = ("released", "intended")
+def _usable(record: dict, augmented: bool) -> bool:
+    """On augmented images, only records with more predicted slots than labelled ones are used."""
+    return not augmented or len(record["gt"]) < len(record["pred"])
 
 
-def _plausible(record: dict, augmented: bool, augment_filter: str = "released") -> bool:
-    """Whether an (augmented) record may become a preference pair; see the module docstring."""
-    if not augmented:
-        return True
-    if augment_filter == "released":
-        return len(record["gt"]) < len(record["pred"])
-    return len(record["gt"]) >= len(record["pred"])
-
-
-def hard_cases(paths: list[str], augment_filter: str = "released") -> list[dict]:
+def hard_cases(paths: list[str]) -> list[dict]:
     seen: set[str] = set()
     out = []
     for idx, path in enumerate(paths):
-        found = [r for r in load_json(path) if is_badcase(r) and _plausible(r, idx > 0, augment_filter)]
+        found = [r for r in load_json(path) if is_badcase(r) and _usable(r, idx > 0)]
         new = [r for r in found if image_id(r["image_path"]) not in seen]
         for r in new:
             seen.add(image_id(r["image_path"]))
@@ -91,13 +76,13 @@ def hard_cases(paths: list[str], augment_filter: str = "released") -> list[dict]
     return out
 
 
-def easy_cases(paths: list[str], exclude: set[str], k: int, seed: int, augment_filter: str = "released") -> list[dict]:
+def easy_cases(paths: list[str], exclude: set[str], k: int, seed: int) -> list[dict]:
     seen: set[str] = set()
     candidates = []
     for idx, path in enumerate(paths):
         for r in load_json(path):
             p = r["image_path"]
-            if p in exclude or p in seen or not _plausible(r, idx > 0, augment_filter) or is_badcase(r):
+            if p in exclude or p in seen or not _usable(r, idx > 0) or is_badcase(r):
                 continue
             candidates.append(r)
             seen.add(p)
@@ -108,19 +93,24 @@ def easy_cases(paths: list[str], exclude: set[str], k: int, seed: int, augment_f
     return out
 
 
+def is_original_image(path: str) -> bool:
+    return path.startswith("train_images/")
+
+
 def build(
-    mining_dir: str, num_easy: int = 500, seed: int = 42, augment_filter: str = "released"
+    mining_dir: str, num_easy: int = 500, seed: int = 42, original_images_only: bool = False
 ) -> tuple[list[dict], int, int]:
-    if augment_filter not in AUGMENT_FILTERS:
-        raise ValueError(f"augment_filter must be one of {AUGMENT_FILTERS}")
-    hard = hard_cases([os.path.join(mining_dir, f) for f in HARD_FILES], augment_filter)
-    easy = easy_cases(
-        [os.path.join(mining_dir, f) for f in EASY_FILES], {r["image_path"] for r in hard}, num_easy, seed, augment_filter
-    )
+    """Return (pairs, number of hard pairs, number of easy pairs)."""
+    hard = hard_cases([os.path.join(mining_dir, f) for f in HARD_FILES])
+    easy = easy_cases([os.path.join(mining_dir, f) for f in EASY_FILES], {r["image_path"] for r in hard}, num_easy, seed)
+    hard_paths = {r["image_path"] for r in hard}
     items = [dpo_item(r) for r in hard + easy]
     random.seed(seed)
     random.shuffle(items)
-    return items, len(hard), len(easy)
+    if original_images_only:
+        items = [i for i in items if is_original_image(i["images"][0])]
+    n_hard = sum(i["images"][0] in hard_paths for i in items)
+    return items, n_hard, len(items) - n_hard
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -129,13 +119,11 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--output", default="data/parking/train_dpo.json")
     ap.add_argument("--num-easy", type=int, default=500)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument(
-        "--augment-filter", choices=AUGMENT_FILTERS, default="released",
-        help="released: reproduce the published pairs; intended: drop augmented records whose label lost a visible slot",
-    )
+    ap.add_argument("--original-images-only", action="store_true",
+                    help="keep only pairs on the original training images (how train_dpo.json is published)")
     args = ap.parse_args(argv)
 
-    items, n_hard, n_easy = build(args.mining_dir, args.num_easy, args.seed, args.augment_filter)
+    items, n_hard, n_easy = build(args.mining_dir, args.num_easy, args.seed, args.original_images_only)
     dump_json(items, args.output)
     print(f"{len(items)} pairs ({n_hard} hard + {n_easy} easy) -> {args.output}")
 

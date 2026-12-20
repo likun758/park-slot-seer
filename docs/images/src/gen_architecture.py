@@ -132,7 +132,7 @@ def store(i, title, lines, y=sy, h=sh, accent="#0F172A", fill="#FFFFFF", stroke=
         text(x + 12, y + 47 + j * 18, s, 11.5, 400, "#475569")
 
 
-store(0, "Hub（私有）", ["ModelScope /", "Hugging Face", "数据集 · LoRA", "最终模型"], stroke="#F59E0B", fill="#FFFBEB")
+store(0, "Hub", ["ModelScope /", "Hugging Face", "数据集 · LoRA", "最终模型"], stroke="#F59E0B", fill="#FFFBEB")
 half = (sh - 10) / 2
 store(1, "pretrained/", ["基座模型 · 4 GB"], y=sy, h=half)
 store(1, "data/parking/", ["数据集 · 2.2 GB"], y=sy + half + 10, h=half)

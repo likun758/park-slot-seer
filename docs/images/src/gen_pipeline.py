@@ -9,7 +9,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape as esc
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT / "dpo"), str(ROOT / "eval")]
+sys.path[:0] = [str(ROOT / "dpo"), str(ROOT / "eval"), str(Path(__file__).resolve().parent)]
 import build_dpo_data  # noqa: E402
 from compare_stages import MODELS, TEST_CORRECT_LABELS, paired, score  # noqa: E402
 
@@ -21,7 +21,14 @@ _labels = label_map(str(TEST_CORRECT_LABELS))
 ACC = {stage or name: score(ROOT / path, _labels)["largest_box_accuracy"] * 100 for name, stage, path in MODELS}
 with contextlib.redirect_stdout(io.StringIO()):
     _, N_HARD, N_EASY = build_dpo_data.build(str(ROOT / "dpo/results/mining"))
+    _REL, _, _ = build_dpo_data.build(str(ROOT / "dpo/results/mining"), original_images_only=True)
+    _PERSP_HARD = [r for r in build_dpo_data.hard_cases([str(ROOT / "dpo/results/mining" / f) for f in build_dpo_data.HARD_FILES])
+                   if "perspective" in r["image_path"]]
     PAIR = next(r for r in paired() if (r["from"], r["to"]) == ("enable_vit_correct", "dpo"))
+from gen_analysis import dropped_slot_reads  # noqa: E402
+
+N_RELEASED = len(_REL)
+N_DROPPED = dropped_slot_reads(_PERSP_HARD, ROOT / "dpo/results/mining/train_correct.json")
 N_CORR = {s: len(load_json(ROOT / f"data/corrections/{s}.json")) for s in ("train", "test")}
 N_BAD = len(load_json(ROOT / "sft/results/enable_vit/mining/badcases.json"))
 
@@ -131,7 +138,7 @@ node("sft", 4, "mine_badcases.sh", ["预测训练集 + 增强数据", f"导出 {
 node("sft", 6, "enable_vit_correct", ["用修正后的标签重训", "DPO / KTO 的基座模型"], badge=f"{ACC['enable_vit_correct']:.1f}")
 
 node("dpo", 6, "mine_hardcases.sh", ["预测修正后训练集 + 增强", "找出模型仍会答错的样本"])
-node("dpo", 7, "build_dpo_data.py", [f"{N_HARD} 难 + {N_EASY} 简单 ≈ 1:{N_EASY / N_HARD:.1f}", "⚠ 增强样本的过滤条件写反"])
+node("dpo", 7, "build_dpo_data.py", [f"训练 {N_HARD} 难 + {N_EASY} 简单", f"发布原图上的 {N_RELEASED} 对"])
 node("dpo", 8, "dpo / kto", ["pref_ftx 0.2 · β 0.1 · 1 epoch", f"无中生有 {HALL_BASE} → {HALL_DPO}"], badge=f"{ACC['dpo']:.1f}")
 
 node("eval", 7, "baseline_commercial.py", [f"Qwen {QWEN:.1f} · Doubao {DOUBAO:.1f}", f"Gemini {GEMINI:.1f}（零样本）"])
@@ -178,8 +185,8 @@ for i, (k, v) in enumerate(rows_):
     text(dx0 + 14, y, k, 12, 400, "#475569", "start")
     text(dx0 + NW - 14, y, v, 12.5, 700, "#6D28D9", "end", mono=True)
 text(dx0 + 14, ty0 + 136, f"McNemar p = {PAIR['p']:.2f}，不显著", 11, 400, "#64748B", "start")
-text(dx0 + 14, ty0 + 160, "⚠ 140 对增强样本过滤写反：", 11.5, 600, "#B91C1C", "start")
-text(dx0 + 14, ty0 + 178, "漏检增加不一定是“学会不答”", 11.5, 400, "#B91C1C", "start")
+text(dx0 + 14, ty0 + 160, f"⚠ {N_DROPPED} 对训练数据倾向少报车位：", 11.5, 600, "#B45309", "start")
+text(dx0 + 14, ty0 + 178, "漏检增加不一定是“学会不答”", 11.5, 400, "#B45309", "start")
 
 # ------------------------------------------------------------------ arrows
 def r(lane):  # right edge of a node

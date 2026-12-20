@@ -24,6 +24,6 @@ data/parking/
 └── dataset_info.json                                 从 data/dataset_info.json 复制
 ```
 
-格式说明、清洗过程和已知问题见 [`data/README.md`](../README.md)。
+格式说明和清洗过程见 [`data/README.md`](../README.md)。
 
 用 `PSS_DATA_DIR=data/parking uv run pytest tests/test_data.py` 可以检查这里的标注文件能否由脚本逐字复现。

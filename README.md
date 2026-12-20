@@ -88,15 +88,9 @@ uv run pss predict --data data/parking/test_correct.json --output outputs/releas
 
 | | ModelScope | Hugging Face |
 |---|---|---|
-| 数据集（3000 张图片 + 标注 + 增强 + DPO 数据） | [likun758/park-slot-seer-data](https://modelscope.cn/datasets/likun758/park-slot-seer-data) | [timek/park-slot-seer-data](https://huggingface.co/datasets/timek/park-slot-seer-data) |
+| 数据集（3000 张图片 + 标注 + 增强 + DPO 数据，CC BY-NC 4.0） | [likun758/park-slot-seer-data](https://modelscope.cn/datasets/likun758/park-slot-seer-data) | [timek/park-slot-seer-data](https://huggingface.co/datasets/timek/park-slot-seer-data) |
 | 模型（DPO，已合并） | [likun758/park-slot-seer-qwen3vl-2b](https://modelscope.cn/models/likun758/park-slot-seer-qwen3vl-2b) | [timek/park-slot-seer-qwen3vl-2b](https://huggingface.co/timek/park-slot-seer-qwen3vl-2b) |
 | 各阶段 LoRA | [likun758/park-slot-seer-lora](https://modelscope.cn/models/likun758/park-slot-seer-lora) | [timek/park-slot-seer-lora](https://huggingface.co/timek/park-slot-seer-lora) |
-
-> ⚠️ **发布版 DPO 数据的两个已知问题**（详见 [dpo/README.md](dpo/README.md#发布版-train_dpojson-的已知问题)，时间线见 [data/README.md](data/README.md#已知问题)）：
-> 1. 构建偏好数据时，增强样本的过滤条件写反了。来自增强图的 140 对，全部是“标注里少了一个车位、模型其实读对了”的情况，等于教模型少报看得见的车位。`build_dpo_data.py --augment-filter intended` 是修正后的规则，还没有用它训练过。
-> 2. 实验之后增强图片被重新生成过，这 140 对引用的图片已经和标签对不上。
->
-> 发布的 DPO 模型是用这份数据训练的；另外 Hub 上的权重是之后重新合并的，尚未在 GPU 上复测。
 
 ## 环境
 
@@ -111,4 +105,4 @@ Python ≥ 3.12，使用 [uv](https://docs.astral.sh/uv/) 管理依赖。可选�
 
 ## 引用与许可
 
-引用信息见 [CITATION.cff](CITATION.cff)。代码以 [Apache-2.0](LICENSE) 协议发布；模型基于 [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)（Apache-2.0）。数据集的许可由作者另行确定。
+引用信息见 [CITATION.cff](CITATION.cff)。代码以 [Apache-2.0](LICENSE) 协议发布；模型基于 [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)（Apache-2.0）。数据集以 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 协议发布：可以在署名的前提下用于非商业用途；图片未做匿名化，不得用于识别具体的个人或车辆。

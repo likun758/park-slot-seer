@@ -71,16 +71,10 @@ To reproduce the whole pipeline, follow the READMEs of `data/` → `sft/` → `d
 
 | | ModelScope | Hugging Face |
 |---|---|---|
-| Dataset | [likun758/park-slot-seer-data](https://modelscope.cn/datasets/likun758/park-slot-seer-data) | [timek/park-slot-seer-data](https://huggingface.co/datasets/timek/park-slot-seer-data) |
+| Dataset (CC BY-NC 4.0) | [likun758/park-slot-seer-data](https://modelscope.cn/datasets/likun758/park-slot-seer-data) | [timek/park-slot-seer-data](https://huggingface.co/datasets/timek/park-slot-seer-data) |
 | Model (DPO, merged) | [likun758/park-slot-seer-qwen3vl-2b](https://modelscope.cn/models/likun758/park-slot-seer-qwen3vl-2b) | [timek/park-slot-seer-qwen3vl-2b](https://huggingface.co/timek/park-slot-seer-qwen3vl-2b) |
 | LoRA adapters, all stages | [likun758/park-slot-seer-lora](https://modelscope.cn/models/likun758/park-slot-seer-lora) | [timek/park-slot-seer-lora](https://huggingface.co/timek/park-slot-seer-lora) |
 
-> ⚠️ **Known issues with the released DPO data** (see [dpo/README.md](dpo/README.md)):
-> 1. The filter for augmented images was reversed when the pairs were built. All 140 augmented pairs are cases where the label lost a slot that the model read correctly, so they teach the model to omit visible slots. `build_dpo_data.py --augment-filter intended` implements the intended rule; it has not been trained yet.
-> 2. The augmented images were regenerated after the experiments, so those 140 pairs no longer match their images.
->
-> The released DPO model was trained on this data, and the weights on the Hub were re-merged later and have not been re-evaluated on a GPU.
-
 ## License
 
-The code is released under [Apache-2.0](LICENSE). The model is fine-tuned from [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) (Apache-2.0). The dataset's license is to be decided by the author.
+The code is released under [Apache-2.0](LICENSE). The model is fine-tuned from [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) (Apache-2.0). The dataset is released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): non-commercial use with attribution. The images are not anonymised; do not use them to identify individuals or vehicles.

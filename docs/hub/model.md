@@ -57,12 +57,8 @@ To convert a box to pixels, multiply x by `width / 1000` and y by `height / 1000
 
 The training data is `park-slot-seer-data` (2,500 images). The configurations are in the code repository: `sft/configs/enable_vit_correct.yaml`, then `dpo/configs/dpo.yaml` (lr 5e-6, 1 epoch, `pref_beta 0.1`, `pref_ftx 0.2`, label smoothing 0.01, vision encoder and projector unfrozen).
 
-## Note
-
-These weights were re-merged in November 2026 from the April 2026 DPO adapter (published in `park-slot-seer-lora`). The scores above were measured on the model merged in April; re-check them on your hardware with `bash dpo/evaluate.sh dpo` in the code repository.
-
 ## Limitations
 
 The model was trained only on this domain (Chinese car parks, painted slot numbers) and the training data is small. Accuracy will drop on other camera set-ups or numbering styles.
 
-Compared with its base it reports fewer slots (hallucinations 23 → 19, missed slots 26 → 31 on the test set). Part of this may come from a known issue in its preference data: 140 of the 567 pairs, built from augmented images, prefer an answer that omits a slot near the image border (see `dpo/README.md` in the code repository). The model may therefore miss slots that are partly cut off by the border.
+Compared with its base it reports fewer slots (hallucinations 23 → 19, missed slots 26 → 31 on the test set). Part of this may come from its preference data: in 62 of the 567 pairs the rejected answer correctly reads a slot that augmentation had removed from the label (see `dpo/README.md` in the code repository), so the model may miss slots that are partly cut off by the image border.

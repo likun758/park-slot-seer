@@ -53,42 +53,32 @@ def test_badcases_reproduce():
             assert export_badcases([str(pred)]) == load_json(pred.with_name(pred.stem + "_badcases.json"))
 
 
-def test_build_dpo_reproduces_released_pairs():
+def _build(**kwargs):
     import sys
 
     sys.path.insert(0, str(ROOT / "dpo"))
     from build_dpo_data import build
 
-    items, n_hard, n_easy = build(str(ROOT / "dpo/results/mining"))
+    return build(str(ROOT / "dpo/results/mining"), **kwargs)
+
+
+def _digest(items) -> str:
+    return hashlib.sha256(json.dumps(items, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def test_build_dpo_reproduces_training_pairs():
+    """The 567 pairs the released DPO / KTO models were trained on."""
+    items, n_hard, n_easy = _build()
     assert (len(items), n_hard, n_easy) == (567, 155, 412)
-    digest = hashlib.sha256(json.dumps(items, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-    assert digest == "71c97f82f5d7607d5e07869d5bcf2bee21ed77620b98ed6fb594f2bc8acc91a4"  # train_dpo.json on the hub
+    assert _digest(items) == "71c97f82f5d7607d5e07869d5bcf2bee21ed77620b98ed6fb594f2bc8acc91a4"
 
 
-def test_released_augmented_pairs_all_have_extra_predicted_slots():
-    """Every augmented pair of the release has more predicted than labelled slots (the reversed filter)."""
-    import sys
-
-    sys.path.insert(0, str(ROOT / "dpo"))
-    from build_dpo_data import build
-
-    items, _, _ = build(str(ROOT / "dpo/results/mining"))
-    augmented = [i for i in items if not i["images"][0].startswith("train_images/")]
-    assert len(augmented) == 140
-    assert all(len(json.loads(i["chosen"]["value"])) < len(json.loads(i["rejected"]["value"])) for i in augmented)
-
-
-def test_build_dpo_intended_filter():
-    import sys
-
-    sys.path.insert(0, str(ROOT / "dpo"))
-    from build_dpo_data import build
-
-    items, n_hard, n_easy = build(str(ROOT / "dpo/results/mining"), augment_filter="intended")
-    assert (len(items), n_hard, n_easy) == (469, 86, 383)
-    for i in items:
-        if not i["images"][0].startswith("train_images/"):
-            assert len(json.loads(i["chosen"]["value"])) >= len(json.loads(i["rejected"]["value"]))
+def test_build_dpo_reproduces_released_pairs():
+    """The published train_dpo.json: the training pairs on the original images."""
+    items, n_hard, n_easy = _build(original_images_only=True)
+    assert (len(items), n_hard, n_easy) == (427, 37, 390)
+    assert all(i["images"][0].startswith("train_images/") for i in items)
+    assert _digest(items) == "5c50f59f1219122d006d0bba50fc2499b3951e9c66c0ab2a5879cc61e2542c65"  # train_dpo.json on the hub
 
 
 def test_summary_is_up_to_date():

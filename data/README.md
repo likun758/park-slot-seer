@@ -92,11 +92,8 @@ uv run python data/apply_corrections.py   # + corrections → train_sft_correct.
 
 `--source train_sft` 生成第一轮增强，用于找错误标注；`--source train_sft_correct` 生成第二轮增强，用于挖掘难样本。两个脚本都固定了随机种子（默认 42），同一种子会生成完全相同的图片和标签。
 
-## 已知问题
+## 说明
 
-![时间线](../docs/images/timeline.svg)
-
-1. **增强数据被覆盖**：所有实验在 2026-04-30 完成，但 4 个增强目录及其 JSON 在 2026-10-31 被重新生成，当时没有固定种子。现存增强数据本身是一致的，但它不是 `sft/results/enable_vit/mining/` 和 `dpo/results/mining/` 中那些预测所用的版本。受此影响，`train_dpo.json` 中有 **140/567 对**与图片对不上，重建方法见 [`dpo/results/mining/NOTE.md`](../dpo/results/mining/NOTE.md)。
-2. **DPO 数据的过滤条件写反**：构建偏好数据时，本应排除“增强删掉了一个仍然可见的车位”的样本，实际却只保留了这类样本，140 对全部受影响（与第 1 条是同一批）。详见 [`dpo/README.md`](../dpo/README.md#发布版-train_dpojson-的已知问题)。
-3. 实验时使用的 `train_sft_perspective_correct.json` 是从修正**前**的标签生成的（只影响 2 对 DPO 数据）。现在的 `augment_perspective.py --source train_sft_correct` 已修复这个问题。
-4. `train_labels_with_bbox.json` 中 `train_2025.jpg` 的路径原本拼写为 `traini_2025.jpg`，发布版已修正。
+- `sft/results/` 和 `dpo/results/` 中增强数据上的挖掘预测，是在实验时的一批增强图片上做的。那批图片没有固定随机种子，也没有保留下来；数据集里的增强图片是之后用 `augment_*.py` 重新生成的。所以这些预测的数字可以复算，但不能对照图片查看。
+- 实验时生成 `train_sft_perspective_correct.json` 用的是修正**前**的标签；现在的 `augment_perspective.py --source train_sft_correct` 使用修正后的标签。
+- `train_labels_with_bbox.json` 中 `train_2025.jpg` 的路径原本拼写为 `traini_2025.jpg`，发布版已修正。

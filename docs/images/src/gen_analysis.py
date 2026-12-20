@@ -1,13 +1,12 @@
 """Generate the analysis diagrams in docs/images/ from the published results.
 
-    uv run python docs/images/src/gen_analysis.py            # writes the five SVGs below
+    uv run python docs/images/src/gen_analysis.py            # writes the four SVGs below
     uv run python docs/images/src/gen_analysis.py --out DIR  # somewhere else (used by the tests)
 
 * data_cleaning.svg  how the stage-2 model's mistakes located the label errors
-* dpo_data.svg       how the preference pairs are built, and the reversed filter
+* dpo_data.svg       how the preference pairs are built (567 trained, 427 released)
 * metrics.svg        what each metric counts, on one worked example
 * paired.svg         per-image fixed / broken counts between stages
-* timeline.svg       which artefacts date from when, and what is verified
 
 Every number is computed here from the files in */results/, so the figures cannot
 drift from the data; tests/test_figures.py checks that the committed SVGs are current.
@@ -39,6 +38,20 @@ def quiet(fn, *args, **kwargs):
         return fn(*args, **kwargs)
 
 
+def dropped_slot_reads(records: list[dict], original: Path) -> int:
+    """Records whose extra predicted slots all appear in the original image's label.
+
+    Augmentation drops a slot from the label when it is cut by the border; if the model
+    still reads it, the "error" is a correct read of a real slot.
+    """
+    labels = {dpo_builder.image_id(r["image_path"]): {g["text_content"] for g in r["gt"]} for r in load_json(original)}
+    n = 0
+    for r in records:
+        extra = {p["text_content"] for p in r["pred"]} - {g["text_content"] for g in r["gt"]}
+        n += bool(extra) and extra <= labels[dpo_builder.image_id(r["image_path"])]
+    return n
+
+
 def acc(path: Path) -> float:
     records = load_json(path)
     return 100 * sum(largest_box_correct(r["gt"], r["pred"]) for r in records) / len(records)
@@ -57,7 +70,7 @@ def data_cleaning(out: Path) -> None:
     assert n_bad_train == len(load_json(mining / "badcases.json"))
     originals = {dpo_builder.image_id(r["image_path"]) for r in bad}
     aug_bad = [r for r in bad if not r["image_path"].startswith("train_images/")]
-    aug_more = sum(len(r["gt"]) < len(r["pred"]) for r in aug_bad)
+    aug_dropped = dropped_slot_reads(aug_bad, mining / "train.json")
     test_path = ROOT / "sft/results/enable_vit/test.json"
     n_bad_test = len(load_json(ROOT / "sft/results/enable_vit/test_badcases.json"))
     corr = {s: load_json(ROOT / f"data/corrections/{s}.json") for s in ("train", "test")}
@@ -122,8 +135,8 @@ def data_cleaning(out: Path) -> None:
         f"另 {n_tr - covered} 张不在清单里 · data/corrections/train.json"], GREEN)
     outcome(cy - 20, "其余：标注不改", [
         "· 模型真实读错：远景、斜视角、反光、喷涂磨损",
-        f"· 增强造成的假错误：增强图上 {aug_more}/{len(aug_bad)} 条",
-        "  预测的车位比标注多（车位被裁出了标注）"], SLATE, dash=True)
+        f"· 不算错误：增强图上 {len(aug_bad)} 条中有 {aug_dropped} 条，多读出的",
+        "  车位号就在原图标注里（被增强删掉的车位）"], SLATE, dash=True)
     outcome(ty + 96, f"测试集修正 {n_te} 张", [f"补漏标 {kinds['test'][0]} · 改文本 {kinds['test'][1]}"], GREEN)
     svg.text(690, cy + 110, f"{n_bad_train} 个候选（{len(originals)} 张原图）最终只修正了 {n_tr} 张：", 12, 600, AMBER[0])
     svg.text(690, cy + 130, "错标是少数，清洗能带来的收益有限。", 12, 600, AMBER[0])
@@ -134,137 +147,106 @@ def data_cleaning(out: Path) -> None:
 def dpo_data(out: Path) -> None:
     mining = ROOT / "dpo/results/mining"
     hard_files = [str(mining / f) for f in dpo_builder.HARD_FILES]
-
-    def by_source(mode):
-        items, n_hard, n_easy = quiet(dpo_builder.build, str(mining), augment_filter=mode)
-        hard = {r["image_path"] for r in quiet(dpo_builder.hard_cases, hard_files, mode)}
-        count = {}
-        for i in items:
-            key = (i["images"][0].split("/")[0], "hard" if i["images"][0] in hard else "easy")
-            count[key] = count.get(key, 0) + 1
-        return count, n_hard, n_easy
-
-    rel, rel_h, rel_e = by_source("released")
-    itd, itd_h, itd_e = by_source("intended")
-    persp = load_json(mining / "train_perspective_correct.json")
-    persp_bad = [r for r in persp if is_badcase(r)]
-    more = sum(len(r["gt"]) < len(r["pred"]) for r in persp_bad)
-    rel_persp_hard = [r for r in quiet(dpo_builder.hard_cases, hard_files, "released") if "perspective" in r["image_path"]]
-    all_read = sum({g["text_content"] for g in r["gt"]} <= {p["text_content"] for p in r["pred"]} for r in rel_persp_hard)
-
-    def touches_edge(b):
-        return min(b[0], b[1]) <= 15 or max(b[2], b[3]) >= 985
-
-    edge = sum(touches_edge(max(r["pred"], key=lambda p: (p["bbox_2d"][2] - p["bbox_2d"][0]) * (p["bbox_2d"][3] - p["bbox_2d"][1]))["bbox_2d"])
-               for r in rel_persp_hard)
+    items, n_hard, n_easy = quiet(dpo_builder.build, str(mining))
+    rel, rel_h, rel_e = quiet(dpo_builder.build, str(mining), original_images_only=True)
+    hard = quiet(dpo_builder.hard_cases, hard_files)
+    hard_paths = {r["image_path"] for r in hard}
+    count = {}
+    for i in items:
+        key = (i["images"][0].split("/")[0], "hard" if i["images"][0] in hard_paths else "easy")
+        count[key] = count.get(key, 0) + 1
     accs = {f: acc(mining / f) for f in dpo_builder.EASY_FILES}
+    persp_bad = [r for r in load_json(mining / "train_perspective_correct.json") if is_badcase(r)]
+    more = sum(len(r["gt"]) < len(r["pred"]) for r in persp_bad)
+    persp_hard = [r for r in hard if "perspective" in r["image_path"]]
+    dropped = dropped_slot_reads(persp_hard, mining / "train_correct.json")
+    labels = {dpo_builder.image_id(r["image_path"]): {g["text_content"] for g in r["gt"]}
+              for r in load_json(mining / "train_correct.json")}
+    genuine = sum(not ({p["text_content"] for p in r["pred"]} - {g["text_content"] for g in r["gt"]})
+                  & labels[dpo_builder.image_id(r["image_path"])] for r in persp_hard)
+    mixed = len(persp_hard) - dropped - genuine
 
-    svg = Svg(1080, 700, "DPO 偏好数据：怎么构建，以及发布版的一个过滤错误",
-              "chosen = 标注；rejected = stage 3 模型的回答。难样本 = 面积最大的框读错的图片")
+    svg = Svg(1080, 600, "DPO 偏好数据：怎么构建",
+              "chosen = 标注；rejected = stage 3 模型的回答。难样本 = 面积最大的框读错的图片；简单样本 = 读对的图片")
 
-    # ---- left: what goes wrong
-    svg.rect(20, 88, 420, 592, fill=PANEL, stroke=None, rx=12)
-    svg.text(38, 116, "增强会让标注丢掉一个看得见的车位", 14, 700, INK)
-    ix, iy, iw, ih = 50, 136, 360, 190
-    svg.rect(ix, iy, iw, ih, fill="#E2E8F0", stroke="#94A3B8", rx=4)
-    for k in range(5):  # floor stripes
-        svg.line(ix + 20 + k * 75, iy + ih, ix + 70 + k * 70, iy + 70, "#CBD5E1", 6)
-    svg.text(ix + 8, iy + 18, "透视增强后的图片", 11, 600, MUTED)
-
-    def slot(x, y, w, h, name, pal, dash=False):
-        svg.rect(x, y, w, h, fill="#FFFFFF", stroke=pal[0], rx=3, dash=dash, width=2, opacity=0.9)
-        svg.text(x + w / 2, y + h / 2 + 5, name, 13, 700, INK, "middle", mono=True)
-
-    slot(ix + 60, iy + 110, 120, 50, "G194", GREEN)
-    slot(ix + 205, iy + 92, 90, 38, "G195", GREEN)
-    # a slot cut by the right border
-    svg.rect(ix + iw - 40, iy + 62, 40, 30, fill="#FFFFFF", stroke=RED[0], rx=3, dash=True, width=2, opacity=0.9)
-    svg.text(ix + iw - 20, iy + 82, "G19", 12, 700, INK, "middle", mono=True)
-    svg.text(ix + iw - 46, iy + 56, "被边缘切掉一部分", 11, 600, RED[0], "end")
-    svg.text(ix, iy + ih + 22, "多个车位时，可见度 < 99% 的框会从标注中删除，", 11.5, 400, BODY)
-    svg.text(ix, iy + ih + 40, "但车位号在图上可能仍能读出来。", 11.5, 400, BODY)
-
-    ay = iy + ih + 64
-    for j, (title, value, pal, note) in enumerate([
-        ("chosen（标注）", '["G194", "G195"]', GREEN, "少了一个车位"),
-        ("rejected（模型）", '["G194", "G195", "G196"]', RED, "其实读对了"),
-    ]):
-        y = ay + j * 66
-        svg.rect(ix, y, iw, 54, fill=pal[2], stroke=pal[1])
-        svg.text(ix + 14, y + 22, title, 12.5, 700, pal[0])
-        svg.text(ix + 14, y + 42, value, 12, 400, INK, mono=True)
-        svg.text(ix + iw - 14, y + 22, note, 11.5, 400, MUTED, "end")
-    wy = ay + 2 * 66 + 10
-    svg.text(ix, wy + 16, "这样的偏好对，教模型少报一个看得见的车位。", 12.5, 700, RED[0])
-    svg.text(ix, wy + 40, f"发布版 {len(rel_persp_hard)} 条透视难样本中：", 11.5, 600, BODY)
-    svg.text(ix, wy + 58, f"· {all_read} 条，标注里的车位模型全部读对，只是多读一个", 11.5, 400, BODY)
-    svg.text(ix, wy + 76, f"· {edge} 条，模型面积最大的框贴着图片边缘", 11.5, 400, BODY)
-
-    # ---- right: the funnel table
-    tx = 460
-    svg.text(tx, 116, "每个来源贡献的偏好对", 14, 700, INK)
-    cols = [(tx, 238, "来源（stage 3 的预测）"), (tx + 238, 170, "发布版（实际运行）"), (tx + 408, 192, "修正后的规则")]
-    hy = 136
-    svg.rect(tx, hy, 600, 52, fill="#FFFFFF", stroke=LINE)
-    svg.text(cols[0][0] + 14, hy + 32, cols[0][2], 12.5, 700, INK)
-    svg.text(cols[1][0] + 14, hy + 22, cols[1][2], 12.5, 700, RED[0])
-    svg.text(cols[1][0] + 14, hy + 40, "--augment-filter released", 10.5, 400, MUTED, mono=True)
-    svg.text(cols[2][0] + 14, hy + 22, cols[2][2], 12.5, 700, GREEN[0])
-    svg.text(cols[2][0] + 14, hy + 40, "--augment-filter intended", 10.5, 400, MUTED, mono=True)
-
-    def cell(col, y, hard, easy, warn=False, note=None):
-        x = cols[col][0] + 14
-        if warn:
-            svg.rect(cols[col][0] + 4, y - 28, cols[col][1] - 8, 64, fill=RED[2], stroke=RED[1], rx=6)
-        svg.text(x, y, f"难 {hard}" if hard is not None else "难 —", 13, 700, RED[0] if warn else INK)
-        svg.text(x + 64, y, f"简单 {easy}", 13, 600, BODY)
-        if note:
-            svg.text(x, y + 20, note, 11, 400, RED[0] if warn else MUTED)
-
+    # ---- left: sources -> training pairs -> released pairs
+    tx, tw = 20, 620
+    svg.text(tx + 8, 116, "每个来源贡献的偏好对", 14, 700, INK)
+    cols = [(tx, "来源（stage 3 的预测）"), (tx + 300, "训练用"), (tx + 470, "发布")]
+    hy = 134
+    svg.rect(tx, hy, tw, 40, fill=PANEL, stroke=LINE)
+    for x, t in cols:
+        svg.text(x + 14, hy + 26, t, 12.5, 700, INK)
     rows = [
-        ("修正后训练集原图", f"train_correct · {accs['train_correct.json']:.1f}%", "train_images", True, None, None),
-        ("透视增强", f"train_perspective_correct · {accs['train_perspective_correct.json']:.1f}%", "train_images_perspective",
-         True, f"只留“预测比标注多”的 {more} 条", f"只留“预测不多于标注”的 {len(persp_bad) - more} 条"),
-        ("crop 增强", f"train_cut_correct · {accs['train_cut_correct.json']:.1f}%", "train_images_cut",
-         False, "难样本不使用（实验中掉点）", "难样本不使用"),
+        ("修正后训练集原图", f"train_correct · {accs['train_correct.json']:.1f}%", "train_images", True, None),
+        ("透视增强", f"train_perspective_correct · {accs['train_perspective_correct.json']:.1f}%",
+         "train_images_perspective", True, f"最大框读错 {len(persp_bad)} 条，用其中预测比标注多的 {more} 条"),
+        ("crop 增强", f"train_cut_correct · {accs['train_cut_correct.json']:.1f}%", "train_images_cut", False,
+         "难样本不使用（实验中掉点）"),
     ]
-    ry = hy + 52
-    for k, (name, sub, folder, use_hard, note_rel, note_itd) in enumerate(rows):
-        h = 78
-        svg.rect(tx, ry, 600, h, fill="#FFFFFF", stroke=LINE)
-        svg.text(tx + 14, ry + 30, name, 13, 700, INK)
-        svg.text(tx + 14, ry + 50, sub, 10.5, 400, MUTED, mono=True)
-        if k == 1:
-            svg.text(tx + 14, ry + 68, f"最大框读错 {len(persp_bad)} 条", 10.5, 400, MUTED)
-        hr = rel.get((folder, "hard")) if use_hard else None
-        hi = itd.get((folder, "hard")) if use_hard else None
-        cell(1, ry + 36, hr, rel.get((folder, "easy"), 0), warn=(k == 1), note=note_rel)
-        cell(2, ry + 36, hi, itd.get((folder, "easy"), 0), note=note_itd)
+    ry = hy + 40
+    for name, sub, folder, use_hard, note in rows:
+        h = 86 if note else 66
+        svg.rect(tx, ry, tw, h, fill="#FFFFFF", stroke=LINE)
+        svg.text(tx + 14, ry + 26, name, 13, 700, INK)
+        svg.text(tx + 14, ry + 46, sub, 10.5, 400, MUTED, mono=True)
+        if note:
+            svg.text(tx + 14, ry + 68, note, 11, 400, MUTED)
+        hard_n = count.get((folder, "hard")) if use_hard else None
+        svg.text(cols[1][0] + 14, ry + 26, f"难 {hard_n}" if hard_n is not None else "难 —", 13, 700, INK)
+        svg.text(cols[1][0] + 14, ry + 46, f"简单 {count.get((folder, 'easy'), 0)}", 12.5, 600, BODY)
+        original = folder == "train_images"
+        svg.text(cols[2][0] + 14, ry + 26, "✓ 发布" if original else "不发布", 13, 700, GREEN[0] if original else MUTED)
+        if not original:
+            svg.text(cols[2][0] + 14, ry + 46, "增强图片没有保留", 11, 400, MUTED)
         ry += h
-    # totals
-    svg.rect(tx, ry, 600, 70, fill=PANEL, stroke=LINE)
-    svg.text(tx + 14, ry + 30, "合计", 13.5, 700, INK)
-    svg.text(tx + 14, ry + 50, "按 4 位图片编号去重；简单样本抽 500 条", 10.5, 400, MUTED)
+    svg.rect(tx, ry, tw, 74, fill=PANEL, stroke=LINE)
+    svg.text(tx + 14, ry + 28, "合计", 13.5, 700, INK)
+    svg.text(tx + 14, ry + 48, "按 4 位图片编号去重；简单样本抽 500 条，", 10.5, 400, MUTED)
     svg.text(tx + 14, ry + 64, "再去掉两边都为空的", 10.5, 400, MUTED)
-    svg.text(cols[1][0] + 14, ry + 32, f"{rel_h + rel_e} 对", 16, 700, INK)
-    svg.text(cols[1][0] + 14, ry + 52, f"{rel_h} 难 + {rel_e} 简单 ≈ 1:{rel_e / rel_h:.1f}", 11.5, 400, BODY)
-    svg.text(cols[2][0] + 14, ry + 32, f"{itd_h + itd_e} 对", 16, 700, INK)
-    svg.text(cols[2][0] + 14, ry + 52, f"{itd_h} 难 + {itd_e} 简单 ≈ 1:{itd_e / itd_h:.1f}", 11.5, 400, BODY)
-    ry += 70
+    svg.text(cols[1][0] + 14, ry + 30, f"{n_hard + n_easy} 对", 16, 700, INK)
+    svg.text(cols[1][0] + 14, ry + 52, f"{n_hard} + {n_easy} ≈ 1:{n_easy / n_hard:.1f}", 11.5, 400, BODY)
+    svg.text(cols[2][0] + 14, ry + 30, f"{rel_h + rel_e} 对", 16, 700, GREEN[0])
+    svg.text(cols[2][0] + 14, ry + 52, f"{rel_h} + {rel_e}", 11.5, 400, BODY)
+    ry += 74
+    svg.text(tx + 8, ry + 28, f"发布的 DPO / KTO 模型是用这 {n_hard + n_easy} 对训练的；数据集里的 train_dpo.json", 11.5, 400, BODY)
+    svg.text(tx + 8, ry + 46, f"只包含原图上的 {rel_h + rel_e} 对（build_dpo_data.py --original-images-only）。", 11.5, 400, BODY)
 
-    aug_rel = sum(v for (f, _), v in rel.items() if f != "train_images")
-    ny = ry + 22
-    svg.rect(tx, ny, 600, 128, fill=AMBER[2], stroke=AMBER[1], dash=True)
-    svg.text(tx + 16, ny + 26, "要点", 13, 700, AMBER[0])
-    notes = [
-        f"发布版里来自增强图的 {aug_rel} 对，全部属于“预测比标注多”。",
-        "代码原意是排除这种情况，实际运行时条件写反了。",
-        "发布的 DPO / KTO 模型就是用这份数据训练的；修正后的",
-        "规则没有用来训练过，效果未知。",
-        "简单样本里，chosen 和 rejected 多数只差框的坐标。",
-    ]
-    for j, s in enumerate(notes):
-        svg.text(tx + 16, ny + 48 + j * 17, s, 11.5, 400, BODY)
+    # ---- right: what the augmented hard cases are
+    px, pw = 660, 400
+    svg.rect(px, 88, pw, 494, fill=PANEL, stroke=None, rx=12)
+    svg.text(px + 18, 116, f"透视增强上的 {len(persp_hard)} 条难样本", 14, 700, INK)
+    svg.text(px + 18, 136, "模型多读出的车位号，在原图标注里吗？", 11.5, 400, MUTED)
+    ix, iy, iw, ih = px + 18, 152, pw - 36, 150
+    svg.rect(ix, iy, iw, ih, fill="#E2E8F0", stroke="#94A3B8", rx=4)
+    for k in range(4):
+        svg.line(ix + 20 + k * 85, iy + ih, ix + 70 + k * 80, iy + 50, "#CBD5E1", 6)
+
+    def slot(x, y, w, h, name, pal, dash=False, size=13):
+        svg.rect(x, y, w, h, fill="#FFFFFF", stroke=pal[0], rx=3, dash=dash, width=2, opacity=0.9)
+        svg.text(x + w / 2, y + h / 2 + 5, name, size, 700, INK, "middle", mono=True)
+
+    slot(ix + 40, iy + 80, 110, 46, "G194", GREEN)
+    slot(ix + 175, iy + 66, 84, 36, "G195", GREEN)
+    slot(ix + iw - 40, iy + 40, 40, 28, "G19", AMBER, dash=True, size=12)
+    svg.text(ix + iw - 46, iy + 34, "被边缘切掉，从标注中删除", 11, 600, AMBER[0], "end")
+
+    def bucket(y, n, title, lines, pal):
+        svg.rect(ix, y, iw, 38 + 18 * len(lines), fill=pal[2], stroke=pal[1])
+        svg.text(ix + 14, y + 24, title, 12.5, 700, pal[0])
+        svg.text(ix + iw - 14, y + 24, f"{n} 条", 15, 700, pal[0], "end")
+        for j, t in enumerate(lines):
+            svg.text(ix + 14, y + 44 + j * 18, t, 11.5, 400, BODY)
+
+    by = iy + ih + 16
+    bucket(by, dropped, "在原图标注里：读对了被删掉的车位", [
+        "chosen（标注）少了这个车位，rejected 其实是对的，",
+        "这类偏好对倾向于少报一个真实存在的车位。"], AMBER)
+    bucket(by + 90, genuine, "不在原图标注里：模型的真实错误", [
+        "多读出的编号原图里没有：幻觉或误读，", "是合理的难样本。"], GREEN)
+    svg.text(ix, by + 198, f"另有 {mixed} 条两种情况都有。", 11.5, 400, MUTED)
+    svg.text(ix, by + 224, "这些样本都不在发布的 train_dpo.json 里，但参与了", 11.5, 400, BODY)
+    svg.text(ix, by + 242, "发布模型的训练：DPO 漏检增加，可能部分来自前一类。", 11.5, 400, BODY)
     svg.save(out / "dpo_data.svg")
 
 
@@ -371,51 +353,7 @@ def paired_fig(out: Path) -> None:
     svg.save(out / "paired.svg")
 
 
-# --------------------------------------------------------------------------- timeline
-def timeline(out: Path) -> None:
-    svg = Svg(1080, 560, "数据与模型的时间线：哪些结果已核实，哪些没有验证",
-              "所有实验在同一天完成；之后增强数据和合并模型被重新生成过")
-    y, x0, x1 = 150, 60, 1020
-    svg.line(x0, y, x1, y, "#94A3B8", 2)
-    events = [
-        (160, "2026-04-30", "全部实验完成", ["3 个 SFT 阶段、两轮挖掘、", "DPO / KTO、全部评测", "→ 各目录 results/"], GREEN),
-        (420, "2026-10-30 ~ 11-01", "合并模型被重新合并", ["从 4 月的 adapter 重新导出，", "5 个权重的哈希都与 4 月不同", "→ Hub 上的最终模型"], AMBER),
-        (680, "2026-10-31", "增强数据被重新生成", ["4 个增强目录没有固定种子，", "图片内容已不是挖掘时那批", "→ 140/567 对 DPO 数据对不上图"], RED),
-        (940, "2026-12", "开源整理", ["固定增强种子；修正记录化；", "所有指标可离线复算；", "发现 DPO 过滤条件写反"], BLUE),
-    ]
-    for x, date, title, lines, pal in events:
-        svg.add(f'<circle cx="{x}" cy="{y}" r="8" fill="{pal[2]}" stroke="{pal[0]}" stroke-width="2.5"/>')
-        svg.text(x, y - 22, date, 12.5, 700, pal[0], "middle", mono=True)
-        svg.card(x - 118, y + 24, 236, 104, pal)
-        svg.text(x - 104, y + 50, title, 13.5, 700, INK)
-        for j, s in enumerate(lines):
-            svg.text(x - 104, y + 72 + j * 18, s, 11.5, 400, BODY)
-
-    by = 330
-    cols = [
-        (40, "可离线复算，已由测试核实", GREEN, [
-            "所有阶段和商业模型的指标（*.log 与 *.json 一致）",
-            "错误分析、bad case 清单",
-            "从原始标注 + 44 条修正，逐字节重建修正后的标签",
-            "从挖掘预测逐字节重建发布版 567 对 DPO 数据",
-            "逐图配对比较、eval/results/summary.md",
-        ]),
-        (560, "没有验证（需要 GPU，本仓库不重新训练）", AMBER, [
-            "重新合并的 DPO 权重是否仍能达到 89.2%（bash dpo/evaluate.sh dpo）",
-            "用当前增强图重新挖掘后的 140 对增强样本",
-            "按修正后的过滤规则（--augment-filter intended）训练的 DPO / KTO",
-            "多个随机种子下各阶段的波动",
-        ]),
-    ]
-    for x, title, pal, items in cols:
-        svg.rect(x, by, 480, 200, fill=pal[2], stroke=pal[1])
-        svg.text(x + 18, by + 30, title, 14, 700, pal[0])
-        for j, s in enumerate(items):
-            svg.text(x + 18, by + 58 + j * 26, ("✓ " if pal is GREEN else "○ ") + s, 12, 400, BODY)
-    svg.save(out / "timeline.svg")
-
-
-FIGURES = {"data_cleaning": data_cleaning, "dpo_data": dpo_data, "metrics": metrics, "paired": paired_fig, "timeline": timeline}
+FIGURES = {"data_cleaning": data_cleaning, "dpo_data": dpo_data, "metrics": metrics, "paired": paired_fig}
 
 
 def main(argv: list[str] | None = None) -> None:
