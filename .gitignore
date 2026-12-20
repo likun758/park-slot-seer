@@ -16,8 +16,20 @@ dist/
 # Secrets
 .env
 
-# Large or local artefacts (download from ModelScope / Hugging Face, see README)
-data/parking/
-pretrained/
-saves/
-outputs/
+# Runtime directories: contents stay local, only their README.md / .gitkeep are tracked
+data/parking/*
+!data/parking/README.md
+!data/parking/.gitkeep
+pretrained/*
+!pretrained/README.md
+!pretrained/.gitkeep
+saves/*
+!saves/README.md
+!saves/.gitkeep
+!saves/merged/
+saves/merged/*
+!saves/merged/README.md
+!saves/merged/.gitkeep
+outputs/*
+!outputs/README.md
+!outputs/.gitkeep

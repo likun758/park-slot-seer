@@ -39,6 +39,8 @@ These are scores on 500 test images with the corrected labels. The main metric, 
 | [`eval/`](eval/) | cross-stage comparison, commercial baselines, conclusions |
 | [`src/park_slot_seer/`](src/park_slot_seer/) | shared library and the `pss` command (serve, predict, evaluate, analyze, visualize) |
 
+Runtime directories (contents stay local; each has a README explaining it): `data/parking/` (dataset, LLaMA-Factory's `dataset_dir`), `pretrained/` (base model), `saves/` (LoRA adapters; merged models in `saves/merged/`), `outputs/` (your own runs).
+
 The stage READMEs are written in Chinese.
 
 ## Quick start

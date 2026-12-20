@@ -48,6 +48,15 @@
 | [`eval/`](eval/) | 跨阶段对比、商业模型基线、结论 | [eval/README.md](eval/README.md) |
 | [`src/park_slot_seer/`](src/park_slot_seer/) | 公共库与 `pss` 命令：部署、预测、评测、分析、可视化 | `pss --help` |
 
+运行时目录（内容不进 git，目录本身和说明文件会提交）：
+
+| 目录 | 内容 | 来源 |
+|---|---|---|
+| [`data/parking/`](data/parking/) | 数据集，同时是 LLaMA-Factory 的 `dataset_dir` | `bash data/download.sh` |
+| [`pretrained/`](pretrained/) | 基座模型 Qwen3-VL-2B-Instruct | `bash data/download.sh` |
+| [`saves/`](saves/) | 各阶段 LoRA adapter；[`saves/merged/`](saves/merged/) 下是合并后的完整模型 | `train.sh` / `export.sh` |
+| [`outputs/`](outputs/) | 复现运行的预测、指标和分析 | `evaluate.sh`、`mine_*.sh` 等 |
+
 阶段名沿用原项目：`lm` → `enable_vit` → `enable_vit_correct` → `dpo` / `kto`。同一个阶段名贯穿配置（`<dir>/configs/<阶段>.yaml`）、LoRA（`saves/<阶段>/`）、合并模型（`saves/merged/<阶段>/`）、参考结果（`<dir>/results/<阶段>/`）和复现输出（`outputs/<阶段>/`）。
 
 ## 快速开始
