@@ -1,6 +1,18 @@
+<div align="center">
+
 # park-slot-seer
 
+[![CI](https://github.com/likun758/park-slot-seer/actions/workflows/ci.yml/badge.svg)](https://github.com/likun758/park-slot-seer/actions/workflows/ci.yml)
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
+[![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Base: Qwen3-VL-2B](https://img.shields.io/badge/base-Qwen3--VL--2B-7C3AED)](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-model-FFD21E)](https://huggingface.co/timek/park-slot-seer-qwen3vl-2b)
+[![ModelScope](https://img.shields.io/badge/ModelScope-model-624AFF)](https://modelscope.cn/models/likun758/park-slot-seer-qwen3vl-2b)
+
 [English](README_en.md) | 中文
+
+</div>
 
 基于 **Qwen3-VL-2B** 的停车场车位号识别与定位，面向各类停车场的寻车场景：输入一张停车场照片，模型输出画面中每个车位号的文本和边界框（坐标按 Qwen3-VL 的约定归一化到 0–1000），用于记录和查找停车位置。选用 2B 模型是为了便于端侧部署。
 

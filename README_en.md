@@ -1,6 +1,18 @@
+<div align="center">
+
 # park-slot-seer
 
+[![CI](https://github.com/likun758/park-slot-seer/actions/workflows/ci.yml/badge.svg)](https://github.com/likun758/park-slot-seer/actions/workflows/ci.yml)
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
+[![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Base: Qwen3-VL-2B](https://img.shields.io/badge/base-Qwen3--VL--2B-7C3AED)](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-model-FFD21E)](https://huggingface.co/timek/park-slot-seer-qwen3vl-2b)
+[![ModelScope](https://img.shields.io/badge/ModelScope-model-624AFF)](https://modelscope.cn/models/likun758/park-slot-seer-qwen3vl-2b)
+
 English | [中文](README.md)
+
+</div>
 
 Parking-slot number grounding with **Qwen3-VL-2B**, for finding your car in any car park: given a photo of a car park, the model returns every painted slot number with its bounding box (in Qwen3-VL's 0–1000 normalised coordinates), so that a parking position can be recorded and found again. A 2B model was chosen so that it can run on device.
 
