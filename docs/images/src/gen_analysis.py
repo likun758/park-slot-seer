@@ -260,7 +260,7 @@ def dpo_data(out: Path) -> None:
         f"发布版里来自增强图的 {aug_rel} 对，全部属于“预测比标注多”。",
         "代码原意是排除这种情况，实际运行时条件写反了。",
         "发布的 DPO / KTO 模型就是用这份数据训练的；修正后的",
-        "规则还没有训练和评测过（需要 GPU）。",
+        "规则没有用来训练过，效果未知。",
         "简单样本里，chosen 和 rejected 多数只差框的坐标。",
     ]
     for j, s in enumerate(notes):
@@ -373,7 +373,7 @@ def paired_fig(out: Path) -> None:
 
 # --------------------------------------------------------------------------- timeline
 def timeline(out: Path) -> None:
-    svg = Svg(1080, 560, "数据与模型的时间线：哪些结果已核实，哪些还需要 GPU 复核",
+    svg = Svg(1080, 560, "数据与模型的时间线：哪些结果已核实，哪些没有验证",
               "所有实验在同一天完成；之后增强数据和合并模型被重新生成过")
     y, x0, x1 = 150, 60, 1020
     svg.line(x0, y, x1, y, "#94A3B8", 2)
@@ -400,11 +400,11 @@ def timeline(out: Path) -> None:
             "从挖掘预测逐字节重建发布版 567 对 DPO 数据",
             "逐图配对比较、eval/results/summary.md",
         ]),
-        (560, "需要 GPU 复核（公开前）", RED, [
-            "重新合并的 DPO 模型能否复现 89.2%（bash dpo/evaluate.sh dpo）",
-            "在当前增强图上重新挖掘，重建 140 对增强样本",
-            "用 --augment-filter intended 重训 DPO / KTO 并评测",
-            "多个随机种子重复训练，估计单次训练的波动",
+        (560, "没有验证（需要 GPU，本仓库不重新训练）", AMBER, [
+            "重新合并的 DPO 权重是否仍能达到 89.2%（bash dpo/evaluate.sh dpo）",
+            "用当前增强图重新挖掘后的 140 对增强样本",
+            "按修正后的过滤规则（--augment-filter intended）训练的 DPO / KTO",
+            "多个随机种子下各阶段的波动",
         ]),
     ]
     for x, title, pal, items in cols:

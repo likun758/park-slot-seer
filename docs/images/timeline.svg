@@ -7,7 +7,7 @@
 <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker>
 </defs>
 <rect x="0.0" y="0.0" width="1080.0" height="560.0" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-<text x="28.0" y="42.0" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">数据与模型的时间线：哪些结果已核实，哪些还需要 GPU 复核</text>
+<text x="28.0" y="42.0" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">数据与模型的时间线：哪些结果已核实，哪些没有验证</text>
 <text x="28.0" y="66.0" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">所有实验在同一天完成；之后增强数据和合并模型被重新生成过</text>
 <line x1="60.0" y1="150.0" x2="1020.0" y2="150.0" stroke="#94A3B8" stroke-width="2"/>
 <circle cx="160" cy="150" r="8" fill="#ECFDF5" stroke="#047857" stroke-width="2.5"/>
@@ -45,10 +45,10 @@
 <text x="58.0" y="440.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">✓ 从原始标注 + 44 条修正，逐字节重建修正后的标签</text>
 <text x="58.0" y="466.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">✓ 从挖掘预测逐字节重建发布版 567 对 DPO 数据</text>
 <text x="58.0" y="492.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">✓ 逐图配对比较、eval/results/summary.md</text>
-<rect x="560.0" y="330.0" width="480.0" height="200.0" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
-<text x="578.0" y="360.0" font-size="14" font-weight="700" fill="#B91C1C" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">需要 GPU 复核（公开前）</text>
-<text x="578.0" y="388.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">○ 重新合并的 DPO 模型能否复现 89.2%（bash dpo/evaluate.sh dpo）</text>
-<text x="578.0" y="414.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">○ 在当前增强图上重新挖掘，重建 140 对增强样本</text>
-<text x="578.0" y="440.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">○ 用 --augment-filter intended 重训 DPO / KTO 并评测</text>
-<text x="578.0" y="466.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">○ 多个随机种子重复训练，估计单次训练的波动</text>
+<rect x="560.0" y="330.0" width="480.0" height="200.0" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="578.0" y="360.0" font-size="14" font-weight="700" fill="#B45309" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">没有验证（需要 GPU，本仓库不重新训练）</text>
+<text x="578.0" y="388.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">○ 重新合并的 DPO 权重是否仍能达到 89.2%（bash dpo/evaluate.sh dpo）</text>
+<text x="578.0" y="414.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">○ 用当前增强图重新挖掘后的 140 对增强样本</text>
+<text x="578.0" y="440.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">○ 按修正后的过滤规则（--augment-filter intended）训练的 DPO / KTO</text>
+<text x="578.0" y="466.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">○ 多个随机种子下各阶段的波动</text>
 </svg>

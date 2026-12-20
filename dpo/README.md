@@ -90,7 +90,7 @@ bash dpo/evaluate.sh dpo                       # → outputs/dpo/
 
 **2. 增强图片在实验后被重新生成过。**`results/mining/` 中的预测可以逐字节复现发布版的 567 对数据（测试中会校验），但这 140 对引用的增强图片已经不是当时那张，图片和标签对不上。详情见 [`results/mining/NOTE.md`](results/mining/NOTE.md)。两个问题涉及的是同一批 140 对。
 
-**建议的重建步骤**（需要 GPU）：
+本仓库发布的是实验当时的数据和模型，没有重新训练。如果想按修正后的规则重建并重训（需要 GPU）：
 
 ```bash
 uv run python data/augment_crop.py --source train_sft_correct          # 固定种子重新生成增强数据
