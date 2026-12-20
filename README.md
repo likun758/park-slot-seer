@@ -16,18 +16,7 @@
 2. **SFT**：分三个阶段，依次验证“解冻视觉编码器”和“修正训练标签”的作用；
 3. **偏好优化**：对模型仍会答错的难样本做 DPO / KTO，让它在拿不准时宁可不答，也不报错误的编号。
 
-仓库公开了全部代码、训练配置、每个阶段的预测结果、评测日志和人工修正记录；**所有发布的指标都可以在没有 GPU 的情况下复算**。
-
-## 目录
-
-- [主要结果](#主要结果)
-- [方法](#方法)
-- [快速开始](#快速开始)
-- [项目结构](#项目结构)
-- [`pss` 命令](#pss-命令)
-- [环境与依赖](#环境与依赖)
-- [数据与模型](#数据与模型)
-- [引用与许可](#引用与许可)
+数据集共 3000 张地库照片（训练 2500、测试 500，其中约 1/5 没有车位号），每个车位号标注了文本和边界框。仓库公开了全部代码、训练配置、每个阶段的预测结果、评测日志和人工修正记录；**所有发布的指标都可以在没有 GPU 的情况下复算**。
 
 ## 主要结果
 
@@ -47,16 +36,12 @@
 
 - **唯一确定的提升来自解冻视觉编码器**：+14 pp，逐图看 79 张改对、9 张改错，p < 0.001。
 - **之后各阶段之间的差异都不显著。**DPO 相对其基座改对 4 张、改错 0 张（p = 0.12），方向一致，但样本太少。DPO 只在最大框准确率上最高；端到端 F1 和整图全对率最高的是 `enable_vit`。
-- **修正训练标签没有带来可测量的提升。**最初记录的“87.0 → 88.4”全部来自测试标签的修正；在同一套标签下，两个模型是 88.8 对 88.4。
+- **修正训练标签没有带来可测量的提升。**实验时记录的是 `enable_vit` 87.0 → `enable_vit_correct` 88.4，但前者用的是修正前的测试标签、后者用的是修正后的。换成同一套标签，两个模型是 88.8 对 88.4，提升全部来自测试标签的修正。
 - **单次训练的波动不小。**每个模型只训练了一次；仅更换训练标签重训，就有 28 张图的结果发生翻转。
 
 指标定义、完整表格和逐图分析见 [`eval/`](eval/README.md)。
 
 ## 方法
-
-![核心流程](docs/images/pipeline.svg)
-
-四列对应四个阶段目录，从上到下是执行顺序：
 
 | 步骤 | 做什么 | 详见 |
 |---|---|---|
@@ -64,6 +49,26 @@
 | ② SFT | `lm`（只训语言模型）→ `enable_vit`（解冻视觉编码器）→ 用 `enable_vit` 挖掘 bad case 并人工复核 → `enable_vit_correct`（用修正后的标签重训） | [`sft/`](sft/README.md) |
 | ③ DPO / KTO | 用 `enable_vit_correct` 预测训练集，挑出最大框读错的难样本，与读对的简单样本组成偏好对，训练 `dpo` 和 `kto` | [`dpo/`](dpo/README.md) |
 | ④ 评测 | 所有模型在同一套标签上打分，与商业模型零样本基线对比，做逐图配对检验 | [`eval/`](eval/README.md) |
+
+下图展开了完整流程：四列对应四个阶段目录，从上到下是执行顺序。
+
+![核心流程](docs/images/pipeline.svg)
+
+## 环境与依赖
+
+- Python ≥ 3.12，使用 [uv](https://docs.astral.sh/uv/) 管理依赖。
+- 复算指标只需 `uv sync`，可在任意平台运行；训练和部署需要 Linux 和 NVIDIA GPU（完整复现使用的是单张 96 GB 显卡）。
+- 项目自带命令行工具 `pss`，`uv sync` 后安装在 `.venv` 中：用 `uv run pss ...` 运行，激活 `.venv` 后可以省略 `uv run`。各命令的说明见 [`pss` 命令](#pss-命令)。
+
+按需安装的依赖组：
+
+| 依赖组 | 内容 | 用途 |
+|---|---|---|
+| `download` | huggingface-hub、modelscope | 下载基座模型、数据集和发布的权重 |
+| `train` | LLaMA-Factory 0.9.4、torch 2.8（包含 `download`） | 训练与合并 |
+| `serve` | vLLM 0.11（仅 Linux） | 部署推理 |
+| `augment` | albumentations、opencv | 数据增强 |
+| `baseline` | openai、google-genai | 商业模型基线，API key 写在 `.env`（参考 `.env.example`） |
 
 ## 快速开始
 
@@ -96,7 +101,7 @@ uv sync --extra train --extra serve --extra augment
 ```bash
 bash sft/train.sh enable_vit          # 训练 LoRA      → saves/enable_vit/
 bash sft/export.sh enable_vit         # 合并            → saves/merged/enable_vit/
-pss serve saves/merged/enable_vit     # 另开一个终端，部署
+uv run pss serve saves/merged/enable_vit   # 另开一个终端，部署
 bash sft/evaluate.sh enable_vit       # 预测与错误分析 → outputs/enable_vit/
 ```
 
@@ -148,22 +153,7 @@ park-slot-seer/
 | `pss analyze badcases\|errors <预测文件>` | 导出待人工复核的 bad case 清单 / 按类型统计错误 | 否 |
 | `pss visualize <预测文件>` | 把预测框和标注框画到图片上 | 否 |
 
-`uv sync` 后，`pss` 安装在项目的 `.venv` 中，用 `uv run pss ...` 运行；激活 `.venv` 后可以省略 `uv run`，各 README 中两种写法等价。各命令的参数见 `pss <命令> --help`。
-
-## 环境与依赖
-
-- Python ≥ 3.12，使用 [uv](https://docs.astral.sh/uv/) 管理依赖。
-- 复算指标只需 `uv sync`，可在任意平台运行；训练和部署需要 Linux 和 NVIDIA GPU。
-
-按需安装的依赖组：
-
-| 依赖组 | 内容 | 用途 |
-|---|---|---|
-| `download` | huggingface-hub、modelscope | 下载基座模型、数据集和发布的权重 |
-| `train` | LLaMA-Factory 0.9.4、torch 2.8（包含 `download`） | 训练与合并 |
-| `serve` | vLLM 0.11（仅 Linux） | 部署推理 |
-| `augment` | albumentations、opencv | 数据增强 |
-| `baseline` | openai、google-genai | 商业模型基线，API key 写在 `.env`（参考 `.env.example`） |
+各命令的参数见 `pss <命令> --help`。
 
 ## 数据与模型
 

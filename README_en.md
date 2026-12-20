@@ -16,18 +16,7 @@ The focus is a **reproducible post-training pipeline** rather than the model arc
 2. **SFT** in three stages, isolating the effect of unfreezing the vision encoder and of correcting the training labels;
 3. **Preference optimisation**: DPO / KTO on the hard cases the model still gets wrong, so that it gives no answer rather than a wrong number when it is unsure.
 
-All code, training configs, per-stage predictions, evaluation logs and manual label corrections are published, and **every published metric can be recomputed without a GPU**.
-
-## Contents
-
-- [Results](#results)
-- [Method](#method)
-- [Quick start](#quick-start)
-- [Project layout](#project-layout)
-- [The `pss` command](#the-pss-command)
-- [Requirements](#requirements)
-- [Data and models](#data-and-models)
-- [Citation and license](#citation-and-license)
+The dataset has 3,000 car-park photos (2,500 train, 500 test; about a fifth show no slot number), each slot number labelled with its text and bounding box. All code, training configs, per-stage predictions, evaluation logs and manual label corrections are published, and **every published metric can be recomputed without a GPU**.
 
 ## Results
 
@@ -47,16 +36,12 @@ Findings (adjacent stages are compared per image with McNemar's test):
 
 - **The only clear gain comes from unfreezing the vision encoder**: +14 pp; per image, 79 fixed and 9 broken, p < 0.001.
 - **The later stages are not significantly different.** DPO fixes 4 images of its base and breaks none (p = 0.12): consistent, but too few to be conclusive. DPO leads only on largest-box accuracy; `enable_vit` has the best end-to-end F1 and exact-match rate.
-- **Correcting the training labels gave no measurable gain.** The originally recorded "87.0 → 88.4" came entirely from correcting the *test* labels; on the same labels the two models score 88.8 and 88.4.
+- **Correcting the training labels gave no measurable gain.** The experiments recorded `enable_vit` 87.0 → `enable_vit_correct` 88.4, but the first was scored on the original test labels and the second on the corrected ones. On the same labels the two models score 88.8 and 88.4: the gain came entirely from correcting the *test* labels.
 - **Single-run noise is large.** Each model was trained once; retraining with corrected labels alone flipped the result on 28 images.
 
 Metric definitions, the full tables and the per-image analysis are in [`eval/`](eval/README.md).
 
 ## Method
-
-![Pipeline](docs/images/pipeline.svg)
-
-The diagrams are labelled in Chinese. The four columns are the four stage directories; time runs from top to bottom.
 
 | Step | What happens | Details |
 |---|---|---|
@@ -64,6 +49,26 @@ The diagrams are labelled in Chinese. The four columns are the four stage direct
 | ② SFT | `lm` (language model only) → `enable_vit` (vision encoder unfrozen) → mine and review bad cases with `enable_vit` → `enable_vit_correct` (retrained on corrected labels) | [`sft/`](sft/README.md) |
 | ③ DPO / KTO | predict the training set with `enable_vit_correct`, pair the hard cases (largest box wrong) with easy ones, train `dpo` and `kto` | [`dpo/`](dpo/README.md) |
 | ④ Evaluation | score every model on the same labels, compare with zero-shot commercial baselines, run per-image paired tests | [`eval/`](eval/README.md) |
+
+The diagram below shows the full pipeline (labelled in Chinese): the four columns are the four stage directories, and time runs from top to bottom.
+
+![Pipeline](docs/images/pipeline.svg)
+
+## Requirements
+
+- Python ≥ 3.12, dependencies managed with [uv](https://docs.astral.sh/uv/).
+- Recomputing the metrics needs only `uv sync` and runs anywhere; training and serving need Linux and an NVIDIA GPU (the full reproduction used a single 96 GB GPU).
+- The project's command-line tool `pss` is installed in `.venv` by `uv sync`: run it as `uv run pss ...`, or as plain `pss ...` once `.venv` is activated. See [The `pss` command](#the-pss-command).
+
+Optional dependency groups:
+
+| Extra | Contents | For |
+|---|---|---|
+| `download` | huggingface-hub, modelscope | downloading the base model, dataset and released weights |
+| `train` | LLaMA-Factory 0.9.4, torch 2.8 (includes `download`) | training and merging |
+| `serve` | vLLM 0.11 (Linux only) | serving |
+| `augment` | albumentations, opencv | data augmentation |
+| `baseline` | openai, google-genai | commercial baselines; API keys go in `.env` (see `.env.example`) |
 
 ## Quick start
 
@@ -96,7 +101,7 @@ Then follow [`data/`](data/README.md) → [`sft/`](sft/README.md) → [`dpo/`](d
 ```bash
 bash sft/train.sh enable_vit          # train the LoRA   -> saves/enable_vit/
 bash sft/export.sh enable_vit         # merge             -> saves/merged/enable_vit/
-pss serve saves/merged/enable_vit     # in another terminal: serve
+uv run pss serve saves/merged/enable_vit   # in another terminal: serve
 bash sft/evaluate.sh enable_vit       # predict, analyse  -> outputs/enable_vit/
 ```
 
@@ -148,22 +153,7 @@ Runtime directories keep their contents local; each holds a README describing wh
 | `pss analyze badcases\|errors <predictions>` | list bad cases for manual review / break errors down by type | no |
 | `pss visualize <predictions>` | draw predicted and labelled boxes on the images | no |
 
-After `uv sync`, `pss` is installed in the project's `.venv`: run it as `uv run pss ...`, or as plain `pss ...` once `.venv` is activated; the READMEs use both forms. `pss <command> --help` lists each command's options.
-
-## Requirements
-
-- Python ≥ 3.12, dependencies managed with [uv](https://docs.astral.sh/uv/).
-- Recomputing the metrics needs only `uv sync` and runs anywhere; training and serving need Linux and an NVIDIA GPU.
-
-Optional dependency groups:
-
-| Extra | Contents | For |
-|---|---|---|
-| `download` | huggingface-hub, modelscope | downloading the base model, dataset and released weights |
-| `train` | LLaMA-Factory 0.9.4, torch 2.8 (includes `download`) | training and merging |
-| `serve` | vLLM 0.11 (Linux only) | serving |
-| `augment` | albumentations, opencv | data augmentation |
-| `baseline` | openai, google-genai | commercial baselines; API keys go in `.env` (see `.env.example`) |
+`pss <command> --help` lists each command's options.
 
 ## Data and models
 
