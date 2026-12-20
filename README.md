@@ -49,7 +49,7 @@
 | [`sft/`](sft/) | 三个 SFT 阶段的配置、训练、评测，以及用于清洗数据的 bad case 挖掘 | [sft/README.md](sft/README.md) |
 | [`dpo/`](dpo/) | 难样本挖掘、偏好数据构建、DPO/KTO 的训练与评测 | [dpo/README.md](dpo/README.md) |
 | [`eval/`](eval/) | 跨阶段对比、商业模型基线、结论 | [eval/README.md](eval/README.md) |
-| [`src/park_slot_seer/`](src/park_slot_seer/) | 公共库与 `pss` 命令：部署、预测、评测、分析、可视化 | `pss --help` |
+| [`src/park_slot_seer/`](src/park_slot_seer/README.md) | 公共库与 [`pss` 命令](#pss-命令)：部署、预测、评测、分析、可视化 | `pss --help` |
 
 运行时目录（内容不进 git，目录本身和说明文件会提交）：
 
@@ -61,6 +61,20 @@
 | [`outputs/`](outputs/) | 复现运行的预测、指标和分析 | `evaluate.sh`、`mine_*.sh` 等 |
 
 阶段名：`lm` → `enable_vit` → `enable_vit_correct` → `dpo` / `kto`。同一个阶段名贯穿配置（`<dir>/configs/<阶段>.yaml`）、LoRA（`saves/<阶段>/`）、合并模型（`saves/merged/<阶段>/`）、参考结果（`<dir>/results/<阶段>/`）和复现输出（`outputs/<阶段>/`）。
+
+## `pss` 命令
+
+`pss`（**P**ark **S**lot **S**eer）是本项目自带的命令行工具，代码在 [`src/park_slot_seer/`](src/park_slot_seer/README.md)。各阶段共用的部署、预测、评测和分析都由它完成，`sft/`、`dpo/` 中的脚本也是调用它。
+
+| 命令 | 作用 | 需要 GPU |
+|---|---|---|
+| `pss serve <模型>` | 用 vLLM 部署模型，提供 OpenAI 兼容的 API（`:8000`，模型名 `qwen3-2b`） | 是 |
+| `pss predict --data ... --output ...` | 让已部署的模型预测一个标注文件，并打分 | 是（先 `serve`） |
+| `pss evaluate <预测文件>` | 对已保存的预测重新计算指标；`--gt` 换一套标签打分 | 否 |
+| `pss analyze badcases\|errors <预测文件>` | 导出待人工复核的 bad case 清单 / 统计错误类型 | 否 |
+| `pss visualize <预测文件>` | 把预测框和标注画到图片上 | 否 |
+
+`uv sync` 后，`pss` 安装在项目的 `.venv` 中：用 `uv run pss ...` 运行；激活 `.venv` 后可以直接写 `pss ...`，各 README 中两种写法等价。每个命令的参数见 `pss <命令> --help`。
 
 ## 快速开始
 

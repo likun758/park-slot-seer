@@ -47,11 +47,25 @@ The diagrams are labelled in Chinese. Top: labels are cleaned using the model's 
 | [`sft/`](sft/) | the three SFT stages (`lm` → `enable_vit` → `enable_vit_correct`): configs, training, evaluation, bad-case mining |
 | [`dpo/`](dpo/) | hard-case mining, preference data, DPO / KTO |
 | [`eval/`](eval/) | cross-stage comparison, commercial baselines, conclusions |
-| [`src/park_slot_seer/`](src/park_slot_seer/) | shared library and the `pss` command (serve, predict, evaluate, analyze, visualize) |
+| [`src/park_slot_seer/`](src/park_slot_seer/README.md) | shared library and the [`pss` command](#the-pss-command) (serve, predict, evaluate, analyze, visualize) |
 
 Runtime directories (contents stay local; each has a README explaining it): `data/parking/` (dataset, LLaMA-Factory's `dataset_dir`), `pretrained/` (base model), `saves/` (LoRA adapters; merged models in `saves/merged/`), `outputs/` (your own runs).
 
 The stage READMEs are written in Chinese.
+
+## The `pss` command
+
+`pss` (**P**ark **S**lot **S**eer) is the project's command-line tool; its code is in [`src/park_slot_seer/`](src/park_slot_seer/README.md). It does the serving, prediction, scoring and analysis that every stage shares, and the scripts in `sft/` and `dpo/` call it.
+
+| Command | What it does | GPU |
+|---|---|---|
+| `pss serve <model>` | serve a model with vLLM behind an OpenAI-compatible API (`:8000`, model name `qwen3-2b`) | yes |
+| `pss predict --data ... --output ...` | run the served model on a label file and score it | yes (`serve` first) |
+| `pss evaluate <predictions>` | re-score saved predictions; `--gt` scores them against other labels | no |
+| `pss analyze badcases\|errors <predictions>` | list bad cases for manual review / break errors down by type | no |
+| `pss visualize <predictions>` | draw predicted and labelled boxes on the images | no |
+
+After `uv sync`, `pss` is installed in the project's `.venv`: run it as `uv run pss ...`, or as plain `pss ...` once `.venv` is activated; the READMEs use both forms. `pss <command> --help` lists each command's options.
 
 ## Quick start
 
