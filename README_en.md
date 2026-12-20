@@ -2,7 +2,7 @@
 
 English | [中文](README.md)
 
-Parking-slot number grounding with **Qwen3-VL-2B**, for finding your car in an underground car park: given a photo, the model returns every painted slot number with its bounding box (in Qwen3-VL's 0–1000 normalised coordinates), so that a parking position can be recorded and found again. A 2B model was chosen so that it can run on device.
+Parking-slot number grounding with **Qwen3-VL-2B**, for finding your car in any car park: given a photo of a car park, the model returns every painted slot number with its bounding box (in Qwen3-VL's 0–1000 normalised coordinates), so that a parking position can be recorded and found again. A 2B model was chosen so that it can run on device.
 
 ```json
 [{"text_content": "G194", "bbox_2d": [477, 656, 623, 821]}, {"text_content": "G195", "bbox_2d": [610, 538, 682, 609]}]
@@ -16,7 +16,7 @@ The focus is a **reproducible post-training pipeline** rather than the model arc
 2. **SFT** in three stages, isolating the effect of unfreezing the vision encoder and of correcting the training labels;
 3. **Preference optimisation**: DPO / KTO on the hard cases the model still gets wrong, so that it gives no answer rather than a wrong number when it is unsure.
 
-The dataset has 3,000 car-park photos (2,500 train, 500 test; about a fifth show no slot number), each slot number labelled with its text and bounding box. All code, training configs, per-stage predictions, evaluation logs and manual label corrections are published, and **every published metric can be recomputed without a GPU**.
+The published dataset has 3,000 photos taken in underground car parks (2,500 train, 500 test; about a fifth show no slot number), each slot number labelled with its text and bounding box. All code, training configs, per-stage predictions, evaluation logs and manual label corrections are published, and **every published metric can be recomputed without a GPU**.
 
 ## Results
 

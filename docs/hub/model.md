@@ -15,7 +15,7 @@ tags:
 
 # park-slot-seer-qwen3vl-2b
 
-[Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) fine-tuned to find and read **parking-slot numbers** in photos of underground car parks. It is the stage-4 DPO model of [park-slot-seer](https://github.com/likun758/park-slot-seer) (LoRA SFT with the vision encoder unfrozen, then DPO on hard cases; the LoRA weights are merged in).
+[Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) fine-tuned to find and read **parking-slot numbers** in car-park photos, for finding a parked car. Its training data comes from underground car parks. It is the stage-4 DPO model of [park-slot-seer](https://github.com/likun758/park-slot-seer) (LoRA SFT with the vision encoder unfrozen, then DPO on hard cases; the LoRA weights are merged in).
 
 | Model | Largest-box accuracy (`test_correct.json`, 500 images) | End-to-end F1 |
 |---|---|---|
