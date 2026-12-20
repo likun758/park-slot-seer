@@ -22,7 +22,7 @@ from pathlib import Path
 
 from park_slot_seer.evaluate import label_map, relabel
 from park_slot_seer.io import load_json
-from park_slot_seer.metrics import evaluate
+from park_slot_seer.metrics import evaluate, largest_box_correct
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_LABELS = ROOT / "sft/results/lm/test.json"
@@ -67,6 +67,61 @@ def table(runs: str | None = None) -> str:
     return "\n".join(rows)
 
 
+# (from, to) stage pairs for the paired comparison
+PAIRS = [("lm", "enable_vit"), ("enable_vit", "enable_vit_correct"), ("enable_vit_correct", "dpo"),
+         ("enable_vit_correct", "kto"), ("enable_vit", "dpo"), ("dpo", "kto")]
+
+
+def mcnemar_p(b: int, c: int) -> float:
+    """Exact two-sided McNemar p-value for b and c discordant pairs."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(b, c) + 1)) / 2**n)
+
+
+def per_image(path: str | os.PathLike, labels: dict) -> dict[str, bool]:
+    return {os.path.basename(r["image_path"]): largest_box_correct(r["gt"], r["pred"])
+            for r in relabel(load_json(path), labels)}
+
+
+def paired(runs: str | None = None) -> list[dict]:
+    """Per-image comparison of consecutive stages on the ``test_correct`` labels."""
+    labels = label_map(str(TEST_CORRECT_LABELS))
+    paths = {stage: ROOT / published for _, stage, published in MODELS if stage}
+    if runs:
+        paths = {s: Path(runs) / s / "test_correct.json" for s in paths if (Path(runs) / s / "test_correct.json").exists()}
+    out = []
+    for a, b in PAIRS:
+        if a not in paths or b not in paths:
+            continue
+        x, y = per_image(paths[a], labels), per_image(paths[b], labels)
+        fixed = sorted(k for k in x if y[k] and not x[k])
+        broken = sorted(k for k in x if x[k] and not y[k])
+        out.append({"from": a, "to": b, "acc_from": sum(x.values()) / len(x), "acc_to": sum(y.values()) / len(y),
+                    "fixed": fixed, "broken": broken, "p": mcnemar_p(len(fixed), len(broken))})
+    return out
+
+
+def paired_table(runs: str | None = None) -> str:
+    rows = ["| From → to | Acc. | Fixed | Broken | McNemar p |", "|---|---|---|---|---|"]
+    for r in paired(runs):
+        p = "< 0.001" if r["p"] < 0.001 else f"{r['p']:.2f}"
+        rows.append(f"| `{r['from']}` → `{r['to']}` | {r['acc_from'] * 100:.1f} → {r['acc_to'] * 100:.1f} "
+                    f"| {len(r['fixed'])} | {len(r['broken'])} | {p} |")
+    return "\n".join(rows)
+
+
+def retrain_note(runs: str | None = None) -> str:
+    r = next((r for r in paired(runs) if (r["from"], r["to"]) == ("enable_vit", "enable_vit_correct")), None)
+    if r is None:
+        return ""
+    return (f"\n- Every model was trained once (one seed). Retraining with corrected labels\n"
+            f"  (`enable_vit` → `enable_vit_correct`) changed the result on {len(r['fixed']) + len(r['broken'])} images "
+            f"for a net change of {len(r['fixed']) - len(r['broken']):+d},\n"
+            f"  which shows how much a single retraining moves individual predictions.\n")
+
+
 def render(runs: str | None = None) -> str:
     n = 500
     se = math.sqrt(0.89 * 0.11 / n) * 100
@@ -77,10 +132,17 @@ F1 and exact-match columns use the `test_correct` labels.
 
 {table(runs)}
 
-- One image is 0.2 pp; the standard error of an accuracy near 89 % is about ±{se:.1f} pp.
+- One image is 0.2 pp; the standard error of a single accuracy near 89 % is about ±{se:.1f} pp.
 - Box-level metrics of the zero-shot baselines are only indicative: they were prompted
   with a different output format (see `eval/baseline_commercial.py`).
-"""
+
+## Paired comparison (largest-box accuracy, `test_correct`)
+
+Two models are scored on the same 500 images, so the fair test looks at the images
+whose result changed: *fixed* = wrong before, right after; *broken* = the reverse.
+
+{paired_table(runs)}
+{retrain_note(runs)}"""
 
 
 def main(argv: list[str] | None = None) -> None:

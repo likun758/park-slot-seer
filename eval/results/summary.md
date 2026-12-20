@@ -14,6 +14,24 @@ F1 and exact-match columns use the `test_correct` labels.
 | Doubao-Seed-2.0-Lite, zero-shot | 74.0 | **74.6** | 0.684 | 0.785 | 0.626 | 56.0 |
 | Gemini-3-Flash-Preview, zero-shot | 77.8 | **78.0** | 0.691 | 0.337 | 0.266 | 35.4 |
 
-- One image is 0.2 pp; the standard error of an accuracy near 89 % is about ±1.4 pp.
+- One image is 0.2 pp; the standard error of a single accuracy near 89 % is about ±1.4 pp.
 - Box-level metrics of the zero-shot baselines are only indicative: they were prompted
   with a different output format (see `eval/baseline_commercial.py`).
+
+## Paired comparison (largest-box accuracy, `test_correct`)
+
+Two models are scored on the same 500 images, so the fair test looks at the images
+whose result changed: *fixed* = wrong before, right after; *broken* = the reverse.
+
+| From → to | Acc. | Fixed | Broken | McNemar p |
+|---|---|---|---|---|
+| `lm` → `enable_vit` | 74.8 → 88.8 | 79 | 9 | < 0.001 |
+| `enable_vit` → `enable_vit_correct` | 88.8 → 88.4 | 13 | 15 | 0.85 |
+| `enable_vit_correct` → `dpo` | 88.4 → 89.2 | 4 | 0 | 0.12 |
+| `enable_vit_correct` → `kto` | 88.4 → 89.2 | 5 | 1 | 0.22 |
+| `enable_vit` → `dpo` | 88.8 → 89.2 | 15 | 13 | 0.85 |
+| `dpo` → `kto` | 89.2 → 89.2 | 2 | 2 | 1.00 |
+
+- Every model was trained once (one seed). Retraining with corrected labels
+  (`enable_vit` → `enable_vit_correct`) changed the result on 28 images for a net change of -2,
+  which shows how much a single retraining moves individual predictions.

@@ -9,9 +9,14 @@
 * Up to ``--retries`` attempts are made to keep at least one slot; otherwise the
   original image is kept.
 
-The augmented images are not trained on. The fine-tuned model has memorised the
+The augmented images are not used for SFT. The fine-tuned model has memorised the
 training images, so it is run on these unseen variants instead, to expose wrong
-labels (sft/mine_badcases.sh) and hard cases (dpo/mine_hardcases.sh).
+labels (sft/mine_badcases.sh) and hard cases (dpo/mine_hardcases.sh); the mined
+cases can then enter the DPO pairs (dpo/build_dpo_data.py).
+
+A dropped slot may still be readable in the image, so the model can "find" a slot
+that the label no longer has. Such cases are not model errors; see the
+``--augment-filter`` option of dpo/build_dpo_data.py.
 """
 
 from __future__ import annotations

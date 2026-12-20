@@ -8,7 +8,7 @@
 | `dataset_info.json` | LLaMA-Factory 数据集注册表（以 git 中这份为准，`download.sh` 会把它复制进数据目录） |
 | `prepare_sft.py` | 原始标注 → ShareGPT 训练格式 |
 | `apply_corrections.py` + `corrections/` | 把 44 条人工修正应用到标签上，得到 `*_correct.json` |
-| `augment_crop.py` / `augment_perspective.py` | crop 和透视增强，只用于探测模型，不参与训练 |
+| `augment_crop.py` / `augment_perspective.py` | crop 和透视增强：不参与 SFT，用于探测模型；挖掘出的样本会进入 DPO 数据 |
 
 ## 数据集
 
@@ -71,7 +71,7 @@ uv run python data/apply_corrections.py   # + corrections → train_sft_correct.
 修正不是凭空做的，而是用模型自己的错误来定位可疑标注：
 
 - **测试集**：复核 enable_vit 模型在测试集上的 bad case（[`sft/results/enable_vit/test_badcases.json`](../sft/results/enable_vit/test_badcases.json)）。
-- **训练集**：模型已经记住了训练图片（训练集准确率 97.2%），直接预测几乎找不到错误。所以先用 crop 和透视变换生成模型没见过的变体，再复核预测出错的样本（[`sft/mine_badcases.sh`](../sft/mine_badcases.sh)，共 673 个候选）。
+- **训练集**：模型已经记住了训练图片（训练集准确率 97.2%），直接预测几乎找不到错误。所以先用 crop 和透视变换生成模型没见过的变体，再复核预测出错的样本（[`sft/mine_badcases.sh`](../sft/mine_badcases.sh)，共 673 个候选，对应 477 张原图）。过程见 [`sft/README.md`](../sft/README.md#用这个模型反过来清洗数据)。
 
 每个候选会归为以下三类之一：标注确实错了（修正）、漏标（补上）、本身就很难识别（保留为难样本）。最终确认的修正如下：
 
@@ -87,13 +87,16 @@ uv run python data/apply_corrections.py   # + corrections → train_sft_correct.
 | 增强 | 结论 | 规则 |
 |---|---|---|
 | crop | 采用 | 单框时保证车位号完整落在裁剪窗口内；多框时随机裁剪 60–90%，可见度低于 95% 的框丢弃 |
-| 透视变换 | 采用 | scale 0.05–0.1；框必须完整可见且不能贴边，否则重试 |
+| 透视变换 | 采用 | scale 0.05–0.1；只有一个框时必须完整可见；多个框时，可见度低于 99% 的框会被删除；保留的框不能贴边，否则重试 |
 | 颜色、模糊、旋转 | 放弃 | 效果不好 |
 
 `--source train_sft` 生成第一轮增强，用于找错误标注；`--source train_sft_correct` 生成第二轮增强，用于挖掘难样本。两个脚本都固定了随机种子（默认 42），同一种子会生成完全相同的图片和标签。
 
 ## 已知问题
 
+![时间线](../docs/images/timeline.svg)
+
 1. **增强数据被覆盖**：所有实验在 2026-04-30 完成，但 4 个增强目录及其 JSON 在 2026-10-31 被重新生成，当时没有固定种子。现存增强数据本身是一致的，但它不是 `sft/results/enable_vit/mining/` 和 `dpo/results/mining/` 中那些预测所用的版本。受此影响，`train_dpo.json` 中有 **140/567 对**与图片对不上，重建方法见 [`dpo/results/mining/NOTE.md`](../dpo/results/mining/NOTE.md)。
-2. 原项目中的 `train_sft_perspective_correct.json` 是从修正**前**的标签生成的。新的 `augment_perspective.py --source train_sft_correct` 已修复这个问题。
-3. `train_labels_with_bbox.json` 中 `train_2025.jpg` 的路径原本拼写为 `traini_2025.jpg`，发布版已修正。
+2. **DPO 数据的过滤条件写反**：构建偏好数据时，本应排除“增强删掉了一个仍然可见的车位”的样本，实际却只保留了这类样本，140 对全部受影响（与第 1 条是同一批）。详见 [`dpo/README.md`](../dpo/README.md#发布版-train_dpojson-的已知问题)。
+3. 实验时使用的 `train_sft_perspective_correct.json` 是从修正**前**的标签生成的（只影响 2 对 DPO 数据）。现在的 `augment_perspective.py --source train_sft_correct` 已修复这个问题。
+4. `train_labels_with_bbox.json` 中 `train_2025.jpg` 的路径原本拼写为 `traini_2025.jpg`，发布版已修正。

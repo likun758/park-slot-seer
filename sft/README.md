@@ -51,24 +51,28 @@ bash sft/mine_badcases.sh enable_vit        # 预测训练集及增强数据 →
 | 数据（enable_vit 模型） | 最大框准确率 | 预测文件 |
 |---|---|---|
 | 训练集原图 | 97.2 | `results/enable_vit/mining/train.json` |
-| crop 增强 | 84.9 | `results/enable_vit/mining/train_cut.json` |
+| crop 增强 | 85.0 | `results/enable_vit/mining/train_cut.json` |
 | 透视增强 | 90.2 | `results/enable_vit/mining/train_perspective.json` |
 | 测试集 | 87.0 | `results/enable_vit/test.json` |
 
-三份训练集预测按图片去重后，得到 673 个 bad case（`mining/badcases.json`）；测试集有 62 个（`test_badcases.json`）。逐个人工复核后，修正了训练集 31 条、测试集 13 条标注，修正记录见 [`data/corrections/`](../data/corrections/)。
+三份训练集预测合计 673 个 bad case（`mining/badcases.json`），对应 477 张不同的原图；测试集有 62 个（`test_badcases.json`）。这里的 bad case 指输出了结果、但面积最大的框读错的图片，不包括整张图没有输出的情况。逐个人工复核后，修正了训练集 31 张、测试集 13 张的标注，修正记录见 [`data/corrections/`](../data/corrections/)。训练集的 31 处修正中，24 处所在的图片在 bad case 清单里，另外 7 处不在。
+
+![数据清洗](../docs/images/data_cleaning.svg)
+
+复核时要注意，增强图上的 bad case 并不都是模型的错误：605 条中有 260 条预测的车位比标注多，多数是增强把边缘的车位从标注里删掉了，而模型仍然读了出来。最终只有少数 bad case 是标注问题，所以清洗数据能带来的收益有限。
 
 ## 阶段 3 `enable_vit_correct`：用修正后的标签训练
 
 只把数据集换成 `train_parking_correct`，其他与阶段 2 相同。
 
-**结果需要放在同一套标签下比较。**原始记录写的是"87.0 → 88.4"，但这两个数分别用的是修正前和修正后的测试标签。统一用同一套标签打分：
+**结果需要放在同一套标签下比较。**实验时记录的是"87.0 → 88.4"，但这两个数分别用的是修正前和修正后的测试标签。统一用同一套标签打分：
 
 | 评测标签 | enable_vit | enable_vit_correct |
 |---|---|---|
 | `test` | 87.0 | 86.2 |
 | `test_correct` | 88.8 | 88.4 |
 
-两者相差 1–2 张图，在噪声范围内（±1.4 pp）。所以**修正训练标签本身没有带来可测量的准确率提升**。它的价值在下一步：标签干净了，难样本挖掘才不会把标注错误误当成模型错误。这个模型也是 DPO 和 KTO 的基座。
+在 `test_correct` 上，两者净差 2 张图，但逐图看有 28 张图的结果翻转（13 张改对、15 张改错，McNemar p = 0.85）。所以**修正训练标签本身没有带来可测量的准确率提升**；同时也说明，即使只改了 31 张训练图的标签，重新训练一次也会让不少预测发生变化。它的价值在下一步：标签干净了，难样本挖掘才不会把标注错误误当成模型错误。这个模型也是 DPO 和 KTO 的基座。
 
 ### 剩余错误
 

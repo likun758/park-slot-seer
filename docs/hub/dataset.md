@@ -44,7 +44,8 @@ Download into `data/parking/` of the code repository (`bash data/download.sh`), 
 
 ## Known issues
 
-- The augmentation folders were **regenerated after the experiments** (2026-10-31) without a fixed seed. They are consistent with their own JSON files, but they are not the images behind the published augmented-set predictions. As a result, **140 of the 567 DPO pairs** (those whose image is under `train_images_cut/` or `train_images_perspective/`) do not match their images. The 427 pairs on `train_images/` are valid. `dpo/results/mining/NOTE.md` in the code repository shows how to regenerate the pairs.
+- **The filter for augmented images in `train_dpo.json` is reversed.** When a slot is cut by the image border, the augmentation drops it from the label, although the model may still read it. Such records should have been excluded; instead, on augmented images only these records were kept. All 140 augmented pairs are of this kind (in 109 of the 118 hard ones the model read every labelled slot correctly and found one more), so they prefer an answer that omits a visible slot. `build_dpo_data.py --augment-filter intended` in the code repository implements the intended rule.
+- The augmentation folders were **regenerated after the experiments** (2026-10-31) without a fixed seed. They are consistent with their own JSON files, but they are not the images behind the published augmented-set predictions. As a result, **140 of the 567 DPO pairs** (those whose image is under `train_images_cut/` or `train_images_perspective/`) do not match their images. The 427 pairs on `train_images/` are not affected by either issue. `dpo/results/mining/NOTE.md` in the code repository shows how to regenerate the pairs.
 - `train_sft_perspective_correct.json` was generated from the labels *before* correction.
 - In `train_labels_with_bbox.json`, the path of `train_2025.jpg` was misspelt (`traini_2025.jpg`); it is fixed in this release.
 

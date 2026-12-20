@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1010" viewBox="0 0 1080 1010">
+<defs>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0F172A" flood-opacity="0.08"/></filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker>
+</defs>
+<rect width="1080" height="1010" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="28.0" y="42.0" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">核心流程：用模型自己的错误清洗标注 → SFT → 难样本 DPO/KTO</text>
+<text x="28.0" y="66.0" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">从左到右是目录（谁负责），从上到下是时间顺序（先做什么）</text>
+<line x1="742" y1="36" x2="768" y2="36" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="774.0" y="40.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">数据 / 模型流向</text>
+<rect x="872" y="27" width="22" height="16" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-dasharray="4 2"/>
+<text x="900.0" y="40.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">人工环节</text>
+<rect x="742" y="51" width="34" height="17" rx="8.5" fill="#E2E8F0"/>
+<text x="759.0" y="63.5" font-size="11" font-weight="700" fill="#334155" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">88.8</text>
+<text x="782.0" y="64.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">最大框准确率（test_correct，%）</text>
+<rect x="20" y="92" width="245" height="788" rx="12" fill="#EFF6FF"/>
+<text x="36.0" y="120.0" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">① data/</text>
+<text x="249.0" y="120.0" font-size="12" font-weight="500" fill="#1D4ED8" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">转换 · 增强 · 修正</text>
+<rect x="285" y="92" width="245" height="788" rx="12" fill="#ECFDF5"/>
+<text x="301.0" y="120.0" font-size="15" font-weight="700" fill="#047857" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">② sft/</text>
+<text x="514.0" y="120.0" font-size="12" font-weight="500" fill="#047857" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">SFT 三个阶段</text>
+<rect x="550" y="92" width="245" height="788" rx="12" fill="#F5F3FF"/>
+<text x="566.0" y="120.0" font-size="15" font-weight="700" fill="#6D28D9" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">③ dpo/</text>
+<text x="779.0" y="120.0" font-size="12" font-weight="500" fill="#6D28D9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">难样本偏好优化</text>
+<rect x="815" y="92" width="245" height="788" rx="12" fill="#FFF7ED"/>
+<text x="831.0" y="120.0" font-size="15" font-weight="700" fill="#C2410C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">④ eval/</text>
+<text x="1044.0" y="120.0" font-size="12" font-weight="500" fill="#C2410C" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">整体评测与对比</text>
+<rect x="35.0" y="142.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="49.0" y="162.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">原始数据</text>
+<text x="49.0" y="182.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">3000 张地库照片 + 原始标注</text>
+<text x="49.0" y="199.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">bash data/download.sh ← Hub</text>
+<rect x="35.0" y="237.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="49.0" y="257.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">prepare_sft.py</text>
+<text x="49.0" y="277.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">原始标注 → ShareGPT</text>
+<text x="49.0" y="294.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">train_sft.json · test.json</text>
+<rect x="35.0" y="427.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="49.0" y="447.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">augment_*.py</text>
+<text x="49.0" y="467.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">crop / 透视增强（不进 SFT 训练）</text>
+<text x="49.0" y="484.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">让模型面对没见过的图片</text>
+<rect x="35.0" y="522.0" width="215" height="66" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="49.0" y="542.0" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">corrections/ · 44 条</text>
+<text x="49.0" y="562.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">训练 31 条 + 测试 13 条</text>
+<text x="49.0" y="579.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">apply_corrections.py → *_correct</text>
+<rect x="300.0" y="237.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="314.0" y="261.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">lm</text>
+<rect x="463.0" y="246.0" width="42" height="21" rx="10.5" fill="#D1FAE5"/>
+<text x="484.0" y="261.0" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">74.8</text>
+<text x="314.0" y="281.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">只训语言模型（ViT 冻结）</text>
+<rect x="300.0" y="332.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="314.0" y="356.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">enable_vit</text>
+<rect x="463.0" y="341.0" width="42" height="21" rx="10.5" fill="#D1FAE5"/>
+<text x="484.0" y="356.0" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">88.8</text>
+<text x="314.0" y="376.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">解冻视觉编码器：+14 pp</text>
+<rect x="300.0" y="427.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="314.0" y="447.0" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">mine_badcases.sh</text>
+<text x="314.0" y="467.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">预测训练集 + 增强数据</text>
+<text x="314.0" y="484.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">导出 673 个 bad case 待复核</text>
+<rect x="300.0" y="617.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="314.0" y="637.0" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">enable_vit_correct</text>
+<rect x="463.0" y="622.0" width="42" height="21" rx="10.5" fill="#D1FAE5"/>
+<text x="484.0" y="637.0" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">88.4</text>
+<text x="314.0" y="657.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">用修正后的标签重训</text>
+<text x="314.0" y="674.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">DPO / KTO 的基座模型</text>
+<rect x="565.0" y="617.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="579.0" y="637.0" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">mine_hardcases.sh</text>
+<text x="579.0" y="657.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">预测修正后训练集 + 增强</text>
+<text x="579.0" y="674.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">找出模型仍会答错的样本</text>
+<rect x="565.0" y="712.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="579.0" y="732.0" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">build_dpo_data.py</text>
+<text x="579.0" y="752.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">155 难 + 412 简单 ≈ 1:2.7</text>
+<text x="579.0" y="769.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">⚠ 增强样本的过滤条件写反</text>
+<rect x="565.0" y="807.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="579.0" y="827.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">dpo / kto</text>
+<rect x="728.0" y="812.0" width="42" height="21" rx="10.5" fill="#EDE9FE"/>
+<text x="749.0" y="827.0" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">89.2</text>
+<text x="579.0" y="847.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">pref_ftx 0.2 · β 0.1 · 1 epoch</text>
+<text x="579.0" y="864.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">无中生有 23 → 19</text>
+<rect x="830.0" y="712.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="844.0" y="732.0" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">baseline_commercial.py</text>
+<text x="844.0" y="752.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">Qwen 76.0 · Doubao 74.6</text>
+<text x="844.0" y="769.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">Gemini 78.0（零样本）</text>
+<rect x="830.0" y="807.0" width="215" height="66" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="844.0" y="827.0" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">compare_stages.py</text>
+<text x="844.0" y="847.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">两套测试标签统一打分</text>
+<text x="844.0" y="864.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">→ eval/results/summary.md</text>
+<rect x="830" y="142.0" width="215" height="446.0" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="844.0" y="166.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">结果 · 最大框准确率</text>
+<text x="844.0" y="184.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">test_correct · 500 张图</text>
+<text x="844.0" y="212.0" font-size="11.5" font-weight="500" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">lm</text>
+<rect x="844" y="218.0" width="153" height="9" rx="4.5" fill="#F1F5F9"/>
+<rect x="844" y="218.0" width="70.8" height="9" rx="4.5" fill="#6EE7B7"/>
+<text x="1005.0" y="226.5" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">74.8</text>
+<text x="844.0" y="253.0" font-size="11.5" font-weight="500" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">enable_vit</text>
+<rect x="844" y="259.0" width="153" height="9" rx="4.5" fill="#F1F5F9"/>
+<rect x="844" y="259.0" width="137.7" height="9" rx="4.5" fill="#34D399"/>
+<text x="1005.0" y="267.5" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">88.8</text>
+<text x="844.0" y="294.0" font-size="11.5" font-weight="500" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">enable_vit_correct</text>
+<rect x="844" y="300.0" width="153" height="9" rx="4.5" fill="#F1F5F9"/>
+<rect x="844" y="300.0" width="135.8" height="9" rx="4.5" fill="#34D399"/>
+<text x="1005.0" y="308.5" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">88.4</text>
+<text x="844.0" y="335.0" font-size="11.5" font-weight="500" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">dpo</text>
+<rect x="844" y="341.0" width="153" height="9" rx="4.5" fill="#F1F5F9"/>
+<rect x="844" y="341.0" width="139.6" height="9" rx="4.5" fill="#A78BFA"/>
+<text x="1005.0" y="349.5" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">89.2</text>
+<text x="844.0" y="376.0" font-size="11.5" font-weight="500" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">kto</text>
+<rect x="844" y="382.0" width="153" height="9" rx="4.5" fill="#F1F5F9"/>
+<rect x="844" y="382.0" width="139.6" height="9" rx="4.5" fill="#C4B5FD"/>
+<text x="1005.0" y="390.5" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">89.2</text>
+<line x1="844" y1="398.0" x2="1031" y2="398.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="844.0" y="417.0" font-size="11.5" font-weight="500" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">Gemini-3-Flash</text>
+<rect x="844" y="423.0" width="153" height="9" rx="4.5" fill="#F1F5F9"/>
+<rect x="844" y="423.0" width="86.1" height="9" rx="4.5" fill="#CBD5E1"/>
+<text x="1005.0" y="431.5" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">78.0</text>
+<text x="844.0" y="458.0" font-size="11.5" font-weight="500" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">Qwen3-VL-Plus</text>
+<rect x="844" y="464.0" width="153" height="9" rx="4.5" fill="#F1F5F9"/>
+<rect x="844" y="464.0" width="76.5" height="9" rx="4.5" fill="#CBD5E1"/>
+<text x="1005.0" y="472.5" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">76.0</text>
+<text x="844.0" y="499.0" font-size="11.5" font-weight="500" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">Doubao-Seed-2.0</text>
+<rect x="844" y="505.0" width="153" height="9" rx="4.5" fill="#F1F5F9"/>
+<rect x="844" y="505.0" width="69.8" height="9" rx="4.5" fill="#CBD5E1"/>
+<text x="1005.0" y="513.5" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">74.6</text>
+<text x="937.5" y="558.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">横轴从 60% 起</text>
+<text x="937.5" y="575.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">阶段 2–4 之间逐图对比均不显著</text>
+<rect x="565" y="237.0" width="215" height="318" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="2 3"/>
+<text x="579.0" y="263.0" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">为什么还要 DPO / KTO</text>
+<text x="579.0" y="289.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">阶段 3 剩下的错误多是难样本，</text>
+<text x="579.0" y="308.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">对它们答错编号比不答更糟。</text>
+<text x="579.0" y="327.0" font-size="12" font-weight="600" fill="#6D28D9" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">目标：拿不准时宁可不答。</text>
+<text x="579.0" y="369.0" font-size="11.5" font-weight="600" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">测试集变化</text>
+<text x="766.0" y="369.0" font-size="11.5" font-weight="600" fill="#334155" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">基座 → DPO</text>
+<line x1="579" y1="378.0" x2="766" y2="378.0" stroke="#EDE9FE"/>
+<text x="579.0" y="395.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">无中生有（多报）</text>
+<text x="766.0" y="395.0" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">23 → 19</text>
+<line x1="579" y1="403.0" x2="766" y2="403.0" stroke="#EDE9FE"/>
+<text x="579.0" y="420.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">漏检（不报）</text>
+<text x="766.0" y="420.0" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">26 → 31</text>
+<line x1="579" y1="428.0" x2="766" y2="428.0" stroke="#EDE9FE"/>
+<text x="579.0" y="445.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">逐图 改对 / 改错</text>
+<text x="766.0" y="445.0" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">4 / 0</text>
+<line x1="579" y1="453.0" x2="766" y2="453.0" stroke="#EDE9FE"/>
+<text x="579.0" y="470.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">最大框准确率</text>
+<text x="766.0" y="470.0" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">88.4 → 89.2</text>
+<text x="579.0" y="505.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">McNemar p = 0.12，不显著</text>
+<text x="579.0" y="529.0" font-size="11.5" font-weight="600" fill="#B91C1C" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">⚠ 140 对增强样本过滤写反：</text>
+<text x="579.0" y="547.0" font-size="11.5" font-weight="400" fill="#B91C1C" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">漏检增加不一定是“学会不答”</text>
+<path d="M142.5,208.0 V235.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M250.0,270 H298.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M407.5,303.0 V330.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M407.5,398.0 V425.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="420.5" y="404.5" width="34.0" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="437.5" y="417.5" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">预测</text>
+<path d="M250.0,460 H298.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M407.5,493.0 V545 Q407.5,555 397.5,555 H252.0" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
+<rect x="303.8" y="536" width="58.0" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="332.8" y="549.0" font-size="11.5" font-weight="500" fill="#B45309" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">人工复核</text>
+<path d="M142.5,588.0 V640 Q142.5,650 152.5,650 H298.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="176.2" y="631" width="122.2" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="237.2" y="644.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">train_sft_correct</text>
+<path d="M515.0,650 H563.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M672.5,683.0 V710.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M672.5,778.0 V805.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M407.5,683.0 V830 Q407.5,840 417.5,840 H563.0" fill="none" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="451.2" y="821" width="94.0" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="498.2" y="834.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">合并后作为基座</text>
+<path d="M780.0,840 H828.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M937.5,778.0 V805.0" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="20" y="900" width="1040" height="88" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="38.0" y="930.0" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">src/park_slot_seer · pss</text>
+<text x="38.0" y="952.0" font-size="12" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">所有阶段共用的命令</text>
+<text x="38.0" y="970.0" font-size="12" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">评测 · 挖掘 · 分析都通过它完成</text>
+<rect x="262" y="918" width="150" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="337.0" y="940.0" font-size="13" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss serve</text>
+<text x="337.0" y="959.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">vLLM 部署模型</text>
+<rect x="422" y="918" width="150" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="497.0" y="940.0" font-size="13" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss predict</text>
+<text x="497.0" y="959.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">预测 + 打分</text>
+<rect x="582" y="918" width="150" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="657.0" y="940.0" font-size="13" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss evaluate</text>
+<text x="657.0" y="959.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">离线复算指标</text>
+<rect x="742" y="918" width="150" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="817.0" y="940.0" font-size="13" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss analyze</text>
+<text x="817.0" y="959.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">错误分析 / bad case</text>
+<rect x="902" y="918" width="150" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="977.0" y="940.0" font-size="13" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss visualize</text>
+<text x="977.0" y="959.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">画框</text>
+</svg>

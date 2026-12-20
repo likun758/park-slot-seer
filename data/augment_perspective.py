@@ -3,12 +3,14 @@
     uv run python data/augment_perspective.py --source train_sft           # -> train_sft_perspective.json + train_images_perspective/
     uv run python data/augment_perspective.py --source train_sft_correct   # -> train_sft_perspective_correct.json + ..._correct/
 
-A mild warp (scale 0.05-0.1) is applied. Slots must stay fully visible (>= 99 %
-when there are several) and must not touch the image border, where a number
-could be cut off. Otherwise the warp is retried, up to ``--retries`` times, and
-finally the original image is kept.
+A mild warp (scale 0.05-0.1) is applied. A single slot must stay fully visible.
+With several slots, any slot less than 99 % visible is dropped from the label,
+although it may still be readable in the image. The slots that are kept must not
+touch the image border, where a number could be cut off. Otherwise the warp is
+retried, up to ``--retries`` times, and finally the original image is kept.
 
-Like the crops, these images are only used to probe the model (see augment_crop.py).
+Like the crops, these images are not used for SFT but probe the model, and the
+mined cases can enter the DPO pairs (see augment_crop.py).
 """
 
 from __future__ import annotations

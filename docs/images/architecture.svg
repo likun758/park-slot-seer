@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="790" viewBox="0 0 1080 790">
+<defs>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0F172A" flood-opacity="0.08"/></filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+</defs>
+<rect width="1080" height="790" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="28.0" y="42.0" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">项目架构：阶段目录 → 执行引擎 → 存储</text>
+<text x="28.0" y="66.0" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">上层是 git 中的代码和配置，中层是它们调用的工具，下层是不进 git 的数据和模型</text>
+<rect x="20" y="88" width="1040" height="196" rx="12" fill="#F8FAFC"/>
+<text x="36.0" y="118.0" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">阶段目录</text>
+<text x="36.0" y="138.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">git 跟踪</text>
+<text x="36.0" y="155.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">每个目录一个</text>
+<text x="36.0" y="172.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">README</text>
+<rect x="152" y="102" width="212" height="168" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="166.0" y="127.0" font-size="15" font-weight="700" fill="#1D4ED8" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">data/</text>
+<text x="166.0" y="152.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">download.sh</text>
+<text x="166.0" y="173.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">prepare_sft.py</text>
+<text x="166.0" y="194.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">apply_corrections.py</text>
+<text x="166.0" y="215.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">corrections/  44 条</text>
+<text x="166.0" y="236.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">augment_crop.py</text>
+<text x="166.0" y="257.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">augment_perspective.py</text>
+<rect x="380" y="102" width="212" height="168" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="394.0" y="127.0" font-size="15" font-weight="700" fill="#047857" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">sft/</text>
+<text x="394.0" y="152.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">configs/  3 个阶段</text>
+<text x="394.0" y="173.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">train.sh · export.sh</text>
+<text x="394.0" y="194.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">evaluate.sh</text>
+<text x="394.0" y="215.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">mine_badcases.sh</text>
+<text x="394.0" y="236.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace"></text>
+<text x="394.0" y="257.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">results/  参考结果</text>
+<rect x="608" y="102" width="212" height="168" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="622.0" y="127.0" font-size="15" font-weight="700" fill="#6D28D9" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">dpo/</text>
+<text x="622.0" y="152.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">configs/  dpo · kto</text>
+<text x="622.0" y="173.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">train.sh · export.sh</text>
+<text x="622.0" y="194.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">evaluate.sh</text>
+<text x="622.0" y="215.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">mine_hardcases.sh</text>
+<text x="622.0" y="236.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">build_dpo_data.py</text>
+<text x="622.0" y="257.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">results/  参考结果</text>
+<rect x="836" y="102" width="212" height="168" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="850.0" y="127.0" font-size="15" font-weight="700" fill="#C2410C" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">eval/</text>
+<text x="850.0" y="152.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">compare_stages.py</text>
+<text x="850.0" y="173.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">baseline_commercial.py</text>
+<text x="850.0" y="194.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">make_figures.py</text>
+<text x="850.0" y="215.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace"></text>
+<text x="850.0" y="236.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace"></text>
+<text x="850.0" y="257.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">results/summary.md</text>
+<rect x="20" y="310" width="1040" height="196" rx="12" fill="#F8FAFC"/>
+<text x="36.0" y="340.0" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">执行引擎</text>
+<text x="36.0" y="360.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">脚本调用的</text>
+<text x="36.0" y="377.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">工具和库</text>
+<rect x="152" y="324" width="212" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="166.0" y="349.0" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">Python 脚本</text>
+<text x="166.0" y="369.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">albumentations 数据增强</text>
+<rect x="380" y="324" width="440" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="394.0" y="349.0" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">LLaMA-Factory 0.9.4</text>
+<text x="394.0" y="369.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">llamafactory-cli train → LoRA；llamafactory-cli export → 合并</text>
+<rect x="836" y="324" width="212" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="850.0" y="349.0" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">商业模型 API</text>
+<text x="850.0" y="369.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">OpenAI 兼容接口，密钥在 .env</text>
+<rect x="152" y="400" width="212" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="166.0" y="425.0" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">tests/ · CI</text>
+<text x="166.0" y="445.0" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">指标与数据可复现性检查</text>
+<rect x="380" y="400" width="668" height="92" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="394.0" y="424.0" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">src/park_slot_seer · pss</text>
+<text x="1034.0" y="424.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">sft / dpo / eval 共用的命令</text>
+<rect x="394.0" y="436" width="121.6" height="44" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="454.8" y="454.0" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss serve</text>
+<text x="454.8" y="471.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">vLLM 0.11 :8000</text>
+<rect x="523.6" y="436" width="121.6" height="44" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="584.4" y="454.0" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss predict</text>
+<text x="584.4" y="471.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">预测 + 打分</text>
+<rect x="653.2" y="436" width="121.6" height="44" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="714.0" y="454.0" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss evaluate</text>
+<text x="714.0" y="471.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">复算指标</text>
+<rect x="782.8" y="436" width="121.6" height="44" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="843.6" y="454.0" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss analyze</text>
+<text x="843.6" y="471.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">错误 / bad case</text>
+<rect x="912.4" y="436" width="121.6" height="44" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="973.2" y="454.0" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pss visualize</text>
+<text x="973.2" y="471.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">画框</text>
+<rect x="20" y="532" width="1040" height="222" rx="12" fill="#F8FAFC"/>
+<text x="36.0" y="562.0" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">存储</text>
+<text x="36.0" y="582.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">不进 git</text>
+<text x="36.0" y="599.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">目录里只有</text>
+<text x="36.0" y="616.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">README 和</text>
+<text x="36.0" y="633.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">.gitkeep</text>
+<rect x="152" y="552" width="136" height="136" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="152" y="552" width="136" height="5" rx="2.5" fill="#F59E0B"/>
+<text x="164.0" y="578.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">Hub（私有）</text>
+<text x="164.0" y="599.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">ModelScope /</text>
+<text x="164.0" y="617.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">Hugging Face</text>
+<text x="164.0" y="635.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">数据集 · LoRA</text>
+<text x="164.0" y="653.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">最终模型</text>
+<rect x="342" y="552" width="136" height="63.0" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="342" y="552" width="136" height="5" rx="2.5" fill="#94A3B8"/>
+<text x="354.0" y="578.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">pretrained/</text>
+<text x="354.0" y="599.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">基座模型 · 4 GB</text>
+<rect x="342" y="625.0" width="136" height="63.0" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="342" y="625.0" width="136" height="5" rx="2.5" fill="#94A3B8"/>
+<text x="354.0" y="651.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">data/parking/</text>
+<text x="354.0" y="672.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">数据集 · 2.2 GB</text>
+<rect x="532" y="552" width="136" height="136" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="532" y="552" width="136" height="5" rx="2.5" fill="#94A3B8"/>
+<text x="544.0" y="578.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">saves/</text>
+<text x="544.0" y="599.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">&lt;阶段&gt;/ LoRA</text>
+<text x="544.0" y="617.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">70–100 MB / 个</text>
+<text x="544.0" y="635.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif"></text>
+<text x="544.0" y="653.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">← train.sh</text>
+<rect x="722" y="552" width="136" height="136" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="722" y="552" width="136" height="5" rx="2.5" fill="#94A3B8"/>
+<text x="734.0" y="578.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">saves/merged/</text>
+<text x="734.0" y="599.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">&lt;阶段&gt;/ 完整模型</text>
+<text x="734.0" y="617.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">约 4 GB / 个</text>
+<text x="734.0" y="635.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif"></text>
+<text x="734.0" y="653.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">← export.sh</text>
+<rect x="912" y="552" width="136" height="136" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="912" y="552" width="136" height="5" rx="2.5" fill="#94A3B8"/>
+<text x="924.0" y="578.0" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">outputs/</text>
+<text x="924.0" y="599.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">&lt;阶段&gt;/ 预测、</text>
+<text x="924.0" y="617.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">指标、错误分析</text>
+<text x="924.0" y="635.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif"></text>
+<text x="924.0" y="653.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">← evaluate.sh</text>
+<path d="M288,583.5 H340" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M288,656.5 H340" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="298.0" y="612.0" width="34.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="315.0" y="625.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">下载</text>
+<path d="M478,620.0 H530" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="488.0" y="597.0" width="34.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="505.0" y="610.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">训练</text>
+<path d="M668,620.0 H720" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="678.0" y="597.0" width="34.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="695.0" y="610.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">合并</text>
+<path d="M858,620.0 H910" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.0" y="597.0" width="34.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="885.0" y="610.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">预测</text>
+<path d="M220.0,688 V710 Q220.0,720 230.0,720 H780.0 Q790.0,720 790.0,710 V690" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M600.0,720 V690" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="410.0" y="740.0" font-size="11.5" font-weight="600" fill="#B45309" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">不想训练：直接下载已发布的 LoRA 或最终模型</text>
+<path d="M258.0,270 V322" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M486.0,270 V322" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M714.0,270 V322" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M942.0,270 V322" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

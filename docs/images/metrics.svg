@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520">
+<defs>
+<filter id="shadow" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0F172A" flood-opacity="0.08"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#047857"/></marker>
+<marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1080.0" height="520.0" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28.0" y="42.0" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">评测指标：在一张图上怎么算</text>
+<text x="28.0" y="66.0" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">坐标归一化到 0–1000。整个测试集是先把计数累加，再算 P / R / F1，不是逐图平均</text>
+<rect x="28.0" y="96.0" width="420.0" height="300.0" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="103.6" y="231.0" width="142.8" height="105.0" rx="2" fill="none" stroke="#047857" stroke-width="2"/>
+<text x="103.6" y="225.0" font-size="12" font-weight="700" fill="#047857" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">真值 A  G194</text>
+<rect x="280.0" y="210.0" width="84.0" height="54.0" rx="2" fill="none" stroke="#047857" stroke-width="2"/>
+<text x="280.0" y="204.0" font-size="12" font-weight="700" fill="#047857" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">真值 B  G195</text>
+<rect x="107.8" y="234.0" width="142.8" height="99.0" rx="2" fill="none" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="250.6" y="348.0" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">P1 G194</text>
+<rect x="284.2" y="213.0" width="75.6" height="54.0" rx="2" fill="none" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="359.8" y="282.0" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">P2 G196</text>
+<rect x="380.8" y="186.0" width="50.4" height="24.0" rx="2" fill="none" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="380.8" y="180.0" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">P3 G197</text>
+<line x1="28.0" y1="418.0" x2="52.0" y2="418.0" stroke="#047857" stroke-width="2"/>
+<text x="58.0" y="422.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">真值</text>
+<line x1="108" y1="418" x2="132" y2="418" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="138.0" y="422.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">模型预测</text>
+<text x="28.0" y="448.0" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">P1 最大，框和文本都对；P2 框对、文本错；P3 是凭空多出来的。</text>
+<rect x="470.0" y="96.0" width="584.0" height="34.0" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="484.0" y="118.0" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">指标</text>
+<text x="660.0" y="118.0" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">这张图上</text>
+<text x="1040.0" y="118.0" font-size="12" font-weight="700" fill="#0F172A" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">结果</text>
+<rect x="470.0" y="130.0" width="584.0" height="58.0" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+<text x="484.0" y="155.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">最大框准确率（主指标）</text>
+<text x="660.0" y="155.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">面积最大的预测框（P1）文本是否属于真值</text>
+<text x="660.0" y="174.0" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">图片级：一张图只看离车最近、最大的那个车位</text>
+<text x="1040.0" y="155.0" font-size="12.5" font-weight="700" fill="#047857" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">正确</text>
+<rect x="470.0" y="194.0" width="584.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="484.0" y="219.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">文本 P / R</text>
+<text x="660.0" y="219.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">预测文本出现在真值中：P1 ✓ P2 ✗ P3 ✗</text>
+<text x="660.0" y="238.0" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">不做一一匹配，不看框</text>
+<text x="1040.0" y="219.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">P 1/3 · R 1/2</text>
+<rect x="470.0" y="258.0" width="584.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="484.0" y="283.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">检测 P / R</text>
+<text x="660.0" y="283.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">与任一真值框 IoU ≥ 0.5：P1 ✓ P2 ✓ P3 ✗</text>
+<text x="660.0" y="302.0" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">不做一一匹配，不看文本</text>
+<text x="1040.0" y="283.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">P 2/3 · R 2/2</text>
+<rect x="470.0" y="322.0" width="584.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="484.0" y="347.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">端到端 P / R</text>
+<text x="660.0" y="347.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">一一匹配，IoU ≥ 0.5 且文本完全相同：P1↔A</text>
+<text x="660.0" y="366.0" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">最严格的框级指标</text>
+<text x="1040.0" y="347.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">P 1/3 · R 1/2</text>
+<rect x="470.0" y="386.0" width="584.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="484.0" y="411.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">整图全对</text>
+<text x="660.0" y="411.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">预测与真值恰好一一配对</text>
+<text x="660.0" y="430.0" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">图片级</text>
+<text x="1040.0" y="411.0" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace">否</text>
+<text x="470.0" y="464.0" font-size="11" font-weight="400" fill="#64748B" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">文本和检测的 R 用“正确的预测数 / 真值数”计算，同一文本重复预测会重复计数。</text>
+</svg>

@@ -14,31 +14,34 @@
 
 ## 结果
 
-| 模型 | 最大框准确率 | 端到端 F1 |
-|---|---|---|
-| SFT，只训语言模型 | 74.8 | 0.667 |
-| SFT + 解冻视觉编码器 | 88.8 | 0.838 |
-| SFT + 解冻视觉编码器 + 修正后训练标签 | 88.4 | 0.822 |
-| **+ DPO** ⭐ | **89.2** | 0.829 |
-| Gemini-3-Flash-Preview（零样本） | 78.0 | 0.266 |
-| Qwen3-VL-Plus（零样本） | 76.0 | 0.628 |
+| 模型 | 最大框准确率 | 端到端 F1 | 整图全对 |
+|---|---|---|---|
+| SFT，只训语言模型（`lm`） | 74.8 | 0.667 | 65.6 |
+| SFT + 解冻视觉编码器（`enable_vit`） | 88.8 | **0.838** | **81.4** |
+| SFT + 解冻视觉编码器 + 修正后训练标签（`enable_vit_correct`） | 88.4 | 0.822 | 80.6 |
+| + DPO（`dpo`，Hub 上发布的模型） | **89.2** | 0.829 | 80.6 |
+| + KTO（`kto`） | **89.2** | 0.827 | 80.6 |
+| Gemini-3-Flash-Preview（零样本） | 78.0 | 0.266 | 35.4 |
+| Qwen3-VL-Plus（零样本） | 76.0 | 0.628 | 56.4 |
 
-测试集为 500 张图，使用修正后的标签。主指标是**最大框准确率**：面积最大的预测框，其文本是否正确。完整表格和结论见 [eval/](eval/README.md)，其中最重要的三点：
+测试集为 500 张图，使用修正后的标签。主指标是**最大框准确率**：面积最大的预测框，其文本是否正确（各指标的定义见 [eval/](eval/README.md#评测指标)）。完整表格和分析见 [eval/](eval/README.md)，最重要的几点：
 
-- 最大的收益来自**解冻视觉编码器**（+14 pp）。
-- 后面几个阶段之间的差距在噪声范围内（±1.4 pp）。
-- 修正后的准确率提升，有一部分来自测试标签本身被修正。
+- **确定的提升只有一个：解冻视觉编码器**（+14 pp）。逐图对比，79 张改对、9 张改错，McNemar p < 0.001。
+- **之后几个阶段之间的差距都不显著**。DPO 相对它的基座改对 4 张、改错 0 张（p = 0.12）：方向一致，但样本太少。DPO 只在最大框准确率上最高；端到端 F1 和整图全对率最高的是 `enable_vit`。
+- **修正训练标签没有带来可测量的提升。**最初记录的“87.0 → 88.4”，全部来自测试标签被修正：同一套标签下，`enable_vit` 与 `enable_vit_correct` 是 88.8 对 88.4。
+- 所有模型都只训练了一次。只换训练标签重训，就有 28 张图的结果翻转，单次训练本身的波动不小。
 
 ## 流水线
 
-```
- ① data/                        ② sft/                              ③ dpo/                     ④ eval/
- 原始标注 ─ prepare_sft ─► lm ─► enable_vit ─┬─► mine_badcases ─┐
-                                             │   人工复核        │
-             apply_corrections ◄─────────────┼── corrections/ ◄─┘
-                     │                       │
-                     └──────────────► enable_vit_correct ─► mine_hardcases ─► build_dpo_data ─► dpo / kto ─► compare_stages
-```
+![核心流程](docs/images/pipeline.svg)
+
+核心思路：先用模型自己的错误找出标注问题，人工修正后再训练；最后对模型仍会答错的难样本做偏好优化，让它在拿不准时宁可不答，也不要报错编号。从左到右四列对应四个阶段目录，从上到下是执行顺序。
+
+## 项目架构
+
+![项目架构](docs/images/architecture.svg)
+
+阶段目录中的脚本调用 LLaMA-Factory 训练和合并模型，调用 `pss` 部署和评测。数据、权重和运行结果都放在不进 git 的运行时目录里，按“下载 → 训练 → 合并 → 预测”依次产生。也可以跳过训练，直接从 Hub 下载已发布的 LoRA 或最终模型。
 
 | 目录 | 职责 | 文档 |
 |---|---|---|
@@ -57,7 +60,7 @@
 | [`saves/`](saves/) | 各阶段 LoRA adapter；[`saves/merged/`](saves/merged/) 下是合并后的完整模型 | `train.sh` / `export.sh` |
 | [`outputs/`](outputs/) | 复现运行的预测、指标和分析 | `evaluate.sh`、`mine_*.sh` 等 |
 
-阶段名沿用原项目：`lm` → `enable_vit` → `enable_vit_correct` → `dpo` / `kto`。同一个阶段名贯穿配置（`<dir>/configs/<阶段>.yaml`）、LoRA（`saves/<阶段>/`）、合并模型（`saves/merged/<阶段>/`）、参考结果（`<dir>/results/<阶段>/`）和复现输出（`outputs/<阶段>/`）。
+阶段名：`lm` → `enable_vit` → `enable_vit_correct` → `dpo` / `kto`。同一个阶段名贯穿配置（`<dir>/configs/<阶段>.yaml`）、LoRA（`saves/<阶段>/`）、合并模型（`saves/merged/<阶段>/`）、参考结果（`<dir>/results/<阶段>/`）和复现输出（`outputs/<阶段>/`）。
 
 ## 快速开始
 
@@ -89,7 +92,11 @@ uv run pss predict --data data/parking/test_correct.json --output outputs/releas
 | 模型（DPO，已合并） | [likun758/park-slot-seer-qwen3vl-2b](https://modelscope.cn/models/likun758/park-slot-seer-qwen3vl-2b) | [timek/park-slot-seer-qwen3vl-2b](https://huggingface.co/timek/park-slot-seer-qwen3vl-2b) |
 | 各阶段 LoRA | [likun758/park-slot-seer-lora](https://modelscope.cn/models/likun758/park-slot-seer-lora) | [timek/park-slot-seer-lora](https://huggingface.co/timek/park-slot-seer-lora) |
 
-> ⚠️ 实验完成后，增强图片被重新生成过，发布版 `train_dpo.json` 中有 140/567 对与图片对不上。详见 [data/README.md](data/README.md#已知问题)。
+> ⚠️ **发布版 DPO 数据的两个已知问题**（详见 [dpo/README.md](dpo/README.md#发布版-train_dpojson-的已知问题)，时间线见 [data/README.md](data/README.md#已知问题)）：
+> 1. 构建偏好数据时，增强样本的过滤条件写反了。来自增强图的 140 对，全部是“标注里少了一个车位、模型其实读对了”的情况，等于教模型少报看得见的车位。`build_dpo_data.py --augment-filter intended` 是修正后的规则，还没有用它训练过。
+> 2. 实验之后增强图片被重新生成过，这 140 对引用的图片已经和标签对不上。
+>
+> 发布的 DPO 模型是用这份数据训练的；另外 Hub 上的权重是之后重新合并的，尚未在 GPU 上复测。
 
 ## 环境
 

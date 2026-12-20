@@ -65,6 +65,32 @@ def test_build_dpo_reproduces_released_pairs():
     assert digest == "71c97f82f5d7607d5e07869d5bcf2bee21ed77620b98ed6fb594f2bc8acc91a4"  # train_dpo.json on the hub
 
 
+def test_released_augmented_pairs_all_have_extra_predicted_slots():
+    """Every augmented pair of the release has more predicted than labelled slots (the reversed filter)."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "dpo"))
+    from build_dpo_data import build
+
+    items, _, _ = build(str(ROOT / "dpo/results/mining"))
+    augmented = [i for i in items if not i["images"][0].startswith("train_images/")]
+    assert len(augmented) == 140
+    assert all(len(json.loads(i["chosen"]["value"])) < len(json.loads(i["rejected"]["value"])) for i in augmented)
+
+
+def test_build_dpo_intended_filter():
+    import sys
+
+    sys.path.insert(0, str(ROOT / "dpo"))
+    from build_dpo_data import build
+
+    items, n_hard, n_easy = build(str(ROOT / "dpo/results/mining"), augment_filter="intended")
+    assert (len(items), n_hard, n_easy) == (469, 86, 383)
+    for i in items:
+        if not i["images"][0].startswith("train_images/"):
+            assert len(json.loads(i["chosen"]["value"])) >= len(json.loads(i["rejected"]["value"]))
+
+
 def test_summary_is_up_to_date():
     import sys
 

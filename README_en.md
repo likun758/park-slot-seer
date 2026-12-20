@@ -14,20 +14,30 @@ The focus is a reproducible post-training loop rather than the architecture: **c
 
 ## Results
 
-| Model | Largest-box acc. | End-to-end F1 |
-|---|---|---|
-| SFT, language model only | 74.8 | 0.667 |
-| SFT + unfrozen vision encoder | 88.8 | 0.838 |
-| SFT + vision encoder + corrected training labels | 88.4 | 0.822 |
-| **+ DPO** ⭐ | **89.2** | 0.829 |
-| Gemini-3-Flash-Preview (zero-shot) | 78.0 | 0.266 |
-| Qwen3-VL-Plus (zero-shot) | 76.0 | 0.628 |
+| Model | Largest-box acc. | End-to-end F1 | Exact match |
+|---|---|---|---|
+| SFT, language model only (`lm`) | 74.8 | 0.667 | 65.6 |
+| SFT + unfrozen vision encoder (`enable_vit`) | 88.8 | **0.838** | **81.4** |
+| SFT + vision encoder + corrected training labels (`enable_vit_correct`) | 88.4 | 0.822 | 80.6 |
+| + DPO (`dpo`, the released model) | **89.2** | 0.829 | 80.6 |
+| + KTO (`kto`) | **89.2** | 0.827 | 80.6 |
+| Gemini-3-Flash-Preview (zero-shot) | 78.0 | 0.266 | 35.4 |
+| Qwen3-VL-Plus (zero-shot) | 76.0 | 0.628 | 56.4 |
 
 These are scores on 500 test images with the corrected labels. The main metric, **largest-box accuracy**, asks whether the predicted box with the largest area has a correct number. The full table and the analysis are in [eval/](eval/README.md); the main points are:
 
-- The big gain comes from **unfreezing the vision encoder** (+14 pp).
-- The later stages are within noise of each other (±1.4 pp).
-- Part of the original "label cleaning" gain came from correcting the *test* labels.
+- **The only clear gain is unfreezing the vision encoder** (+14 pp; per image, 79 fixed and 9 broken, McNemar p < 0.001).
+- **The later stages are not significantly different.** DPO fixes 4 images of its base and breaks none (p = 0.12). It leads only on largest-box accuracy; `enable_vit` has the best end-to-end F1 and exact-match rate.
+- **Correcting the training labels gave no measurable gain.** The originally recorded "87.0 → 88.4" came entirely from correcting the *test* labels; on the same labels the two models score 88.8 and 88.4.
+- Every model was trained once. Retraining with corrected labels alone flipped the result on 28 images, so single-run noise is large.
+
+## Pipeline and architecture
+
+![Pipeline](docs/images/pipeline.svg)
+
+![Architecture](docs/images/architecture.svg)
+
+The diagrams are labelled in Chinese. Top: labels are cleaned using the model's own mistakes, then three SFT stages, then DPO/KTO on the hard cases that remain. Bottom: the stage directories drive LLaMA-Factory (train / export) and the `pss` CLI (serve / predict / evaluate / analyze); data, weights and run outputs live in local runtime directories.
 
 ## Layout
 
@@ -65,7 +75,11 @@ To reproduce the whole pipeline, follow the READMEs of `data/` → `sft/` → `d
 | Model (DPO, merged) | [likun758/park-slot-seer-qwen3vl-2b](https://modelscope.cn/models/likun758/park-slot-seer-qwen3vl-2b) | [timek/park-slot-seer-qwen3vl-2b](https://huggingface.co/timek/park-slot-seer-qwen3vl-2b) |
 | LoRA adapters, all stages | [likun758/park-slot-seer-lora](https://modelscope.cn/models/likun758/park-slot-seer-lora) | [timek/park-slot-seer-lora](https://huggingface.co/timek/park-slot-seer-lora) |
 
-> ⚠️ The augmented images were regenerated after the experiments, so 140 of the 567 pairs in the released `train_dpo.json` no longer match their images. See [data/README.md](data/README.md).
+> ⚠️ **Known issues with the released DPO data** (see [dpo/README.md](dpo/README.md)):
+> 1. The filter for augmented images was reversed when the pairs were built. All 140 augmented pairs are cases where the label lost a slot that the model read correctly, so they teach the model to omit visible slots. `build_dpo_data.py --augment-filter intended` implements the intended rule; it has not been trained yet.
+> 2. The augmented images were regenerated after the experiments, so those 140 pairs no longer match their images.
+>
+> The released DPO model was trained on this data, and the weights on the Hub were re-merged later and have not been re-evaluated on a GPU.
 
 ## License
 

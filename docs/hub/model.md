@@ -21,8 +21,11 @@ tags:
 |---|---|---|
 | **this model** | **89.2** | 0.829 |
 | SFT base (`enable_vit_correct`) | 88.4 | 0.822 |
+| SFT with the vision encoder unfrozen (`enable_vit`) | 88.8 | 0.838 |
 | Gemini-3-Flash-Preview (zero-shot) | 78.0 | 0.266 |
 | Qwen3-VL-Plus (zero-shot) | 76.0 | 0.628 |
+
+Compared image by image with its SFT base, this model fixes 4 test images and breaks none (McNemar p = 0.12): a consistent but not significant gain. It leads on largest-box accuracy only; `enable_vit` (available in `park-slot-seer-lora`) has the best end-to-end F1.
 
 ## Usage
 
@@ -60,4 +63,6 @@ These weights were re-merged in November 2026 from the April 2026 DPO adapter (p
 
 ## Limitations
 
-The model was trained only on this domain (Chinese car parks, painted slot numbers) and the training data is small. Accuracy will drop on other camera set-ups or numbering styles. When it is unsure, it may output fewer slots rather than wrong numbers, which is what DPO was meant to encourage.
+The model was trained only on this domain (Chinese car parks, painted slot numbers) and the training data is small. Accuracy will drop on other camera set-ups or numbering styles.
+
+Compared with its base it reports fewer slots (hallucinations 23 → 19, missed slots 26 → 31 on the test set). Part of this may come from a known issue in its preference data: 140 of the 567 pairs, built from augmented images, prefer an answer that omits a slot near the image border (see `dpo/README.md` in the code repository). The model may therefore miss slots that are partly cut off by the border.
