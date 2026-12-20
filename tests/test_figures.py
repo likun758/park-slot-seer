@@ -17,11 +17,11 @@ def test_single_figures_are_current(tmp_path):
         out = tmp_path / f"{name}.svg"
         run(str(SRC / f"gen_{name}.py"), str(out))
         assert out.read_text(encoding="utf-8") == (ROOT / f"docs/images/{name}.svg").read_text(encoding="utf-8"), (
-            f"docs/images/{name}.svg is stale: run python docs/images/src/gen_{name}.py docs/images/{name}.svg")
+            f"docs/images/{name}.svg is stale: run uv run python docs/images/src/build.py")
 
 
 def test_analysis_figures_are_current(tmp_path):
     run(str(SRC / "gen_analysis.py"), "--out", str(tmp_path))
     for svg in sorted(tmp_path.glob("*.svg")):
         assert svg.read_text(encoding="utf-8") == (ROOT / "docs/images" / svg.name).read_text(encoding="utf-8"), (
-            f"docs/images/{svg.name} is stale: run python docs/images/src/gen_analysis.py")
+            f"docs/images/{svg.name} is stale: run uv run python docs/images/src/build.py")

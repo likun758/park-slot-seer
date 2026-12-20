@@ -1,6 +1,6 @@
-"""Regenerate the figures in docs/images/.
+"""Copy the figures in docs/images/ that come from the dataset or a training run.
 
-    uv run python eval/make_figures.py
+    uv run python docs/images/src/gen_examples.py
 
 * ``docs/images/examples/``: the DPO model's predictions drawn on five test images
   (needs the dataset in data/parking/);
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from park_slot_seer.visualize import render
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 EXAMPLE_INDICES = [0, 10, 45, 139, 255]
 STAGES = ["lm", "enable_vit", "enable_vit_correct", "dpo", "kto"]
 

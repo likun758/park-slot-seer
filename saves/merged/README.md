@@ -25,4 +25,4 @@ bash dpo/evaluate.sh dpo                   # 另开一个终端进行评测
 | `lm`、`enable_vit`、`enable_vit_correct` | `pretrained/Qwen3-VL-2B-Instruct` | `saves/<阶段>/` |
 | `dpo`、`kto` | `saves/merged/enable_vit_correct` | `saves/<阶段>/` |
 
-已发布的最终模型（相当于这里的 `dpo/`）也可以直接下载：`hf download timek/park-slot-seer-qwen3vl-2b --local-dir saves/merged/dpo`。
+已发布的最终模型（相当于这里的 `dpo/`）也可以直接下载：`uv run hf download timek/park-slot-seer-qwen3vl-2b --local-dir saves/merged/dpo`。

@@ -69,7 +69,7 @@ stages = [
     ("dpo/", "#6D28D9", "#C4B5FD", "#F5F3FF",
      ["configs/  dpo · kto", "train.sh · export.sh", "evaluate.sh", "mine_hardcases.sh", "build_dpo_data.py", "results/  参考结果"]),
     ("eval/", "#C2410C", "#FDBA74", "#FFF7ED",
-     ["compare_stages.py", "baseline_commercial.py", "make_figures.py", "", "", "results/summary.md"]),
+     ["compare_stages.py", "baseline_commercial.py", "", "", "", "results/summary.md"]),
 ]
 for i, (name, accent, stroke, fill, items) in enumerate(stages):
     x, y = col(i), L1 + 14

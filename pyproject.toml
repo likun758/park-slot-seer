@@ -12,9 +12,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+download = ["huggingface-hub>=0.34", "modelscope>=1.30"]
 augment = ["albumentations>=2.0.8", "opencv-python-headless>=4.9", "tqdm>=4.66"]
 baseline = ["openai>=1.40", "google-genai>=1.0", "python-dotenv>=1.0"]
-train = ["torch==2.8.0", "llamafactory==0.9.4", "modelscope>=1.30", "huggingface-hub>=0.34"]
+train = ["park-slot-seer[download]", "torch==2.8.0", "llamafactory==0.9.4"]
 serve = ["vllm==0.11.0; sys_platform == 'linux'"]
 
 [project.scripts]

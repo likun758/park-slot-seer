@@ -3221,6 +3221,10 @@ baseline = [
     { name = "openai" },
     { name = "python-dotenv" },
 ]
+download = [
+    { name = "huggingface-hub" },
+    { name = "modelscope" },
+]
 serve = [
     { name = "vllm", marker = "sys_platform == 'linux'" },
 ]
@@ -3241,12 +3245,13 @@ dev = [
 requires-dist = [
     { name = "albumentations", marker = "extra == 'augment'", specifier = ">=2.0.8" },
     { name = "google-genai", marker = "extra == 'baseline'", specifier = ">=1.0" },
-    { name = "huggingface-hub", marker = "extra == 'train'", specifier = ">=0.34" },
+    { name = "huggingface-hub", marker = "extra == 'download'", specifier = ">=0.34" },
     { name = "llamafactory", marker = "extra == 'train'", specifier = "==0.9.4" },
-    { name = "modelscope", marker = "extra == 'train'", specifier = ">=1.30" },
+    { name = "modelscope", marker = "extra == 'download'", specifier = ">=1.30" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "openai", marker = "extra == 'baseline'", specifier = ">=1.40" },
     { name = "opencv-python-headless", marker = "extra == 'augment'", specifier = ">=4.9" },
+    { name = "park-slot-seer", extras = ["download"], marker = "extra == 'train'" },
     { name = "pillow", specifier = ">=10.0" },
     { name = "python-dotenv", marker = "extra == 'baseline'", specifier = ">=1.0" },
     { name = "requests", specifier = ">=2.31" },
@@ -3254,7 +3259,7 @@ requires-dist = [
     { name = "tqdm", marker = "extra == 'augment'", specifier = ">=4.66" },
     { name = "vllm", marker = "sys_platform == 'linux' and extra == 'serve'", specifier = "==0.11.0" },
 ]
-provides-extras = ["augment", "baseline", "train", "serve"]
+provides-extras = ["download", "augment", "baseline", "train", "serve"]
 
 [package.metadata.requires-dev]
 dev = [

@@ -6,7 +6,6 @@
 |---|---|
 | [`compare_stages.py`](compare_stages.py) | 把所有模型分别在两套测试标签上打分，生成 [`results/summary.md`](results/summary.md) |
 | [`baseline_commercial.py`](baseline_commercial.py) | 测试 Qwen、Doubao、Gemini 的零样本基线，结果在 `results/baselines/` |
-| [`make_figures.py`](make_figures.py) | 重新生成 `docs/images/` 中的示例图和 loss 曲线 |
 
 ```bash
 uv run python eval/compare_stages.py                 # 汇总参考结果（不需要 GPU，也不需要下载数据）

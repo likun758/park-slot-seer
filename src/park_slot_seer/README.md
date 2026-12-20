@@ -42,6 +42,6 @@
 | `dpo/build_dpo_data.py` | `analysis.is_badcase`、`io`、`prompts` |
 | `eval/compare_stages.py` | `evaluate`、`metrics` |
 | `eval/baseline_commercial.py` | `io`、`metrics`、`prompts` |
-| `eval/make_figures.py` | `visualize` |
+| `docs/images/src/gen_examples.py` | `visualize` |
 
 `sft/`、`dpo/` 中的脚本优先使用 PATH 中的 `pss`，找不到时自动改用 `uv run pss`。

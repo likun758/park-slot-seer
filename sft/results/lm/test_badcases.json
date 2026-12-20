@@ -1,0 +1,2320 @@
+[
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-160\", \"bbox_2d\": [600, 627, 815, 787]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"160\", \"bbox_2d\": [615, 625, 814, 760]}]"
+    },
+    "images": [
+      "test_images/test_0005.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"688\", \"bbox_2d\": [565, 864, 766, 989]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"290\", \"bbox_2d\": [503, 825, 695, 953]}]"
+    },
+    "images": [
+      "test_images/test_0010.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"136\", \"bbox_2d\": [415, 677, 520, 767]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"186\", \"bbox_2d\": [412, 675, 522, 770]}]"
+    },
+    "images": [
+      "test_images/test_0011.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-21107\", \"bbox_2d\": [206, 765, 391, 885]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2110\", \"bbox_2d\": [210, 780, 373, 875]}]"
+    },
+    "images": [
+      "test_images/test_0014.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"16120\", \"bbox_2d\": [382, 716, 515, 783]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1620\", \"bbox_2d\": [385, 725, 512, 783]}]"
+    },
+    "images": [
+      "test_images/test_0016.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"5-88\", \"bbox_2d\": [404, 570, 653, 766]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"5-08\", \"bbox_2d\": [449, 593, 645, 744]}]"
+    },
+    "images": [
+      "test_images/test_0020.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1402\", \"bbox_2d\": [425, 775, 580, 832]}]"
+    },
+    "images": [
+      "test_images/test_0028.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A064\", \"bbox_2d\": [345, 703, 524, 873]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A06\", \"bbox_2d\": [343, 725, 502, 885]}]"
+    },
+    "images": [
+      "test_images/test_0033.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"409\", \"bbox_2d\": [705, 658, 792, 731]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"29024\", \"bbox_2d\": [714, 656, 784, 726]}]"
+    },
+    "images": [
+      "test_images/test_0036.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1970\", \"bbox_2d\": [136, 548, 385, 757]}, {\"text_content\": \"-1906\", \"bbox_2d\": [0, 368, 98, 476]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1907\", \"bbox_2d\": [134, 548, 385, 754]}, {\"text_content\": \"-1906\", \"bbox_2d\": [0, 370, 104, 475]}]"
+    },
+    "images": [
+      "test_images/test_0037.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"300\", \"bbox_2d\": [342, 561, 502, 658]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"281\", \"bbox_2d\": [325, 556, 483, 675]}]"
+    },
+    "images": [
+      "test_images/test_0043.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1129\", \"bbox_2d\": [326, 801, 398, 856]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1139\", \"bbox_2d\": [325, 789, 410, 856]}]"
+    },
+    "images": [
+      "test_images/test_0046.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H191\", \"bbox_2d\": [328, 583, 629, 743]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H197\", \"bbox_2d\": [333, 576, 625, 726]}]"
+    },
+    "images": [
+      "test_images/test_0048.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"006\", \"bbox_2d\": [234, 582, 307, 627]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"285\", \"bbox_2d\": [214, 570, 312, 625]}]"
+    },
+    "images": [
+      "test_images/test_0054.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"006\", \"bbox_2d\": [426, 604, 549, 631]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0069\", \"bbox_2d\": [425, 589, 555, 636]}]"
+    },
+    "images": [
+      "test_images/test_0056.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K210\", \"bbox_2d\": [723, 642, 953, 797]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K270\", \"bbox_2d\": [728, 635, 947, 801]}]"
+    },
+    "images": [
+      "test_images/test_0062.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"24076\", \"bbox_2d\": [556, 493, 716, 579]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A076\", \"bbox_2d\": [561, 485, 722, 583]}]"
+    },
+    "images": [
+      "test_images/test_0064.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-2172\", \"bbox_2d\": [22, 771, 159, 859]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2-1122\", \"bbox_2d\": [0, 761, 166, 861]}]"
+    },
+    "images": [
+      "test_images/test_0069.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-2243\", \"bbox_2d\": [416, 739, 656, 806]}, {\"text_content\": \"-2242\", \"bbox_2d\": [0, 785, 221, 851]}, {\"text_content\": \"0-224\", \"bbox_2d\": [416, 739, 656, 806]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-2242\", \"bbox_2d\": [0, 789, 222, 854]}, {\"text_content\": \"0-2243\", \"bbox_2d\": [415, 744, 655, 799]}, {\"text_content\": \"0-224\", \"bbox_2d\": [415, 744, 655, 799]}]"
+    },
+    "images": [
+      "test_images/test_0073.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"商业-43\", \"bbox_2d\": [644, 665, 754, 853]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"39\", \"bbox_2d\": [645, 669, 710, 710]}]"
+    },
+    "images": [
+      "test_images/test_0078.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2239\", \"bbox_2d\": [399, 890, 508, 964]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2289\", \"bbox_2d\": [402, 890, 512, 960]}]"
+    },
+    "images": [
+      "test_images/test_0079.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"032\", \"bbox_2d\": [551, 706, 778, 838]}, {\"text_content\": \"031\", \"bbox_2d\": [891, 581, 1000, 659]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"02\", \"bbox_2d\": [605, 714, 743, 811]}]"
+    },
+    "images": [
+      "test_images/test_0083.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0006\", \"bbox_2d\": [130, 584, 258, 606]}, {\"text_content\": \"0004\", \"bbox_2d\": [719, 583, 849, 605]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"006\", \"bbox_2d\": [245, 180, 261, 196]}, {\"text_content\": \"004\", \"bbox_2d\": [718, 165, 734, 180]}]"
+    },
+    "images": [
+      "test_images/test_0084.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"6-17\", \"bbox_2d\": [446, 698, 662, 857]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"6-77\", \"bbox_2d\": [449, 704, 663, 841]}]"
+    },
+    "images": [
+      "test_images/test_0089.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-2258\", \"bbox_2d\": [128, 715, 271, 806]}, {\"text_content\": \"0-2259\", \"bbox_2d\": [369, 847, 599, 991]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"02258\", \"bbox_2d\": [127, 725, 270, 801]}, {\"text_content\": \"02259\", \"bbox_2d\": [370, 846, 597, 991]}]"
+    },
+    "images": [
+      "test_images/test_0096.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K007\", \"bbox_2d\": [42, 613, 189, 682]}, {\"text_content\": \"K008\", \"bbox_2d\": [215, 705, 470, 837]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K024\", \"bbox_2d\": [100, 618, 210, 684]}]"
+    },
+    "images": [
+      "test_images/test_0097.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2263\", \"bbox_2d\": [577, 739, 756, 857]}, {\"text_content\": \"-2264\", \"bbox_2d\": [382, 632, 476, 684]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2-83\", \"bbox_2d\": [565, 750, 755, 854]}, {\"text_content\": \"0-8283\", \"bbox_2d\": [385, 636, 465, 680]}]"
+    },
+    "images": [
+      "test_images/test_0101.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"389\", \"bbox_2d\": [212, 543, 321, 589]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1389\", \"bbox_2d\": [165, 541, 320, 604]}]"
+    },
+    "images": [
+      "test_images/test_0106.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"4-72\", \"bbox_2d\": [684, 726, 771, 842]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"4-12\", \"bbox_2d\": [685, 731, 757, 829]}]"
+    },
+    "images": [
+      "test_images/test_0111.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A224\", \"bbox_2d\": [517, 736, 599, 867]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A144\", \"bbox_2d\": [522, 758, 604, 867]}]"
+    },
+    "images": [
+      "test_images/test_0122.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2149\", \"bbox_2d\": [275, 675, 365, 720]}, {\"text_content\": \"-2148\", \"bbox_2d\": [65, 755, 224, 854]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2140\", \"bbox_2d\": [265, 669, 356, 724]}]"
+    },
+    "images": [
+      "test_images/test_0124.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"16073\", \"bbox_2d\": [120, 445, 255, 534]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"16020\", \"bbox_2d\": [118, 456, 241, 536]}]"
+    },
+    "images": [
+      "test_images/test_0126.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"D041\", \"bbox_2d\": [438, 760, 515, 798]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"D004\", \"bbox_2d\": [425, 745, 504, 785]}]"
+    },
+    "images": [
+      "test_images/test_0134.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"C-037\", \"bbox_2d\": [285, 785, 620, 1000]}, {\"text_content\": \"C-036\", \"bbox_2d\": [778, 596, 1000, 725]}]"
+    },
+    "images": [
+      "test_images/test_0139.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B180\", \"bbox_2d\": [287, 374, 384, 445]}, {\"text_content\": \"B181\", \"bbox_2d\": [454, 552, 630, 697]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B188\", \"bbox_2d\": [452, 544, 625, 688]}, {\"text_content\": \"B189\", \"bbox_2d\": [285, 375, 380, 438]}]"
+    },
+    "images": [
+      "test_images/test_0143.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"3094023\", \"bbox_2d\": [604, 815, 767, 989]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"3194023\", \"bbox_2d\": [609, 815, 768, 1000]}]"
+    },
+    "images": [
+      "test_images/test_0147.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0655\", \"bbox_2d\": [360, 643, 585, 694]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"065\", \"bbox_2d\": [439, 645, 536, 700]}, {\"text_content\": \"06\", \"bbox_2d\": [439, 645, 536, 700]}]"
+    },
+    "images": [
+      "test_images/test_0148.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H118\", \"bbox_2d\": [319, 511, 507, 623]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H117\", \"bbox_2d\": [325, 538, 465, 609]}]"
+    },
+    "images": [
+      "test_images/test_0154.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-1170\", \"bbox_2d\": [76, 701, 165, 766]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-1110\", \"bbox_2d\": [80, 695, 161, 765]}, {\"text_content\": \"0-111\", \"bbox_2d\": [285, 885, 452, 1000]}]"
+    },
+    "images": [
+      "test_images/test_0156.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-221\", \"bbox_2d\": [281, 779, 423, 924]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"221\", \"bbox_2d\": [280, 790, 407, 925]}]"
+    },
+    "images": [
+      "test_images/test_0160.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K002\", \"bbox_2d\": [511, 799, 668, 916]}, {\"text_content\": \"K003\", \"bbox_2d\": [696, 719, 797, 776]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K107\", \"bbox_2d\": [495, 854, 655, 941]}, {\"text_content\": \"K106\", \"bbox_2d\": [685, 688, 785, 741]}]"
+    },
+    "images": [
+      "test_images/test_0163.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-2026\", \"bbox_2d\": [404, 725, 515, 820]}, {\"text_content\": \"0-2027\", \"bbox_2d\": [525, 638, 586, 690]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2502026\", \"bbox_2d\": [409, 731, 522, 829]}, {\"text_content\": \"0-2025\", \"bbox_2d\": [522, 639, 585, 689]}]"
+    },
+    "images": [
+      "test_images/test_0164.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1952\", \"bbox_2d\": [590, 449, 699, 521]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"202\", \"bbox_2d\": [355, 656, 504, 761]}, {\"text_content\": \"203\", \"bbox_2d\": [605, 446, 704, 514]}]"
+    },
+    "images": [
+      "test_images/test_0165.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"541\", \"bbox_2d\": [289, 650, 492, 762]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0541\", \"bbox_2d\": [192, 0, 245, 41]}]"
+    },
+    "images": [
+      "test_images/test_0166.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1956\", \"bbox_2d\": [482, 633, 750, 815]}, {\"text_content\": \"-1955\", \"bbox_2d\": [237, 515, 350, 578]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1056\", \"bbox_2d\": [485, 640, 750, 814]}, {\"text_content\": \"-1055\", \"bbox_2d\": [235, 511, 345, 577]}]"
+    },
+    "images": [
+      "test_images/test_0167.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-1463\", \"bbox_2d\": [0, 722, 150, 763]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"190\", \"bbox_2d\": [43, 724, 196, 774]}]"
+    },
+    "images": [
+      "test_images/test_0168.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2249\", \"bbox_2d\": [266, 748, 427, 841]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2259\", \"bbox_2d\": [255, 754, 430, 841]}]"
+    },
+    "images": [
+      "test_images/test_0169.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-2236\", \"bbox_2d\": [375, 832, 510, 947]}, {\"text_content\": \"0-2237\", \"bbox_2d\": [533, 735, 606, 796]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-225\", \"bbox_2d\": [390, 841, 495, 925]}, {\"text_content\": \"0-224\", \"bbox_2d\": [538, 731, 609, 784]}]"
+    },
+    "images": [
+      "test_images/test_0171.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"24026\", \"bbox_2d\": [393, 493, 689, 651]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B126\", \"bbox_2d\": [425, 495, 695, 624]}]"
+    },
+    "images": [
+      "test_images/test_0179.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1132055\", \"bbox_2d\": [227, 698, 424, 813]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1124035\", \"bbox_2d\": [215, 690, 422, 821]}]"
+    },
+    "images": [
+      "test_images/test_0180.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"124\", \"bbox_2d\": [633, 641, 731, 710]}, {\"text_content\": \"125\", \"bbox_2d\": [495, 534, 554, 585]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"17-44\", \"bbox_2d\": [629, 636, 722, 714]}]"
+    },
+    "images": [
+      "test_images/test_0188.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K101\", \"bbox_2d\": [193, 541, 356, 631]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"215\", \"bbox_2d\": [195, 551, 350, 643]}]"
+    },
+    "images": [
+      "test_images/test_0195.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"16026\", \"bbox_2d\": [402, 676, 534, 792]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1626\", \"bbox_2d\": [408, 695, 527, 792]}]"
+    },
+    "images": [
+      "test_images/test_0196.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"E060\", \"bbox_2d\": [191, 725, 383, 806]}, {\"text_content\": \"E058\", \"bbox_2d\": [603, 601, 687, 634]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"E062\", \"bbox_2d\": [187, 714, 397, 820]}]"
+    },
+    "images": [
+      "test_images/test_0201.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B-075\", \"bbox_2d\": [208, 698, 278, 761]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-175\", \"bbox_2d\": [212, 695, 278, 761]}]"
+    },
+    "images": [
+      "test_images/test_0209.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1-51\", \"bbox_2d\": [390, 764, 638, 921]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1-50\", \"bbox_2d\": [398, 785, 675, 916]}]"
+    },
+    "images": [
+      "test_images/test_0215.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"32007\", \"bbox_2d\": [257, 862, 427, 1000]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"027907\", \"bbox_2d\": [261, 865, 430, 1000]}]"
+    },
+    "images": [
+      "test_images/test_0217.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"ZC01\", \"bbox_2d\": [260, 878, 495, 1000]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"ZC04\", \"bbox_2d\": [247, 871, 497, 1000]}]"
+    },
+    "images": [
+      "test_images/test_0220.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-118\", \"bbox_2d\": [308, 718, 455, 808]}, {\"text_content\": \"0-119\", \"bbox_2d\": [529, 635, 613, 675]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-1118\", \"bbox_2d\": [308, 714, 452, 801]}]"
+    },
+    "images": [
+      "test_images/test_0228.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2491\", \"bbox_2d\": [228, 811, 360, 865]}]"
+    },
+    "images": [
+      "test_images/test_0229.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"002\", \"bbox_2d\": [600, 625, 670, 656]}]"
+    },
+    "images": [
+      "test_images/test_0231.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"6-97\", \"bbox_2d\": [404, 775, 616, 877]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"6-114\", \"bbox_2d\": [385, 778, 615, 885]}]"
+    },
+    "images": [
+      "test_images/test_0232.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"181\", \"bbox_2d\": [837, 845, 975, 933]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-118\", \"bbox_2d\": [820, 831, 1000, 936]}]"
+    },
+    "images": [
+      "test_images/test_0246.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H231\", \"bbox_2d\": [513, 806, 670, 989]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H217\", \"bbox_2d\": [522, 798, 709, 985]}]"
+    },
+    "images": [
+      "test_images/test_0249.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2860\", \"bbox_2d\": [699, 670, 923, 757]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-21114\", \"bbox_2d\": [695, 675, 891, 756]}]"
+    },
+    "images": [
+      "test_images/test_0251.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"023\", \"bbox_2d\": [510, 660, 568, 692]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"210\", \"bbox_2d\": [509, 656, 568, 693]}]"
+    },
+    "images": [
+      "test_images/test_0255.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"323\", \"bbox_2d\": [0, 803, 81, 903]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"294\", \"bbox_2d\": [0, 786, 78, 905]}]"
+    },
+    "images": [
+      "test_images/test_0259.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2223\", \"bbox_2d\": [653, 651, 889, 793]}, {\"text_content\": \"-2224\", \"bbox_2d\": [451, 561, 577, 631]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2224\", \"bbox_2d\": [451, 569, 573, 632]}, {\"text_content\": \"-2223\", \"bbox_2d\": [685, 666, 891, 789]}]"
+    },
+    "images": [
+      "test_images/test_0262.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"060\", \"bbox_2d\": [266, 696, 346, 763]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"商业-1\", \"bbox_2d\": [275, 714, 355, 775]}]"
+    },
+    "images": [
+      "test_images/test_0264.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"ZC014085\", \"bbox_2d\": [134, 778, 427, 991]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"ZC14085\", \"bbox_2d\": [138, 806, 404, 996]}]"
+    },
+    "images": [
+      "test_images/test_0267.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"293\", \"bbox_2d\": [254, 624, 454, 741]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2-46\", \"bbox_2d\": [861, 875, 1000, 1000]}]"
+    },
+    "images": [
+      "test_images/test_0272.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"194\", \"bbox_2d\": [479, 746, 665, 868]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"44\", \"bbox_2d\": [299, 819, 444, 961]}]"
+    },
+    "images": [
+      "test_images/test_0273.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K100\", \"bbox_2d\": [402, 647, 596, 847]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"X100\", \"bbox_2d\": [402, 639, 599, 843]}]"
+    },
+    "images": [
+      "test_images/test_0274.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1064\", \"bbox_2d\": [516, 790, 729, 895]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1004\", \"bbox_2d\": [778, 165, 814, 196]}]"
+    },
+    "images": [
+      "test_images/test_0282.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"7-134\", \"bbox_2d\": [303, 785, 485, 894]}]"
+    },
+    "images": [
+      "test_images/test_0283.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K038\", \"bbox_2d\": [556, 510, 792, 650]}, {\"text_content\": \"037\", \"bbox_2d\": [438, 447, 525, 485]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K036\", \"bbox_2d\": [455, 446, 514, 478]}]"
+    },
+    "images": [
+      "test_images/test_0289.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B232\", \"bbox_2d\": [322, 636, 545, 789]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"E232\", \"bbox_2d\": [333, 638, 540, 795]}]"
+    },
+    "images": [
+      "test_images/test_0293.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A076\", \"bbox_2d\": [113, 571, 276, 676]}, {\"text_content\": \"A07\", \"bbox_2d\": [113, 571, 276, 676]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A016\", \"bbox_2d\": [113, 563, 270, 670]}, {\"text_content\": \"A075\", \"bbox_2d\": [483, 798, 841, 1000]}]"
+    },
+    "images": [
+      "test_images/test_0295.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K011\", \"bbox_2d\": [387, 696, 771, 992]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K017\", \"bbox_2d\": [385, 699, 771, 970]}]"
+    },
+    "images": [
+      "test_images/test_0307.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-2146\", \"bbox_2d\": [579, 604, 705, 688]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"C-2140\", \"bbox_2d\": [563, 601, 702, 686]}]"
+    },
+    "images": [
+      "test_images/test_0309.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"202060\", \"bbox_2d\": [0, 849, 180, 951]}]"
+    },
+    "images": [
+      "test_images/test_0311.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"447\", \"bbox_2d\": [467, 656, 578, 702]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"247\", \"bbox_2d\": [458, 656, 585, 706]}]"
+    },
+    "images": [
+      "test_images/test_0317.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2242\", \"bbox_2d\": [201, 817, 329, 952]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-21142\", \"bbox_2d\": [199, 821, 333, 945]}]"
+    },
+    "images": [
+      "test_images/test_0321.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"757\", \"bbox_2d\": [293, 658, 495, 759]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"163\", \"bbox_2d\": [254, 669, 465, 829]}]"
+    },
+    "images": [
+      "test_images/test_0323.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"16052\", \"bbox_2d\": [774, 600, 885, 703]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"16652\", \"bbox_2d\": [780, 599, 887, 704]}]"
+    },
+    "images": [
+      "test_images/test_0328.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"F022\", \"bbox_2d\": [478, 668, 580, 777]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"F012\", \"bbox_2d\": [475, 669, 583, 786]}]"
+    },
+    "images": [
+      "test_images/test_0332.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K168\", \"bbox_2d\": [262, 686, 380, 756]}, {\"text_content\": \"K167\", \"bbox_2d\": [180, 630, 263, 669]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B068\", \"bbox_2d\": [253, 675, 375, 752]}, {\"text_content\": \"067\", \"bbox_2d\": [517, 861, 625, 921]}]"
+    },
+    "images": [
+      "test_images/test_0341.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-106\", \"bbox_2d\": [277, 769, 453, 894]}, {\"text_content\": \"0-107\", \"bbox_2d\": [557, 659, 645, 712]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"C-1103\", \"bbox_2d\": [285, 765, 460, 885]}, {\"text_content\": \"0-1107\", \"bbox_2d\": [558, 656, 642, 714]}]"
+    },
+    "images": [
+      "test_images/test_0343.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"01\", \"bbox_2d\": [0, 778, 193, 1000]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"114\", \"bbox_2d\": [0, 789, 184, 1000]}]"
+    },
+    "images": [
+      "test_images/test_0345.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K096\", \"bbox_2d\": [636, 542, 808, 688]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0564\", \"bbox_2d\": [649, 566, 804, 688]}]"
+    },
+    "images": [
+      "test_images/test_0346.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0248\", \"bbox_2d\": [0, 684, 175, 744]}]"
+    },
+    "images": [
+      "test_images/test_0366.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1132034\", \"bbox_2d\": [355, 754, 556, 999]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1132042\", \"bbox_2d\": [385, 778, 530, 981]}]"
+    },
+    "images": [
+      "test_images/test_0373.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B246\", \"bbox_2d\": [294, 766, 516, 902]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"R246\", \"bbox_2d\": [341, 758, 520, 894]}]"
+    },
+    "images": [
+      "test_images/test_0376.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"商业-26\", \"bbox_2d\": [458, 744, 866, 931]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"商业-20\", \"bbox_2d\": [452, 738, 855, 925]}]"
+    },
+    "images": [
+      "test_images/test_0381.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"F127\", \"bbox_2d\": [194, 654, 427, 810]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"F121\", \"bbox_2d\": [275, 649, 425, 762]}, {\"text_content\": \"F122\", \"bbox_2d\": [599, 485, 699, 543]}]"
+    },
+    "images": [
+      "test_images/test_0391.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"183\", \"bbox_2d\": [164, 885, 491, 1000]}, {\"text_content\": \"K184\", \"bbox_2d\": [735, 694, 1000, 850]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"K183\", \"bbox_2d\": [154, 885, 492, 1000]}, {\"text_content\": \"试乘试驾\", \"bbox_2d\": [107, 795, 538, 984]}, {\"text_content\": \"K184\", \"bbox_2d\": [729, 714, 1000, 841]}]"
+    },
+    "images": [
+      "test_images/test_0396.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H034\", \"bbox_2d\": [534, 750, 784, 911]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H024\", \"bbox_2d\": [524, 754, 775, 924]}]"
+    },
+    "images": [
+      "test_images/test_0402.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"225\", \"bbox_2d\": [695, 684, 774, 724]}]"
+    },
+    "images": [
+      "test_images/test_0404.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2-5\", \"bbox_2d\": [528, 789, 617, 878]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"252\", \"bbox_2d\": [527, 786, 624, 885]}]"
+    },
+    "images": [
+      "test_images/test_0410.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"168\", \"bbox_2d\": [628, 570, 701, 618]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"16\", \"bbox_2d\": [485, 656, 604, 724]}]"
+    },
+    "images": [
+      "test_images/test_0412.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"130\", \"bbox_2d\": [897, 664, 1000, 763]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"180\", \"bbox_2d\": [891, 656, 1000, 775]}]"
+    },
+    "images": [
+      "test_images/test_0415.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-1553\", \"bbox_2d\": [7, 661, 87, 751]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-1563\", \"bbox_2d\": [10, 651, 95, 744]}]"
+    },
+    "images": [
+      "test_images/test_0418.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"C-033\", \"bbox_2d\": [371, 662, 605, 827]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"C-030\", \"bbox_2d\": [367, 654, 612, 826]}]"
+    },
+    "images": [
+      "test_images/test_0420.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2514\", \"bbox_2d\": [622, 754, 781, 851]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-22514\", \"bbox_2d\": [625, 756, 772, 841]}]"
+    },
+    "images": [
+      "test_images/test_0421.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B248\", \"bbox_2d\": [314, 668, 478, 769]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"B249\", \"bbox_2d\": [310, 658, 477, 775]}]"
+    },
+    "images": [
+      "test_images/test_0428.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1587\", \"bbox_2d\": [525, 552, 763, 811]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1588\", \"bbox_2d\": [525, 565, 758, 809]}, {\"text_content\": \"-1587\", \"bbox_2d\": [357, 370, 448, 433]}]"
+    },
+    "images": [
+      "test_images/test_0432.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"13057\", \"bbox_2d\": [390, 474, 664, 594]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"18057\", \"bbox_2d\": [402, 477, 667, 601]}]"
+    },
+    "images": [
+      "test_images/test_0439.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1-16\", \"bbox_2d\": [419, 702, 629, 827]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"175\", \"bbox_2d\": [412, 725, 630, 831]}]"
+    },
+    "images": [
+      "test_images/test_0440.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2-255\", \"bbox_2d\": [300, 858, 434, 958]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-2855\", \"bbox_2d\": [299, 865, 427, 950]}]"
+    },
+    "images": [
+      "test_images/test_0441.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-031A\", \"bbox_2d\": [468, 748, 733, 1000]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"C-031A\", \"bbox_2d\": [475, 767, 730, 1000]}, {\"text_content\": \"C-030\", \"bbox_2d\": [747, 601, 891, 725]}]"
+    },
+    "images": [
+      "test_images/test_0444.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-272\", \"bbox_2d\": [316, 867, 450, 986]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"0-278\", \"bbox_2d\": [319, 861, 455, 991]}]"
+    },
+    "images": [
+      "test_images/test_0450.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1860\", \"bbox_2d\": [140, 696, 402, 857]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1860\", \"bbox_2d\": [141, 688, 393, 854]}]"
+    },
+    "images": [
+      "test_images/test_0454.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1C46\", \"bbox_2d\": [643, 633, 881, 828]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1C199\", \"bbox_2d\": [645, 639, 879, 811]}, {\"text_content\": \"-1C200\", \"bbox_2d\": [917, 519, 1000, 581]}]"
+    },
+    "images": [
+      "test_images/test_0455.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A198\", \"bbox_2d\": [324, 875, 378, 918]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A189\", \"bbox_2d\": [325, 867, 377, 913]}]"
+    },
+    "images": [
+      "test_images/test_0456.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H020\", \"bbox_2d\": [354, 757, 615, 930]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"H029\", \"bbox_2d\": [356, 756, 624, 925]}]"
+    },
+    "images": [
+      "test_images/test_0466.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"A196\", \"bbox_2d\": [143, 846, 193, 925]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"14196\", \"bbox_2d\": [138, 846, 196, 923]}]"
+    },
+    "images": [
+      "test_images/test_0475.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"1452\", \"bbox_2d\": [269, 633, 791, 721]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-1482\", \"bbox_2d\": [267, 625, 792, 770]}]"
+    },
+    "images": [
+      "test_images/test_0476.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2181\", \"bbox_2d\": [642, 734, 804, 824]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"-2781\", \"bbox_2d\": [645, 738, 796, 831]}]"
+    },
+    "images": [
+      "test_images/test_0478.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"29014\", \"bbox_2d\": [653, 703, 869, 817]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"290144\", \"bbox_2d\": [658, 695, 865, 814]}]"
+    },
+    "images": [
+      "test_images/test_0485.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2-52\", \"bbox_2d\": [662, 793, 734, 871]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"2-63\", \"bbox_2d\": [665, 789, 738, 870]}]"
+    },
+    "images": [
+      "test_images/test_0492.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"商业-68\", \"bbox_2d\": [104, 636, 365, 838]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"商业-8\", \"bbox_2d\": [129, 649, 353, 831]}]"
+    },
+    "images": [
+      "test_images/test_0496.jpg"
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>你是一个专业的车位号识别助手。请观察图片，输出车位号的位置与编号。输出json格式：[{\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}, {\"text_content\": text, \"bbox_2d\": [x1, y1, x2, y2]}]"
+      }
+    ],
+    "gt": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"165\", \"bbox_2d\": [794, 798, 916, 936]}]"
+    },
+    "pred": {
+      "from": "gpt",
+      "value": "[{\"text_content\": \"465\", \"bbox_2d\": [788, 798, 920, 928]}]"
+    },
+    "images": [
+      "test_images/test_0497.jpg"
+    ]
+  }
+]
